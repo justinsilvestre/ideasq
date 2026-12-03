@@ -20,15 +20,8 @@ A visitor to the site,
 - when they press the next or previous button below the view,
   - [x] sees the next or previous stop.
   - [x] sees the counter beside the buttons show which stop they are at, out of how many.
-- when they press the "All buildings" button,
-  - [x] sees a menu listing every stop, with the stop they are at marked out from the rest.
-- when they choose a stop from that menu,
-  - [x] sees that stop.
-  - [x] sees the menu close.
-- when the menu is open and they press the button again, press Escape, or tap or click anywhere outside it,
-  - [x] sees the menu close.
-- when the menu is open and the tour moves to another stop by other means,
-  - [x] sees the menu close.
+- when they want to jump straight to a stop,
+  - [x] finds every stop in the site's [view menu](view-menu.md).
 
 ## Arriving at a stop
 
@@ -73,6 +66,8 @@ A visitor to the site,
   - [x] returns to the stop they saw before.
 - when they open the site without a stop in the address,
   - [x] sees the overview.
+
+Links to the site's other views are described with the [view menu](view-menu.md).
 
 ## Soundness criteria
 

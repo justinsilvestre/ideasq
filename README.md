@@ -48,6 +48,8 @@ Goods reach residents through a central warehouse and transport depot, and a dis
   - **`src/layout/`**: the town's dimensions and the pure functions that derive geometry from them.
   - **`src/measurement/`**: pure functions that measure the layout, such as its land shares and the capacities of its buildings. Their tests compare each figure with the plan's.
   - **`src/scene/`**: the 3D scene components.
+  - **`src/viewMenu/`**: the menu that reaches every view of the site, including free exploration (`#explore`) and the neighbourhood page.
+  - **`src/neighbourhoodSlice/`**: a separate page, `neighbourhood-slice.html`, showing one neighbourhood up close.
   - **`src/tour/`**: the guided tour of the governance buildings, with its stops, camera glide, highlight and controls. Each stop has its own link, such as `#tour/court`.
 - **`e2e/`**: end-to-end tests run with Playwright.
 - **`.github/workflows/ci.yml`**: checks every pull request and deploys `main` to GitHub Pages.
