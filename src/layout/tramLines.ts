@@ -4,11 +4,18 @@ import { pointAtAngle } from "./polarPlacement";
 import { MAIN_PATH_ANGLES } from "./radialRoutes";
 import { TRAM_RING_RADII } from "./ringBoulevard";
 import { smoothPath } from "./smoothPath";
+import { MOUNTAIN_FOOT_Z } from "./siteGeography";
+import { SPACESHIP_PLAZA_RADIUS_M } from "./spaceshipSize";
 import {
   DISTRIBUTION_YARD_SITE,
   DISTRIBUTION_YARD_TRACK_Z,
+  SPACESHIP_SITES,
 } from "./townPlacements";
-import { CENTRAL_SQUARE_RADIUS_M, SQUARE_RING_WIDTH_M } from "./townDimensions";
+import {
+  CENTRAL_SQUARE_RADIUS_M,
+  SQUARE_RING_WIDTH_M,
+  TOWN_RADIUS_M,
+} from "./townDimensions";
 
 type PlanPoint = [number, number];
 
@@ -31,6 +38,24 @@ const CIRCLE_LINE_RADIUS_M =
 
 const YARD_TRACK_Z = DISTRIBUTION_YARD_SITE.z + DISTRIBUTION_YARD_TRACK_Z;
 
+/** How far the track keeps from the edge of a spaceship's plaza. */
+const SHIP_TRACK_CLEARANCE_M = 6;
+
+const NORTH_SHIP = SPACESHIP_SITES[3] ?? { x: 0, z: 0 };
+
+/** Points around the east side of the northern spaceship, from the mountains' foot to the town edge. */
+const NORTH_SHIP_BYPASS = Array.from({ length: 13 }, (_, index) => {
+  const angle = degrees(-90 + index * 15);
+  const radius = SPACESHIP_PLAZA_RADIUS_M + SHIP_TRACK_CLEARANCE_M;
+  return [
+    NORTH_SHIP.x + Math.cos(angle) * radius,
+    NORTH_SHIP.z + Math.sin(angle) * radius,
+  ] satisfies PlanPoint;
+});
+
+/** The line's northern end, at the foot of the terraces, where the track turns south around the ship. */
+const TERRACES_STOP = NORTH_SHIP_BYPASS[0] ?? [0, MOUNTAIN_FOOT_Z];
+
 /** Points around the east side of the square, from the north avenue to the south-east avenue. */
 const SQUARE_BYPASS = Array.from({ length: 22 }, (_, index) =>
   at(degrees(279 + index * 6), SQUARE_RING_RADIUS_M),
@@ -42,19 +67,13 @@ const SQUARE_BYPASS = Array.from({ length: 22 }, (_, index) =>
  * past the south-eastern spaceship, through the distribution yard and over the river.
  */
 const CROSS_LINE_WAYPOINTS: PlanPoint[] = [
-  [0, -612],
-  [0, -566],
-  [24, -538],
-  [38, -518],
-  [38, -502],
-  [24, -484],
-  [0, -466],
+  ...NORTH_SHIP_BYPASS,
   at(NORTH, 98),
   ...SQUARE_BYPASS,
   at(SOUTH_EAST, 98),
   at(SOUTH_EAST, 445),
-  [280, YARD_TRACK_Z - 6],
-  [304, YARD_TRACK_Z],
+  at(SOUTH_EAST, TOWN_RADIUS_M),
+  [312, YARD_TRACK_Z],
   [735, YARD_TRACK_Z],
 ];
 
@@ -70,7 +89,7 @@ const stop = (name: string, [x, z]: PlanPoint) => ({ name, x, z });
 
 /** The cross line's stops, from north to south-east. The two junctions are where it crosses the circle line. */
 export const CROSS_LINE_STOPS = [
-  stop("Terraces", [0, -606]),
+  stop("Terraces", TERRACES_STOP),
   stop("North spaceship", at(NORTH, 428)),
   stop("North junction", at(NORTH, CIRCLE_LINE_RADIUS_M)),
   stop("Government quarter", at(NORTH, 128)),

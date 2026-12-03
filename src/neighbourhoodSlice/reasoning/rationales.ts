@@ -264,7 +264,7 @@ export const RATIONALES = [
     value: `${DISTRIBUTION_CENTRE.width} × ${DISTRIBUTION_CENTRE.depth} m, ${areaOf(DISTRIBUTION_CENTRE)} m²`,
     kind: "placeholder",
     reasoning:
-      "The distribution group gives every neighbourhood a centre with counters for groceries and everyday necessities, and a pharmacy. At the EU rate of 94 pharmacists per 100,000 people, the town has about 9 pharmacists, fewer than one per centre (calc.). The distribution group has not given sizes for the centre yet.",
+      "Every neighbourhood has a distribution centre with counters for groceries and everyday necessities, and a pharmacy. At the EU rate of 94 pharmacists per 100,000 people, the town has about 9 pharmacists, fewer than one per centre (calc.). The centre's size is not yet set.",
     unsourced:
       "The rate of 94 pharmacists per 100,000 people is not yet in the research's source list.",
     working: [

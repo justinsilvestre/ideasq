@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SPACESHIP_HULL } from "./spaceshipSize";
 import { CIVIC_BUILDINGS } from "./civicBuildings";
 import { isInsideFootprint } from "./footprintCorners";
 import { HOUSE_GROUP_PLOT } from "./houseGroupPlan";
@@ -18,7 +19,6 @@ import {
 } from "./townPlacements";
 import { NEIGHBOURHOOD_COUNT } from "./townDimensions";
 
-const SHIP_CLEARING_RADIUS_M = 28;
 const TRACK_HALF_WIDTH_M = 1.3;
 
 const PATH_POINTS = CROSS_LINE_PATH.map(([x, z]) => ({ x, z }));
@@ -37,12 +37,12 @@ describe("CROSS_LINE_PATH", () => {
     expect(x).toBeGreaterThan(riverXAt(z) + 40);
   });
 
-  it("passes outside every spaceship's clearing", () => {
+  it("keeps clear of every spaceship's hull and legs, though it may cross the edge of a plaza", () => {
     const gaps = SPACESHIP_SITES.flatMap((ship) =>
       PATH_POINTS.map(({ x, z }) => Math.hypot(x - ship.x, z - ship.z)),
     );
     expect(Math.min(...gaps)).toBeGreaterThan(
-      SHIP_CLEARING_RADIUS_M + TRACK_HALF_WIDTH_M,
+      SPACESHIP_HULL.diameter / 2 + 5 + TRACK_HALF_WIDTH_M,
     );
   });
 

@@ -9,7 +9,6 @@ import {
   DISTRIBUTION_YARD_PLACEMENTS,
   DISTRIBUTION_YARD_SITE,
   GATHERING_GROUND,
-  HOSPICE_PLACEMENTS,
   SPACESHIP_SITES,
 } from "../../layout/townPlacements";
 import { CROSS_LINE_STOPS } from "../../layout/tramLines";
@@ -25,6 +24,7 @@ export type Label = {
 
 const CIVIC_NAMES: Partial<Record<CivicUse, string>> = {
   hospital: "Hospital and pharmacy",
+  hospice: "Hospice",
   distributionOffices: "Distribution offices",
   schoolWing: "School",
   playingField: "Playing field",
@@ -103,7 +103,6 @@ export const OVERVIEW_LABELS: Label[] = [
   },
   { name: "Lake walk", ...pointAtAngle(SOUTH, 405), y: 10 },
   { name: "Spaceship", ...(SPACESHIP_SITES[2] ?? { x: 0, z: 0 }), y: 80 },
-  { name: "Hospice", ...(HOSPICE_PLACEMENTS[1]?.site ?? { x: 0, z: 0 }) },
   { name: "Warehouse, depot and workshop", ...DISTRIBUTION_YARD_SITE, y: 30 },
   { name: "Shore park", x: -190, z: SHORE_PARK.z, y: 6 },
   { name: "Lake", x: -200, z: SHORE_Z + 250 },

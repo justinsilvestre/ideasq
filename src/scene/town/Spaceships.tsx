@@ -1,41 +1,85 @@
+import { useMemo } from "react";
+import { DoubleSide } from "three";
+import { SPACESHIP_PLAZA_RADIUS_M } from "../../layout/spaceshipSize";
 import { SPACESHIP_SITES } from "../../layout/townPlacements";
+import { spaceshipGeometries } from "./spaceshipGeometries";
+import { HULL_SINK_M } from "./spaceshipPortal";
+import { SPACESHIP_TREE_SITES } from "./spaceshipTreeSites";
+import { Trees } from "./Trees";
 
-const HULL_RADIUS_M = 9;
-const HULL_HEIGHT_M = 48;
-const NOSE_HEIGHT_M = 18;
-const FIN_COUNT = 4;
+const PLAZA_Y_M = 0.7;
+const PEARL = "#f1eadd";
 
 /**
- * Draws the five spaceships standing upright at the ends of the main paths, each on a paved clearing.
- * Their real sizes are not yet known; these are illustrative.
+ * Draws the five ships that carried the settlers, long since settled into the land just outside the town
+ * as its cultural houses and archives. Each rests on a round, tree-lined plaza, banked with earth,
+ * and opens toward the town through one tall entrance.
  */
 export function Spaceships() {
-  return SPACESHIP_SITES.map((site, index) => (
-    <group key={index} position={[site.x, 0, site.z]}>
-      <mesh rotation-x={-Math.PI / 2} position-y={0.7}>
-        <circleGeometry args={[28, 40]} />
-        <meshStandardMaterial color="#d8d2c4" />
-      </mesh>
-      <mesh position-y={HULL_HEIGHT_M / 2 + 4}>
-        <cylinderGeometry
-          args={[HULL_RADIUS_M, HULL_RADIUS_M * 1.1, HULL_HEIGHT_M, 32]}
-        />
-        <meshStandardMaterial color="#dfe4ea" metalness={0.4} roughness={0.4} />
-      </mesh>
-      <mesh position-y={HULL_HEIGHT_M + 4 + NOSE_HEIGHT_M / 2}>
-        <coneGeometry args={[HULL_RADIUS_M, NOSE_HEIGHT_M, 32]} />
-        <meshStandardMaterial color="#b9534a" />
-      </mesh>
-      {Array.from({ length: FIN_COUNT }, (_, fin) => (
-        <mesh
-          key={fin}
-          rotation-y={(fin / FIN_COUNT) * Math.PI * 2}
-          position-y={8}
+  const geometries = useMemo(() => spaceshipGeometries(), []);
+  return (
+    <>
+      {SPACESHIP_SITES.map((site, index) => (
+        <group
+          key={index}
+          position={[site.x, PLAZA_Y_M, site.z]}
+          rotation-y={site.rotation}
         >
-          <boxGeometry args={[HULL_RADIUS_M * 3.4, 16, 1.2]} />
-          <meshStandardMaterial color="#9aa6b2" />
-        </mesh>
+          <Spaceship geometries={geometries} />
+        </group>
       ))}
-    </group>
-  ));
+      <Trees sites={SPACESHIP_TREE_SITES} />
+    </>
+  );
+}
+
+function Spaceship({
+  geometries,
+}: {
+  geometries: ReturnType<typeof spaceshipGeometries>;
+}) {
+  return (
+    <>
+      <mesh rotation-x={-Math.PI / 2}>
+        <circleGeometry args={[SPACESHIP_PLAZA_RADIUS_M, 72]} />
+        <meshStandardMaterial color="#e4ddcf" />
+      </mesh>
+      <mesh geometry={geometries.berm} position-y={0.05}>
+        <meshStandardMaterial color="#7fa062" side={DoubleSide} flatShading />
+      </mesh>
+      <group position-y={-HULL_SINK_M}>
+        <mesh geometry={geometries.hull}>
+          <meshPhysicalMaterial
+            color={PEARL}
+            emissive="#6a604f"
+            emissiveIntensity={0.5}
+            roughness={0.55}
+            clearcoat={0.3}
+            clearcoatRoughness={0.4}
+          />
+        </mesh>
+        <mesh geometry={geometries.solarSkin}>
+          <meshStandardMaterial color="#b4aa99" roughness={0.65} />
+        </mesh>
+        <mesh geometry={geometries.windows}>
+          <meshStandardMaterial
+            color="#7d9a9c"
+            roughness={0.25}
+            side={DoubleSide}
+          />
+        </mesh>
+        <mesh geometry={geometries.portalReveal}>
+          <meshStandardMaterial color="#cdc1ad" side={DoubleSide} />
+        </mesh>
+        <mesh geometry={geometries.portalBack}>
+          <meshStandardMaterial
+            color="#f4e2bf"
+            emissive="#f0c98a"
+            emissiveIntensity={0.8}
+            side={DoubleSide}
+          />
+        </mesh>
+      </group>
+    </>
+  );
 }

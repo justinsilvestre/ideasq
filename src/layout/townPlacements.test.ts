@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SPACESHIP_PLAZA_RADIUS_M } from "./spaceshipSize";
 import { CIVIC_BUILDINGS } from "./civicBuildings";
 import {
   distanceFromRadialLine,
@@ -14,7 +15,7 @@ import {
 } from "./parliamentPlan";
 import { placeInSite } from "./polarPlacement";
 import { MAIN_PATH_ANGLES } from "./radialRoutes";
-import { riverXAt, SHORE_Z } from "./siteGeography";
+import { MOUNTAIN_FOOT_Z, riverXAt, SHORE_Z } from "./siteGeography";
 import { SPECIALIST_STORE_PLOTS } from "./specialistStorePlots";
 import {
   CIVIC_PLACEMENTS,
@@ -22,7 +23,6 @@ import {
   DISTRIBUTION_YARD_PLACEMENTS,
   DISTRIBUTION_YARD_SITE,
   GATHERING_GROUND,
-  HOSPICE_PLACEMENTS,
   SPACESHIP_SITES,
   SPECIALIST_STORE_PLACEMENTS,
 } from "./townPlacements";
@@ -122,14 +122,29 @@ describe("SPACESHIP_SITES", () => {
     expect(SPACESHIP_SITES).toHaveLength(MAIN_PATH_ANGLES.length);
   });
 
-  it("stands every ship outside the town", () => {
-    expect(Math.min(...SHIP_DISTANCES)).toBeGreaterThan(TOWN_RADIUS_M);
+  it("keeps every ship's plaza outside the town", () => {
+    expect(
+      Math.min(...SHIP_DISTANCES) - SPACESHIP_PLAZA_RADIUS_M,
+    ).toBeGreaterThan(TOWN_RADIUS_M);
   });
 
-  it("keeps every ship out of the lake", () => {
-    expect(Math.max(...SPACESHIP_SITES.map(({ z }) => z))).toBeLessThan(
-      SHORE_Z,
+  it("keeps every ship's plaza out of the lake", () => {
+    const southernmost = Math.max(...SPACESHIP_SITES.map(({ z }) => z));
+    expect(southernmost + SPACESHIP_PLAZA_RADIUS_M).toBeLessThan(SHORE_Z);
+  });
+
+  it("keeps every ship's plaza off the mountains", () => {
+    const northernmost = Math.min(...SPACESHIP_SITES.map(({ z }) => z));
+    expect(northernmost - SPACESHIP_PLAZA_RADIUS_M).toBeGreaterThan(
+      MOUNTAIN_FOOT_Z,
     );
+  });
+
+  it("keeps every ship's plaza back from the river", () => {
+    const gaps = SPACESHIP_SITES.map(
+      ({ x, z }) => riverXAt(z) - x - SPACESHIP_PLAZA_RADIUS_M,
+    );
+    expect(Math.min(...gaps)).toBeGreaterThan(30);
   });
 });
 
@@ -139,17 +154,27 @@ describe("the town and the lake", () => {
   });
 });
 
-describe("HOSPICE_PLACEMENTS", () => {
-  it("stand near the lakeshore", () => {
-    expect(SHORE_Z - (HOSPICE_PLACEMENTS[1]?.site.z ?? 0)).toBeLessThan(60);
+describe("the hospice", () => {
+  const siteOf = (use: string) =>
+    CIVIC_PLACEMENTS.find((placement) => placement.use === use)?.site ?? {
+      x: Infinity,
+      z: Infinity,
+    };
+
+  it("stands beside the hospital", () => {
+    const hospice = siteOf("hospice");
+    const hospital = siteOf("hospital");
+    expect(
+      Math.hypot(hospice.x - hospital.x, hospice.z - hospital.z),
+    ).toBeLessThan(80);
   });
 
-  it("stand well away from every spaceship", () => {
-    const hospice = HOSPICE_PLACEMENTS[1]?.site ?? { x: 0, z: 0 };
-    const gaps = SPACESHIP_SITES.map((ship) =>
-      Math.hypot(ship.x - hospice.x, ship.z - hospice.z),
+  it("has its garden beside it", () => {
+    const hospice = siteOf("hospice");
+    const garden = siteOf("hospiceGarden");
+    expect(Math.hypot(hospice.x - garden.x, hospice.z - garden.z)).toBeLessThan(
+      40,
     );
-    expect(Math.min(...gaps)).toBeGreaterThan(200);
   });
 });
 

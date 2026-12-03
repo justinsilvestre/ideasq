@@ -31,7 +31,7 @@ const HOSPITAL_BEDS = 51;
 /** Our estimate of a whole hospital's floor area per bed. */
 const HOSPITAL_M2_PER_BED = 100;
 
-/** The distribution group's acquisition staff. */
+/** The acquisition staff in planning, IT, inspection and personnel who run distribution. */
 const DISTRIBUTION_OFFICE_STAFF = 128;
 
 /** Our estimate of office floor area per worker. */
@@ -95,6 +95,8 @@ export const CIVIC_BUILDINGS = {
   /** A hall long enough for a bus. Our estimate. */
   repairWorkshop: { width: 50, depth: 25, storeys: 1, heightM: 9 },
   /** Our estimate. */
+  /** Beside the hospital, so that it shares staff and families can visit easily. Our estimate. */
   hospice: { width: 30, depth: 14, storeys: 1 },
-  hospiceGarden: { width: 70, depth: 45, storeys: 0 },
+  /** The hospice's own garden, on the quiet greenway side. Our estimate. */
+  hospiceGarden: { width: 34, depth: 30, storeys: 0 },
 } satisfies Record<string, Shape>;

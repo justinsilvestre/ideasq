@@ -5,7 +5,6 @@ import {
   DISTRIBUTION_YARD_PAVING,
   DISTRIBUTION_YARD_PLACEMENTS,
   DISTRIBUTION_YARD_SITE,
-  HOSPICE_PLACEMENTS,
   SPECIALIST_STORE_PLACEMENTS,
 } from "../../layout/townPlacements";
 import { placeInSite } from "../../layout/polarPlacement";
@@ -15,7 +14,6 @@ import { InstancedBuildings } from "./InstancedBuildings";
 
 const PLACEMENTS = [
   ...CIVIC_PLACEMENTS,
-  ...HOSPICE_PLACEMENTS,
   ...DISTRIBUTION_YARD_PLACEMENTS,
   ...SPECIALIST_STORE_PLACEMENTS,
 ] satisfies Placement[];

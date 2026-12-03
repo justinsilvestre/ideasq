@@ -1,3 +1,4 @@
+import { SPACESHIP_PLAZA_RADIUS_M } from "./spaceshipSize";
 import { annularSectorOuterRadius } from "./annularSectorOuterRadius";
 import { CIVIC_BUILDINGS } from "./civicBuildings";
 import type { Site } from "./polarPlacement";
@@ -42,12 +43,15 @@ export const GATHERING_GROUND = (() => {
 /**
  * The town-wide buildings, in a horseshoe around the square that opens toward the lake.
  * Buildings line the avenues, and their yards and gardens lie on the greenways between:
- * health and distribution to the east, beside the tram to the depot; the school and kindergarten to the west;
+ * health and distribution to the east, beside the tram to the depot, with the hospice and its garden beside the hospital;
+ * the school and kindergarten to the west;
  * and the administration, court and police to the north, behind the parliament.
  */
 export const CIVIC_PLACEMENTS = [
   { use: "hospital", site: siteAt(degrees(0), 147) },
   { use: "hospitalForecourt", site: siteAt(degrees(0), 112) },
+  { use: "hospice", site: siteAt(degrees(23), 168) },
+  { use: "hospiceGarden", site: siteAt(degrees(21), 142) },
   frontingSquare("distributionOffices", 36),
   frontingSquare("schoolWing", 146),
   frontingSquare("schoolWing", 178),
@@ -76,19 +80,16 @@ export const SPECIALIST_STORE_PLACEMENTS = SPECIALIST_STORE_PLOTS.flatMap(
     })),
 ) satisfies Placement[];
 
-/** The five spaceships stand just beyond the town edge, at the end of each avenue. */
+/** Space left between the town edge and a ship's plaza. */
+const SPACESHIP_SETBACK_M = 3;
+
+/** The five spaceships stand just beyond the town edge, at the end of each avenue, facing the town. */
 export const SPACESHIP_SITES = MAIN_PATH_ANGLES.map((angle) =>
-  siteAt(angle, TOWN_RADIUS_M + 40),
+  siteAt(angle, TOWN_RADIUS_M + SPACESHIP_SETBACK_M + SPACESHIP_PLAZA_RADIUS_M),
 );
 
-/** The hospice stands in a quiet garden at the west end of the shore park, facing the water. */
-export const HOSPICE_PLACEMENTS = [
-  { use: "hospiceGarden", site: { x: -520, z: 480, rotation: 0 } },
-  { use: "hospice", site: { x: -520, z: 470, rotation: 0 } },
-] satisfies Placement[];
-
 /** The warehouse, depot and repair workshop stand together between the town's south-east edge and the river. */
-export const DISTRIBUTION_YARD_SITE = { x: 470, z: 350, rotation: 0 };
+export const DISTRIBUTION_YARD_SITE = { x: 470, z: 340, rotation: 0 };
 
 /** The tram crosses the yard from west to east, this far south of the yard's centre. */
 export const DISTRIBUTION_YARD_TRACK_Z = 30;
