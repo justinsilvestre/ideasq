@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { Trees } from "../town/Trees";
 import { createRiverGeometry } from "./riverGeometry";
-import { createSandBarGeometry, riverSandBars } from "./riverSandBars";
+import { createSandBarGeometry, riverBendSandBars } from "./riverSandBars";
 import { riverbankTreeSites } from "./riverbankTreeSites";
 
 const BANK_TREE_SITES = riverbankTreeSites();
@@ -11,7 +11,7 @@ export function River() {
   const geometries = useMemo(
     () => ({
       water: createRiverGeometry(),
-      sandBars: createSandBarGeometry(riverSandBars()),
+      sandBars: createSandBarGeometry(riverBendSandBars()),
     }),
     [],
   );
@@ -23,7 +23,13 @@ export function River() {
   return (
     <>
       <mesh geometry={geometries.water}>
-        <meshStandardMaterial vertexColors roughness={0.25} />
+        {/* The river fades out as it enters the lake, so it draws after the lake without hiding it. */}
+        <meshStandardMaterial
+          vertexColors
+          transparent
+          depthWrite={false}
+          roughness={0.2}
+        />
       </mesh>
       <mesh geometry={geometries.sandBars} receiveShadow>
         <meshStandardMaterial vertexColors />

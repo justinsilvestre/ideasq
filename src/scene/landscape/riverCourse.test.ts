@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { riverXAt, SHORE_Z } from "../../layout/siteGeography";
+import { RIVER_COURSE, riverXAt, SHORE_Z } from "../../layout/siteGeography";
 import { RIVER_DELTA_TIP_X } from "./lakePlannedShore";
 import { pastureOutline } from "./pastureLayout";
 import {
@@ -71,19 +71,30 @@ describe("riverCentreLine", () => {
         ([, z]) => z > TOWN_SOUTH_Z && z <= RIVER_MOUTH_Z,
       );
 
-    it("leaves the delta within 10 m of its tip", () => {
+    it("leaves the delta within 3 m of its tip", () => {
       const [x] = deltaPoints().at(-1)!;
-      expect(Math.abs(x - RIVER_DELTA_TIP_X)).toBeLessThan(10);
+      expect(Math.abs(x - RIVER_DELTA_TIP_X)).toBeLessThan(3);
     });
 
-    it("drifts at least 20 m west of a straight line to the tip", () => {
-      const [startX, startZ] = deltaPoints()[0]!;
+    it("reaches the lake at least 25 m west of its planned line, carried on straight", () => {
+      const [[x1, z1], [x2, z2]] = [RIVER_COURSE.at(-2)!, RIVER_COURSE.at(-1)!];
       const [endX, endZ] = deltaPoints().at(-1)!;
-      const drifts = deltaPoints().map(
-        ([x, z]) =>
-          x - (startX + ((z - startZ) * (endX - startX)) / (endZ - startZ)),
+      const carriedOnX = x1 + ((endZ - z1) * (x2 - x1)) / (z2 - z1);
+      expect(carriedOnX - endX).toBeGreaterThan(25);
+    });
+
+    it("runs straight over its last 40 m before the lake", () => {
+      const lastPoints = deltaPoints().filter(
+        ([, z]) => z >= RIVER_MOUTH_Z - 40,
       );
-      expect(Math.min(...drifts)).toBeLessThan(-20);
+      const [startX, startZ] = lastPoints[0]!;
+      const [endX, endZ] = lastPoints.at(-1)!;
+      const strays = lastPoints.map(([x, z]) =>
+        Math.abs(
+          x - (startX + ((z - startZ) * (endX - startX)) / (endZ - startZ)),
+        ),
+      );
+      expect(Math.max(...strays)).toBeLessThan(0.5);
     });
 
     it("keeps at least 40 m from the pasture's fence", () => {
@@ -149,13 +160,5 @@ describe("riverWidthAt", () => {
     it("varies by at least 12 m", () => {
       expect(Math.max(...widths) - Math.min(...widths)).toBeGreaterThan(12);
     });
-  });
-
-  it("flares to 70 m where it leaves the delta", () => {
-    expect(riverWidthAt(RIVER_MOUTH_Z)).toBe(70);
-  });
-
-  it("flares only in the last 40 m before the lake", () => {
-    expect(riverWidthAt(RIVER_MOUTH_Z - 41)).toBeLessThanOrEqual(36);
   });
 });

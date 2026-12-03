@@ -1,3 +1,4 @@
+import { densifyPolyline } from "../../layout/densifyPolyline";
 import { smoothPath } from "../../layout/smoothPath";
 import { RIVER_COURSE, riverXAt, SHORE_Z } from "../../layout/siteGeography";
 import { RIVER_DELTA_TIP_X } from "./lakePlannedShore";
@@ -7,17 +8,18 @@ import { lakeShoreZAt } from "./lakeShore";
 export const RIVER_TOWN_REACH = [-800, SHORE_Z - 30] as const;
 /** Where the river leaves its delta for the lake, at the delta's tip. */
 export const RIVER_MOUTH_Z = lakeShoreZAt(RIVER_DELTA_TIP_X);
-/** How far the river runs on into the lake, where its colour fades into the lake's. */
-const RUN_INTO_LAKE_M = 20;
-/** How far west the river drifts as it crosses its delta, before turning back toward the tip. */
-const DELTA_DRIFT_M = 35;
+/** How far the river runs on into the lake, where its water fades into the lake's. */
+const RUN_INTO_LAKE_M = 55;
+/** How far west of its planned line the river drifts as it crosses its delta, to arrive at the delta's tip. */
+const DELTA_DRIFT_M = extendedRiverXAt(RIVER_MOUTH_Z) - RIVER_DELTA_TIP_X;
+/** The share of the way across the delta by which the river has finished drifting, and runs straight on to the tip. */
+const DELTA_DRIFT_SHARE = 0.45;
 /** Where the river has left the town behind and may wander freely through the mountain valley. */
 const WILD_REACH_START_Z = -1200;
 
-/** Where the river starts to flare into its mouth at the lake. */
-export const RIVER_MOUTH_START_Z = RIVER_MOUTH_Z - 40;
-const MOUTH_WIDTH_M = 70;
 const SAMPLE_SPACING_M = 20;
+/** Points of the densely sampled line are this close, so that curves drawn along the river look smooth. */
+const DENSE_SPACING_M = 2;
 const SMOOTHING_ROUNDS = 2;
 
 /** The sines making up the river's sideways wander, as [share of the swing, wavelength in metres, phase]. */
@@ -44,26 +46,30 @@ export function riverCentreLine() {
   const count = Math.ceil((lastZ - firstZ) / SAMPLE_SPACING_M) + 1;
   const points = Array.from({ length: count }, (_, index) => {
     const z = Math.min(firstZ + index * SAMPLE_SPACING_M, lastZ);
-    const deltaProgress = deltaProgressAt(z);
-    const x =
-      extendedRiverXAt(z) +
-      (1 - smoothstep(deltaProgress)) * meanderAt(z) -
-      DELTA_DRIFT_M * Math.sin(Math.PI * deltaProgress) ** 2;
-    return [x, z] as [number, number];
+    return [riverCentreXAt(z), z] as [number, number];
   });
   return smoothPath(points, SMOOTHING_ROUNDS);
 }
 
-/** Returns the river's full width in metres at a given distance south: steady past the town, varied upstream, and flaring into a mouth at the lake. */
+/** Returns how far east the river's centre runs at a given distance south, to within a metre or two of its centre line. */
+export function riverCentreXAt(z: number) {
+  const drift = smoothstep(deltaProgressAt(z) / DELTA_DRIFT_SHARE);
+  return (
+    extendedRiverXAt(z) + (1 - drift) * meanderAt(z) - drift * DELTA_DRIFT_M
+  );
+}
+
+/** Returns the river's centre line with its points only a couple of metres apart. */
+export function denseRiverCentreLine() {
+  return densifyPolyline(riverCentreLine(), DENSE_SPACING_M);
+}
+
+/** Returns the river's full width in metres at a given distance south: steady past the town, and varied upstream. */
 export function riverWidthAt(z: number) {
   const wildness = wildnessAt(z);
   const townWidth = 30 + 4 * Math.sin(z / 41 + 1);
   const wildWidth = 29 + 10 * sumOfSines(WIDTH_TERMS, z);
-  const width = (1 - wildness) * townWidth + wildness * wildWidth;
-  const flare = smoothstep(
-    (z - RIVER_MOUTH_START_Z) / (RIVER_MOUTH_Z - RIVER_MOUTH_START_Z),
-  );
-  return width + flare * (MOUTH_WIDTH_M - width);
+  return (1 - wildness) * townWidth + wildness * wildWidth;
 }
 
 /** Returns the planned line's x, carried on straight beyond its last point across the delta. */

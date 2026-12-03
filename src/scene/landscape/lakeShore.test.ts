@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SHORE_Z } from "../../layout/siteGeography";
+import { RIVER_MOUTH_SHORE_XS } from "./lakePlannedShore";
 import {
   isReedyShoreAt,
   lakeBeachWidthAt,
@@ -63,7 +64,7 @@ describe("lakeShoreZAt", () => {
     });
 
     it("keeps within 10 m of the planned line between the spaceship and the delta", () => {
-      const offsets = offsetsBetween(380, 560);
+      const offsets = offsetsBetween(380, 520);
       expect(Math.min(...offsets) >= 0 && Math.max(...offsets) <= 10).toBe(
         true,
       );
@@ -127,8 +128,17 @@ describe("lakeShoreZAt", () => {
 });
 
 describe("lakeBeachWidthAt", () => {
-  it("keeps a 15 m beach in front of the town", () => {
-    expect(new Set(PLANNED_XS.map(lakeBeachWidthAt))).toEqual(new Set([15]));
+  it("keeps a 15 m beach in front of the town, away from the river's mouth", () => {
+    const awayFromMouth = PLANNED_XS.filter(
+      (x) => x <= RIVER_MOUTH_SHORE_XS.west || x >= RIVER_MOUTH_SHORE_XS.east,
+    );
+    expect(new Set(awayFromMouth.map(lakeBeachWidthAt))).toEqual(new Set([15]));
+  });
+
+  it("leaves no beach across the river's mouth", () => {
+    const { west, east } = RIVER_MOUTH_SHORE_XS;
+    const mouthXs = xsBetween(west + 5, east - 5);
+    expect(Math.max(...mouthXs.map(lakeBeachWidthAt))).toBe(0);
   });
 
   it("leaves no beach on the headlands", () => {

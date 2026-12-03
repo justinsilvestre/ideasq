@@ -10,6 +10,7 @@ import { SHORE_PARK_X_RANGE, shoreParkBackZAt } from "../town/shoreParkPlan";
 import { RIVER_DELTA_TIP_X } from "./lakePlannedShore";
 import { lakeShoreZAt } from "./lakeShore";
 import { hillHeightAt } from "./lowlandHills";
+import { riverCentreXAt, riverWidthAt } from "./riverCourse";
 import { meadowPatchAt } from "./plainGroundGeometry";
 
 /** Height in metres above which the highest ridges show bare rock through the forest. */
@@ -27,16 +28,25 @@ const GULLY_SCALE_M = 120;
 /** The forest above the terraces begins this far above the top terrace, give or take `TERRACE_EDGE_WANDER_M`. */
 const FOREST_ABOVE_TERRACES_M = 12;
 const TERRACE_EDGE_WANDER_M = 8;
-const MOUNTAIN_RIVER_CLEARANCE_M = 85;
+/**
+ * The least and greatest distances the forest keeps from the river's water, in the mountains and on the plain.
+ * The distance wanders between them along each bank, so that the trees come down to the water in places and stand back in others.
+ */
+const MOUNTAIN_RIVER_SETBACK_M = [10, 75] as const;
+const LOWLAND_RIVER_SETBACK_M = [6, 50] as const;
+/** The sines making up the wander of the forest's edge along a bank, as [share, wavelength in metres, phase]. */
+const SETBACK_WANDER_TERMS = [
+  [0.6, 820, 0.9],
+  [0.4, 290, 3.3],
+] as const;
 
 /** The woods give way to open meadow around the town, fully inside the inner distance from its centre. */
 const TOWN_CLEARING = { inner: 600, outer: 760 };
-const LOWLAND_RIVER_CLEARANCE_M = 45;
 /**
  * Across its delta the river leaves its planned line for the delta's tip.
  * The woods keep these distances west and east of the tip, south of this distance south.
  */
-const DELTA_CLEARING = { west: 90, east: 65, northZ: 470 };
+const DELTA_CLEARING = { west: 90, east: 130, northZ: 470 };
 const PASTURE_AREA = { maxX: 1160, minZ: 230, maxZ: 540 };
 const DISTRIBUTION_YARD_CLEARANCE_M = 130;
 const BEACH_CLEARANCE_M = 45;
@@ -106,7 +116,7 @@ function mountainForestAt(x: number, z: number) {
   return Math.min(
     Math.max(height - terraceEdge, inGully),
     TREE_LINE_M - height,
-    Math.abs(x - riverXAt(z)) - MOUNTAIN_RIVER_CLEARANCE_M,
+    distanceBeyondRiverSetback(x, z, MOUNTAIN_RIVER_SETBACK_M),
   );
 }
 
@@ -132,7 +142,7 @@ function lowlandWoodsAt(x: number, z: number) {
     GLADE_SCALE_M;
   return Math.min(
     glade,
-    Math.abs(x - riverXAt(z)) - LOWLAND_RIVER_CLEARANCE_M,
+    distanceBeyondRiverSetback(x, z, LOWLAND_RIVER_SETBACK_M),
     distanceOutsidePasture(x, z),
     distanceOutsideRiverDelta(x, z),
     distanceOutsideShorePark(x, z),
@@ -141,6 +151,35 @@ function lowlandWoodsAt(x: number, z: number) {
     lakeShoreZAt(x) - BEACH_CLEARANCE_M - z,
     z - mountainFootZAt(x) - FOOT_MEADOW_M,
   );
+}
+
+/** Returns how far a point lies beyond the strip the forest leaves open along the river, whose width wanders along each bank. */
+function distanceBeyondRiverSetback(
+  x: number,
+  z: number,
+  [least, greatest]: readonly [number, number],
+) {
+  const eastOfCentre = x - riverCentreXAt(z);
+  // The two banks wander differently. Blending them across the water keeps the value smooth.
+  const eastShare = smoothstep(eastOfCentre / 20 + 0.5);
+  const wander =
+    (1 - eastShare) * setbackWanderAt(z, 0) + eastShare * setbackWanderAt(z, 2);
+  return (
+    Math.abs(eastOfCentre) -
+    riverWidthAt(z) / 2 -
+    (least + (greatest - least) * wander)
+  );
+}
+
+/** Returns a smooth value between 0 and 1 that varies along the river, differently for each `phaseShift`. */
+function setbackWanderAt(z: number, phaseShift: number) {
+  const wave = SETBACK_WANDER_TERMS.reduce(
+    (sum, [share, wavelength, phase]) =>
+      sum +
+      share * Math.sin((2 * Math.PI * z) / wavelength + phase + phaseShift),
+    0,
+  );
+  return smoothstep(0.5 + 0.6 * wave);
 }
 
 function distanceOutsideRiverDelta(x: number, z: number) {

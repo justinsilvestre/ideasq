@@ -1,5 +1,9 @@
 import { SHORE_Z } from "../../layout/siteGeography";
-import { DELTA_REED_X_RANGES, plannedShoreZAt } from "./lakePlannedShore";
+import {
+  DELTA_REED_X_RANGES,
+  plannedShoreZAt,
+  RIVER_MOUTH_SHORE_XS,
+} from "./lakePlannedShore";
 
 /** The stretch of shore, from west to east, shaped around the town, the shore park and the buffalo pasture. */
 export const PLANNED_SHORE_X_RANGE = [-600, 1150] as const;
@@ -49,9 +53,10 @@ export function lakeShoreZAt(x: number) {
   );
 }
 
-/** Returns how wide the sand beach is landward of the shore: full width in front of the town and in bays, none on headlands. */
+/** Returns how wide the sand beach is landward of the shore: full width in front of the town and in bays, none on headlands or across the river's mouth. */
 export function lakeBeachWidthAt(x: number) {
   const wildness = wildnessAt(x);
+  if (x > RIVER_MOUTH_SHORE_XS.west && x < RIVER_MOUTH_SHORE_XS.east) return 0;
   return (
     PLANNED_BEACH_WIDTH_M *
     (1 -

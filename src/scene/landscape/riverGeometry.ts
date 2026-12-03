@@ -1,51 +1,51 @@
 import { Color } from "three";
-import { ribbonOutline } from "../../layout/ribbonOutline";
 import { unterracedHeightAt } from "../../layout/siteGeography";
 import type { GridVertex } from "./lakeAndRiverGrid";
 import { createGridGeometry } from "./lakeAndRiverGrid";
-import { RIVER_MOUTH_Z, riverCentreLine, riverWidthAt } from "./riverCourse";
-import {
-  RIVER_SILT_COLOUR,
-  RIVERBANK_WATER_COLOUR,
-  SHALLOW_WATER_COLOUR,
-} from "./waterColour";
+import { lakeColourAt } from "./lakeGeometry";
+import { lakeShoreZAt } from "./lakeShore";
+import { riverBankLines } from "./riverBankLines";
+import { RIVER_SILT_COLOUR, RIVERBANK_WATER_COLOUR } from "./waterColour";
 
 const SURFACE_ABOVE_GROUND_M = 1;
-/** Where the vertices sit across the river, as shares of its half-width from the centre, from one bank to the other. */
-const ACROSS_SHARES = [-1, -0.55, 0.55, 1];
-/** How far into the lake the river's silt colour fades into the lake's. */
-const MOUTH_FADE_M = 20;
+/** Where the vertices sit across the river, as shares of the way from its centre line to its west bank, or its east bank if negative. */
+const ACROSS_SHARES = [-1, -0.8, -0.55, -0.3, 0, 0.3, 0.55, 0.8, 1];
+/** The water is silt-coloured in mid-stream out to this share of the way to a bank, and lightens from there to the bank. */
+const SILT_SHARE = 0.55;
+/** Out in the lake, the river's water turns toward the lake's colour and fades from opaque to clear between these distances offshore, in metres. */
+const CLEARING_OFFSHORE_M = [4, 34] as const;
 
 const silt = new Color(RIVER_SILT_COLOUR);
 const bank = new Color(RIVERBANK_WATER_COLOUR);
-const lake = new Color(SHALLOW_WATER_COLOUR);
 
 /**
  * Builds the river's water surface from the mountains to the lake, following its meanders and changes in width.
- * The silt colour is lighter toward the banks and fades into the lake's colour at the mouth.
+ * The silt colour is lighter toward the banks. Out in the lake the water fades to clear, and it is clear all along its edges there.
  */
 export function createRiverGeometry() {
-  const centreLine = riverCentreLine();
+  const { centreLine, west, east, shoreIndex } = riverBankLines();
   const heights = waterSurfaceHeights(centreLine);
-  const outline = ribbonOutline(centreLine, 2);
   return createGridGeometry(
-    centreLine.map(([x, z], index) => {
-      const [leftX, leftZ] = outline[index]!.left;
-      const halfWidth = riverWidthAt(z) / 2;
-      const fade = Math.min(Math.max((z - RIVER_MOUTH_Z) / MOUTH_FADE_M, 0), 1);
-      return ACROSS_SHARES.map((share) => {
-        const colour = (Math.abs(share) === 1 ? bank : silt).clone();
+    centreLine.map(([centreX, centreZ], index) =>
+      ACROSS_SHARES.map((share) => {
+        const [bankX, bankZ] = (share < 0 ? east : west)[index]!;
+        const x = centreX + Math.abs(share) * (bankX - centreX);
+        const z = centreZ + Math.abs(share) * (bankZ - centreZ);
+        const offshore = z - lakeShoreZAt(x);
+        const clearing = smoothstep(...CLEARING_OFFSHORE_M, offshore);
+        const isEdgeInLake = Math.abs(share) === 1 && index > shoreIndex;
         return {
-          position: [
-            x - share * halfWidth * (leftX - x),
-            heights[index]!,
-            z - share * halfWidth * (leftZ - z),
-          ],
-          colour: colour.lerp(lake, fade),
+          position: [x, heights[index]!, z],
+          colour: colourAcross(share).lerp(lakeColourAt(offshore), clearing),
+          opacity: isEdgeInLake ? 0 : 1 - clearing,
         } satisfies GridVertex;
-      });
-    }),
+      }),
+    ),
   );
+}
+
+function colourAcross(share: number) {
+  return silt.clone().lerp(bank, smoothstep(SILT_SHARE, 1, Math.abs(share)));
 }
 
 /**
@@ -59,4 +59,9 @@ export function waterSurfaceHeights(points: [number, number][]) {
       Math.max(...groundHeights.slice(Math.max(0, index - 2), index + 3)) +
       SURFACE_ABOVE_GROUND_M,
   );
+}
+
+function smoothstep(from: number, to: number, value: number) {
+  const progress = Math.min(Math.max((value - from) / (to - from), 0), 1);
+  return progress * progress * (3 - 2 * progress);
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { Instances } from "../town/InstancedBuildings";
-import { createLakeBeachGeometry, createLakeGeometry } from "./lakeGeometry";
+import { createLakeBeachGeometry } from "./lakeBeachGeometry";
+import { createLakeGeometry } from "./lakeGeometry";
 import { createLakeReedClumpGeometry } from "./lakeReedClumpGeometry";
 import { lakeReedSites } from "./lakeReedSites";
 

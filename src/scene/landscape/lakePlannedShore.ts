@@ -1,12 +1,18 @@
 import { SHORE_Z } from "../../layout/siteGeography";
 
 /** Where the river's delta reaches furthest into the lake, and where the river leaves it. */
-export const RIVER_DELTA_TIP_X = 712;
+export const RIVER_DELTA_TIP_X = 680;
+
+/**
+ * Where the river's banks, having curved apart at its mouth, join the lake's shore on either side of the delta's tip, as distances east.
+ * The delta's front runs level between these points, and the beach stops at them, leaving the stretch between to the river.
+ */
+export const RIVER_MOUTH_SHORE_XS = { west: 620, east: 735 } as const;
 
 /** The stretches of the delta's flanks, as [west, east] limits of x, where reeds grow on either side of the river's mouth. */
 export const DELTA_REED_X_RANGES = [
-  [575, 660],
-  [765, 870],
+  [545, 620],
+  [735, 835],
 ] as const;
 
 /** The shore follows this circle around the town centre, 50 m beyond the town's edge. */
@@ -32,7 +38,8 @@ const HEADLANDS = [-1, 1].map((side) => ({
   outer: 135,
 }));
 
-const DELTA = { west: 172, east: 188, offset: 82 } as const;
+/** The delta, as how far it bulges into the lake, and how far west and east of its tip it reaches along the shore. */
+const DELTA = { offset: 78, west: 175, east: 210 } as const;
 
 /** The western bay's floor, and the stretch over which the shore climbs back out of it to the planned line. */
 const WEST_BAY = { floorZ: 290, startX: -480, length: 420 } as const;
@@ -75,9 +82,17 @@ function headlandZAt(x: number, headland: (typeof HEADLANDS)[number]) {
 /** Returns the shore east of the southern spaceships: close to the planned line, bulging out around the delta. */
 function eastZAt(x: number) {
   const westOfHeadland = smoothstep((HEADLANDS[1]!.x - x) / 60);
-  const deltaReach = x < RIVER_DELTA_TIP_X ? DELTA.west : DELTA.east;
-  const delta = DELTA.offset * bump((x - RIVER_DELTA_TIP_X) / deltaReach);
-  return SHORE_Z + EAST_OFFSET_M + delta - 1000 * westOfHeadland;
+  return SHORE_Z + EAST_OFFSET_M + deltaAt(x) - 1000 * westOfHeadland;
+}
+
+/** Returns how far the delta bulges into the lake at a given distance east: fully along its level front, falling away on either flank. */
+function deltaAt(x: number) {
+  const { west, east } = RIVER_MOUTH_SHORE_XS;
+  const flank =
+    x < RIVER_DELTA_TIP_X
+      ? (west - x) / (west - (RIVER_DELTA_TIP_X - DELTA.west))
+      : (x - east) / (RIVER_DELTA_TIP_X + DELTA.east - east);
+  return DELTA.offset * bump(Math.max(flank, 0));
 }
 
 /** Returns the shore west of the town: on along a wider circle to the bay's floor, then climbing back out to the west. */

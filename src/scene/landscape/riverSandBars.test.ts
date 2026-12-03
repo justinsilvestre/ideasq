@@ -1,15 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  createSandBarGeometry,
-  riverBendSandBars,
-  riverMouthSandBars,
-  riverSandBars,
-} from "./riverSandBars";
-import {
-  RIVER_MOUTH_Z,
-  RIVER_TOWN_REACH,
-  riverCentreLine,
-} from "./riverCourse";
+import { createSandBarGeometry, riverBendSandBars } from "./riverSandBars";
+import { RIVER_TOWN_REACH, riverCentreLine } from "./riverCourse";
 
 const [TOWN_NORTH_Z, TOWN_SOUTH_Z] = RIVER_TOWN_REACH;
 
@@ -57,27 +48,9 @@ describe("riverBendSandBars", () => {
   });
 });
 
-describe("riverMouthSandBars", () => {
-  it("places both bars within 50 m of where the river leaves its delta", () => {
-    const [mouthX] = riverCentreLine().at(-1)!;
-    expect(
-      riverMouthSandBars().every(
-        ({ x, z }) => Math.hypot(x - mouthX, z - RIVER_MOUTH_Z) < 50,
-      ),
-    ).toBe(true);
-  });
-
-  it("lays one bar out in the lake beyond the river's end", () => {
-    const riverEndZ = riverCentreLine().at(-1)![1];
-    expect(
-      riverMouthSandBars().some(({ z, width }) => z - width / 2 > riverEndZ),
-    ).toBe(true);
-  });
-});
-
 describe("createSandBarGeometry", () => {
   it("faces up", () => {
-    const geometry = createSandBarGeometry(riverSandBars());
+    const geometry = createSandBarGeometry(riverBendSandBars());
     expect(geometry.attributes.normal!.getY(0)).toBeCloseTo(1);
   });
 });

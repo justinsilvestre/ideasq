@@ -1,13 +1,7 @@
 import { BufferGeometry, Color, Float32BufferAttribute } from "three";
 import { createSeededRandom, randomBetween } from "../../createSeededRandom";
 import { riverPointFrames } from "./riverBends";
-import { LAKE_SURFACE_Y } from "./lakeGeometry";
-import {
-  RIVER_MOUTH_Z,
-  RIVER_TOWN_REACH,
-  riverCentreLine,
-  riverWidthAt,
-} from "./riverCourse";
+import { RIVER_TOWN_REACH, riverCentreLine, riverWidthAt } from "./riverCourse";
 import { waterSurfaceHeights } from "./riverGeometry";
 import { SAND_BAR_COLOUR } from "./waterColour";
 
@@ -31,38 +25,6 @@ const INSIDE_SHARE = 0.6;
 const RIM_POINT_COUNT = 12;
 /** How far upstream of the town's reach of the river the bars stop, so that none reaches into it. */
 const TOWN_CLEARANCE_M = 40;
-
-/** Returns the river's pale sand bars: in its sharpest bends upstream, and at its mouth. */
-export function riverSandBars() {
-  return [...riverBendSandBars(), ...riverMouthSandBars()];
-}
-
-/** Returns two bars at the river's mouth: one inside the flare on its western side, and one just out in the lake across the flow. */
-export function riverMouthSandBars() {
-  const centreLine = riverCentreLine();
-  const heights = waterSurfaceHeights(centreLine);
-  const index = centreLine.findIndex(([, z]) => z >= RIVER_MOUTH_Z - 12);
-  const [x, z] = centreLine[index]!;
-  const [endX] = centreLine.at(-1)!;
-  return [
-    {
-      x: x - 0.55 * (riverWidthAt(z) / 2),
-      z,
-      y: heights[index]! + RISE_ABOVE_WATER_M,
-      length: 22,
-      width: 8,
-      angle: Math.PI / 2,
-    },
-    {
-      x: endX,
-      z: RIVER_MOUTH_Z + 32,
-      y: LAKE_SURFACE_Y + RISE_ABOVE_WATER_M,
-      length: 34,
-      width: 10,
-      angle: 0,
-    },
-  ] satisfies SandBar[];
-}
 
 /** Returns sand bars on the inside of the river's sharpest bends, away from the town. */
 export function riverBendSandBars() {

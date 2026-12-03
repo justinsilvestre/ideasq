@@ -2,22 +2,17 @@ import { Color } from "three";
 import { SHORE_Z } from "../../layout/siteGeography";
 import type { GridVertex } from "./lakeAndRiverGrid";
 import { createGridGeometry } from "./lakeAndRiverGrid";
-import { lakeBeachWidthAt, lakeShoreZAt } from "./lakeShore";
+import { lakeShoreZAt } from "./lakeShore";
 import {
-  BEACH_SAND_COLOUR,
   DEEP_WATER_COLOUR,
   MID_WATER_COLOUR,
   SHALLOW_WATER_COLOUR,
-  WET_SAND_COLOUR,
 } from "./waterColour";
 
 export const LAKE_HALF_WIDTH_M = 6000;
 export const LAKE_FAR_Z = SHORE_Z + 6000;
 export const LAKE_SURFACE_Y = 0.3;
-const BEACH_Y = 0.15;
 const SAMPLE_SPACING_M = 5;
-/** How far the sand runs on under the water, so that no gap shows at the waterline. */
-const SAND_UNDER_WATER_M = 2;
 
 const shallow = new Color(SHALLOW_WATER_COLOUR);
 const mid = new Color(MID_WATER_COLOUR);
@@ -32,6 +27,16 @@ const DEPTH_BANDS: [number, Color][] = [
   [600, deep],
 ];
 
+/** Returns the colour of the lake's water at a given distance offshore, in metres. */
+export function lakeColourAt(offshore: number) {
+  const next = DEPTH_BANDS.findIndex(([distance]) => distance > offshore);
+  if (next === -1) return deep.clone();
+  const [from, fromColour] = DEPTH_BANDS[Math.max(next - 1, 0)]!;
+  const [to, toColour] = DEPTH_BANDS[next]!;
+  const progress = Math.max((offshore - from) / (to - from), 0);
+  return fromColour.clone().lerp(toColour, progress);
+}
+
 /** Builds the lake's surface, from its ragged shore to its far edge, shading from shallow to deep water. */
 export function createLakeGeometry() {
   return createGridGeometry(
@@ -42,21 +47,6 @@ export function createLakeGeometry() {
           vertexAt(x, shoreZ + offshore, LAKE_SURFACE_Y, colour),
         ),
         vertexAt(x, LAKE_FAR_Z, LAKE_SURFACE_Y, deep),
-      ];
-    }),
-  );
-}
-
-/** Builds the sand beach landward of the shore, dry inland and darker at the waterline. */
-export function createLakeBeachGeometry() {
-  const dry = new Color(BEACH_SAND_COLOUR);
-  const wet = new Color(WET_SAND_COLOUR);
-  return createGridGeometry(
-    shoreXs().map((x) => {
-      const shoreZ = lakeShoreZAt(x);
-      return [
-        vertexAt(x, shoreZ - lakeBeachWidthAt(x), BEACH_Y, dry),
-        vertexAt(x, shoreZ + SAND_UNDER_WATER_M, BEACH_Y, wet),
       ];
     }),
   );

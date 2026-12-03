@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BufferGeometry } from "three";
 import {
-  createLakeBeachGeometry,
   createLakeGeometry,
   LAKE_HALF_WIDTH_M,
   LAKE_SURFACE_Y,
@@ -48,18 +47,5 @@ describe("createLakeGeometry", () => {
     const brightnessAt = (index: number) =>
       colours.getX(index) + colours.getY(index) + colours.getZ(index);
     expect(brightnessAt(0)).toBeGreaterThan(brightnessAt(5));
-  });
-});
-
-describe("createLakeBeachGeometry", () => {
-  it("faces up", () => {
-    const normals = createLakeBeachGeometry().attributes.normal!;
-    expect(normals.getY(0)).toBeCloseTo(1);
-  });
-
-  it("lies below the water", () => {
-    expect(Math.max(...columnOf(createLakeBeachGeometry(), "Y"))).toBeLessThan(
-      LAKE_SURFACE_Y,
-    );
   });
 });

@@ -3,7 +3,7 @@ import {
   MOUNTAIN_FOOT_Z,
   unterracedHeightAt,
 } from "../../layout/siteGeography";
-import { riverCentreLine, riverWidthAt } from "./riverCourse";
+import { denseRiverCentreLine, riverWidthAt } from "./riverCourse";
 import { createRiverGeometry, waterSurfaceHeights } from "./riverGeometry";
 
 describe("waterSurfaceHeights", () => {
@@ -21,9 +21,9 @@ describe("waterSurfaceHeights", () => {
 });
 
 describe("createRiverGeometry", () => {
-  it("places four vertices across the river at each centre-line point", () => {
+  it("places nine vertices across the river at each point of its densely sampled centre line", () => {
     expect(createRiverGeometry().attributes.position!.count).toBe(
-      4 * riverCentreLine().length,
+      9 * denseRiverCentreLine().length,
     );
   });
 
@@ -36,14 +36,14 @@ describe("createRiverGeometry", () => {
   it("spans the river's width at its source", () => {
     const positions = createRiverGeometry().attributes.position!;
     const width = Math.hypot(
-      positions.getX(3) - positions.getX(0),
-      positions.getZ(3) - positions.getZ(0),
+      positions.getX(8) - positions.getX(0),
+      positions.getZ(8) - positions.getZ(0),
     );
-    expect(width).toBeCloseTo(riverWidthAt(riverCentreLine()[0]![1]), 3);
+    expect(width).toBeCloseTo(riverWidthAt(denseRiverCentreLine()[0]![1]), 3);
   });
 
   it("is lighter at the banks than in mid-stream", () => {
     const colours = createRiverGeometry().attributes.color!;
-    expect(colours.getX(0)).toBeGreaterThan(colours.getX(1));
+    expect(colours.getX(0)).toBeGreaterThan(colours.getX(4));
   });
 });
