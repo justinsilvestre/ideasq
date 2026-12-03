@@ -8,9 +8,9 @@ const CENTRAL_RADIUS_M = 120;
 const ELEVATION = (38 / 180) * Math.PI;
 
 /** How far the camera stands back, relative to the radius of the featured area. */
-const DISTANCE_PER_RADIUS = 2.6;
+const DISTANCE_PER_RADIUS = 3.1;
 
-const MIN_DISTANCE_M = 170;
+const MIN_DISTANCE_M = 120;
 
 /**
  * Returns a camera view that frames the given footprints:

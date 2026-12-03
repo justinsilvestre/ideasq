@@ -8,10 +8,12 @@ test.describe.configure({ timeout: 120_000 });
 const STOPS = [
   { id: "overview", title: "The settlement" },
   { id: "distribution-centres", title: "Distribution centres" },
+  { id: "distribution-centre", title: "A distribution centre" },
   { id: "administration", title: "Administration" },
   { id: "central-storage", title: "Central storage" },
   { id: "vehicle-workshop", title: "Vehicle workshop" },
   { id: "specialist-stores", title: "Specialist stores" },
+  { id: "specialist-store", title: "A specialist store" },
   { id: "court", title: "Court" },
   { id: "parliament", title: "Parliament" },
   { id: "police", title: "Police department" },
@@ -87,7 +89,7 @@ test.describe("the governance tour", () => {
 
     test("counts the steps", async ({ page }) => {
       await tourNav(page).getByRole("button", { name: "Next stop" }).click();
-      await expect(tourNav(page)).toContainText("2 / 9");
+      await expect(tourNav(page)).toContainText(`2 / ${STOPS.length}`);
     });
   });
 

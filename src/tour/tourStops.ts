@@ -25,6 +25,7 @@ import {
 } from "../layout/townPlacements";
 import type { CameraView } from "./CameraView";
 import type { Footprint } from "./Footprint";
+import { framedFootprints } from "./framedFootprints";
 import { framingView } from "./framingView";
 import { buildingHeight, floorArea, formatArea } from "./tourFigures";
 import { OVERVIEW_ID } from "./tourHash";
@@ -52,6 +53,43 @@ const DISTRIBUTION_CENTRE = NEIGHBOURHOOD_CENTRE_PLAN.find(
   (building) => building.use === "distribution",
 ) ?? { width: 0, depth: 0, storeys: 1, along: 0, radius: 0 };
 
+const DISTRIBUTION_CENTRES_STOP = buildingStop({
+  id: "distribution-centres",
+  title: "Distribution centres",
+  amount: "10",
+  comment: "Includes groceries, necessities and pharmacies.",
+  models: ["distribution"],
+  footprints: NEIGHBOURHOODS.map(({ bisector, greenwayDirection }) =>
+    footprintAt(
+      siteOnBoulevard(bisector, DISTRIBUTION_CENTRE, greenwayDirection),
+      DISTRIBUTION_CENTRE,
+    ),
+  ),
+  figures: [
+    {
+      label: "Floor area, each",
+      value: formatArea(floorArea(DISTRIBUTION_CENTRE)),
+    },
+    { label: "Residents served by each", value: "about 1,000" },
+  ],
+});
+
+const SPECIALIST_STORES_STOP = civicStop({
+  id: "specialist-stores",
+  title: "Specialist stores",
+  amount: "2 to 4",
+  comment:
+    "Stores for hardware, furniture, tool renting and the like, each with an attached workshop for repairs.",
+  uses: ["specialistStore", "storeRepairShop"],
+  figures: [
+    { label: "Stores in the plan", value: String(STORE_COUNT) },
+    {
+      label: "Longest walk to one",
+      value: `${Math.round(farthestWalkToNearestStore(STORE_COUNT, STORE_RING_RADIUS_M, TOWN_RADIUS_M) / 10) * 10} m`,
+    },
+  ],
+});
+
 export const TOUR_STOPS = [
   {
     id: OVERVIEW_ID,
@@ -62,24 +100,17 @@ export const TOUR_STOPS = [
     models: [],
     footprints: [],
   },
-  buildingStop({
-    id: "distribution-centres",
-    title: "Distribution centres",
-    amount: "10",
-    comment: "Includes groceries, necessities and pharmacies.",
-    models: ["distribution"],
-    footprints: NEIGHBOURHOODS.map(({ bisector, greenwayDirection }) =>
-      footprintAt(
-        siteOnBoulevard(bisector, DISTRIBUTION_CENTRE, greenwayDirection),
-        DISTRIBUTION_CENTRE,
-      ),
-    ),
+  DISTRIBUTION_CENTRES_STOP,
+  closeUpStop(DISTRIBUTION_CENTRES_STOP, {
+    id: "distribution-centre",
+    title: "A distribution centre",
+    comment:
+      "A glazed lantern lights the hall, and a veranda shelters market stalls toward the tram stop.",
     figures: [
       {
-        label: "Floor area, each",
+        label: "Floor area",
         value: formatArea(floorArea(DISTRIBUTION_CENTRE)),
       },
-      { label: "Residents served by each", value: "about 1,000" },
     ],
   }),
   civicStop({
@@ -105,18 +136,19 @@ export const TOUR_STOPS = [
     comment: "Hall for repairing trucks, buses and train carriages.",
     uses: ["repairWorkshop"],
   }),
-  civicStop({
-    id: "specialist-stores",
-    title: "Specialist stores",
-    amount: "2 to 4",
+  SPECIALIST_STORES_STOP,
+  closeUpStop(SPECIALIST_STORES_STOP, {
+    id: "specialist-store",
+    title: "A specialist store",
     comment:
-      "Stores for hardware, furniture, tool renting and the like, each with an attached workshop for repairs.",
-    uses: ["specialistStore", "storeRepairShop"],
+      "Shopfronts under striped awnings, beside a small repair workshop with a roller door.",
     figures: [
-      { label: "Stores in the plan", value: String(STORE_COUNT) },
       {
-        label: "Longest walk to one",
-        value: `${Math.round(farthestWalkToNearestStore(STORE_COUNT, STORE_RING_RADIUS_M, TOWN_RADIUS_M) / 10) * 10} m`,
+        label: "Floor area",
+        value: formatArea(
+          floorArea(CIVIC_BUILDINGS.specialistStore) +
+            floorArea(CIVIC_BUILDINGS.storeRepairShop),
+        ),
       },
     ],
   }),
@@ -151,6 +183,22 @@ export const TOUR_STOPS = [
 
 function buildingStop(stop: Omit<TourStop, "view">): TourStop {
   return { ...stop, view: framingView(stop.footprints) };
+}
+
+/**
+ * Builds a stop that follows one of buildings spread across the town, and shows the nearest of them up close.
+ * It features the same buildings, so that the others stay marked when the viewer looks around.
+ */
+function closeUpStop(
+  { models, footprints }: TourStop,
+  stop: Pick<TourStop, "id" | "title" | "comment" | "figures">,
+): TourStop {
+  return {
+    ...stop,
+    models,
+    footprints,
+    view: framingView(framedFootprints(footprints)),
+  };
 }
 
 /** Builds a stop for town-wide buildings, adding the floor area they have as placed to its figures. */
