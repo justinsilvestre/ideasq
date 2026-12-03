@@ -12,8 +12,15 @@ type Shape = {
   heightM?: number;
 };
 
-/** Where one copy stands, with an optional size relative to the geometry and an optional colour of its own. */
-export type InstanceSite = Site & { scale?: number; color?: string };
+/**
+ * Where one copy stands, with an optional size relative to the geometry, an optional colour of its own,
+ * and the height of the ground beneath it where that is not level.
+ */
+export type InstanceSite = Site & {
+  scale?: number;
+  color?: string;
+  y?: number;
+};
 
 const EAVE_OVERHANG_M = 1.5;
 const ROOF_PITCH = 0.38;
@@ -52,8 +59,8 @@ export function InstancedBuildings({
   );
 }
 
-function withoutColor({ x, z, rotation }: InstanceSite): InstanceSite {
-  return { x, z, rotation };
+function withoutColor({ x, z, rotation, y }: InstanceSite): InstanceSite {
+  return { x, z, rotation, y };
 }
 
 /** Returns the height of the walls: a hall's own height, or that of its storeys. */
@@ -71,7 +78,7 @@ function buildingGeometries(shape: Shape) {
   return { walls, roof };
 }
 
-/** Places one instanced mesh at every site, raised to height `y` times the site's scale. */
+/** Places one instanced mesh at every site, raised to height `y` times the site's scale above the site's ground. */
 export function Instances({
   geometry,
   sites,
@@ -103,7 +110,7 @@ function placeInstances(mesh: InstancedMesh, sites: InstanceSite[], y: number) {
   const color = new Color();
   sites.forEach((site, index) => {
     const scale = site.scale ?? 1;
-    dummy.position.set(site.x, y * scale, site.z);
+    dummy.position.set(site.x, (site.y ?? 0) + y * scale, site.z);
     dummy.rotation.set(0, site.rotation, 0);
     dummy.scale.setScalar(scale);
     dummy.updateMatrix();

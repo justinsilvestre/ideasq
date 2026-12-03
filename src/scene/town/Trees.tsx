@@ -13,7 +13,14 @@ export function Trees({ sites }: { sites: InstanceSite[] }) {
     [],
   );
   const trunkSites = useMemo(
-    () => sites.map(({ x, z, rotation, scale }) => ({ x, z, rotation, scale })),
+    () =>
+      sites.map(({ x, z, y, rotation, scale }) => ({
+        x,
+        z,
+        y,
+        rotation,
+        scale,
+      })),
     [sites],
   );
   return (
