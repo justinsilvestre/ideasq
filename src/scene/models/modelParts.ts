@@ -49,3 +49,14 @@ export function column(
 export function mergeParts(parts: BufferGeometry[]) {
   return mergeGeometries(parts) as BufferGeometry;
 }
+
+/** Returns a triangular gable of the given width, height and depth, with its base centred on `at`. */
+export function pediment(size: Vector, at: Vector, colour: string) {
+  const geometry = new BoxGeometry(...size);
+  const positions = geometry.getAttribute("position");
+  for (let index = 0; index < positions.count; index++) {
+    if (positions.getY(index) > 0) positions.setX(index, 0);
+  }
+  geometry.computeVertexNormals();
+  return part(geometry, colour, [at[0], at[1] + size[1] / 2, at[2]]);
+}

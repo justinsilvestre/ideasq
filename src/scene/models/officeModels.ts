@@ -10,7 +10,7 @@ import {
 } from "./buildingParts";
 import type { Shape } from "./genericModel";
 import { DOOR_COLOUR } from "./genericModel";
-import { box, column, mergeParts, part } from "./modelParts";
+import { box, column, mergeParts, part, pediment } from "./modelParts";
 import { flatRoof } from "./roofParts";
 
 const ARCADE_DEPTH_M = 3.5;
@@ -184,25 +184,10 @@ function portico(front: number, top: number, palette: Palette) {
     ),
     pediment(
       [width + 0.6, 2.6, depth + 0.6],
-      [front + depth / 2, top],
+      [0, top, front + depth / 2],
       palette.trim,
     ),
   ];
-}
-
-/** Returns a triangular gable of the given width, height and depth, standing on `y` and centred on `z`. */
-function pediment(
-  size: [number, number, number],
-  [z, y]: [number, number],
-  colour: string,
-) {
-  const geometry = new BoxGeometry(...size);
-  const positions = geometry.getAttribute("position");
-  for (let index = 0; index < positions.count; index++) {
-    if (positions.getY(index) > 0) positions.setX(index, 0);
-  }
-  geometry.computeVertexNormals();
-  return part(geometry, colour, [0, y + size[1] / 2, z]);
 }
 
 function steps(front: number, width: number, height: number, colour: string) {

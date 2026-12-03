@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { NEIGHBOURHOODS } from "../../layout/neighbourhoodSites";
 import {
   NEIGHBOURHOOD_CENTRE_PLAN,
@@ -6,7 +7,9 @@ import {
   STOP_SQUARE_WIDTH_M,
 } from "../../layout/ringBoulevard";
 import { MEADOW_COLOUR, PAVING_COLOUR } from "./groundColours";
-import { InstancedBuildings } from "./InstancedBuildings";
+import { genericModel } from "../models/genericModel";
+import { InstancedModel } from "../models/InstancedModel";
+import { distributionCentreModel } from "../models/shopModels";
 import { RingSector } from "./RingSector";
 
 const { innerRadius, outerRadius } = RING_BOULEVARD;
@@ -45,16 +48,28 @@ export function RingBoulevard() {
         />
       ))}
       {NEIGHBOURHOOD_CENTRE_PLAN.map((building) => (
-        <InstancedBuildings
-          key={building.use}
-          shape={building}
-          sites={NEIGHBOURHOODS.map(({ bisector, greenwayDirection }) =>
-            siteOnBoulevard(bisector, building, greenwayDirection),
-          )}
-          wallColor="#f6e8cf"
-          roofColor={ROOF_COLORS[building.use]}
-        />
+        <CentreBuilding key={building.use} building={building} />
       ))}
     </group>
   );
+}
+
+type CentreBuildingPlan = (typeof NEIGHBOURHOOD_CENTRE_PLAN)[number];
+
+/** Draws one building of the neighbourhood-centre plan in every neighbourhood. */
+function CentreBuilding({ building }: { building: CentreBuildingPlan }) {
+  const geometry = useMemo(() => {
+    const roof = ROOF_COLORS[building.use];
+    return building.use === "distribution"
+      ? distributionCentreModel(building, roof)
+      : genericModel(building, roof);
+  }, [building]);
+  const sites = useMemo(
+    () =>
+      NEIGHBOURHOODS.map(({ bisector, greenwayDirection }) =>
+        siteOnBoulevard(bisector, building, greenwayDirection),
+      ),
+    [building],
+  );
+  return <InstancedModel geometry={geometry} sites={sites} />;
 }
