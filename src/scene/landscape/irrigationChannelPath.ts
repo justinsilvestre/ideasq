@@ -2,6 +2,7 @@ import {
   MOUNTAIN_FOOT_Z,
   riverXAt,
   terrainHeightAt,
+  unterracedHeightAt,
 } from "../../layout/siteGeography";
 
 const EAST_LIMIT_X = 1600;
@@ -19,7 +20,7 @@ export function irrigationChannelPath(height: number) {
   for (let x = EAST_LIMIT_X; x >= WEST_LIMIT_X; x -= PATH_SPACING_M) {
     const z = terraceMiddleZ(x, height);
     if (z !== undefined && x < riverXAt(z))
-      path.push([x, height + WATER_ABOVE_TERRACE_M, z]);
+      path.push([x, unterracedHeightAt(x, z) + WATER_ABOVE_TERRACE_M, z]);
   }
   return path;
 }
