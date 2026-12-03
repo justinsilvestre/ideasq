@@ -1,11 +1,18 @@
 import clsx from "clsx";
+import type { ReactNode } from "react";
 import { useEffect, useId, useReducer, useRef } from "react";
 
 /**
- * The site's title, a short description and how to move the view.
+ * A page's title, its short `description` and how to move the view.
  * On a small screen the description folds away when its button is pressed or once the viewer touches the scene, leaving only the title.
  */
-export function SiteHeader() {
+export function SiteHeader({
+  title,
+  description,
+}: {
+  title: string;
+  description: ReactNode;
+}) {
   const [isOpen, dispatch] = useReducer(openReducer, true);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const descriptionId = useId();
@@ -13,9 +20,7 @@ export function SiteHeader() {
   return (
     <header className="pointer-events-none absolute top-4 left-4 rounded-lg bg-white/70 px-5 py-4 text-stone-800 shadow-sm backdrop-blur-sm max-sm:top-3 max-sm:left-3 max-sm:max-w-[calc(100%-1.5rem)] max-sm:px-3 max-sm:py-2">
       <div className="flex items-center gap-2">
-        <h1 className="text-2xl font-semibold max-sm:text-lg">
-          Settlement layout
-        </h1>
+        <h1 className="text-2xl font-semibold max-sm:text-lg">{title}</h1>
         <button
           ref={buttonRef}
           type="button"
@@ -35,10 +40,7 @@ export function SiteHeader() {
           !isOpen && "max-sm:hidden",
         )}
       >
-        <p>
-          One compact town of 10,000 people in ten neighbourhoods, between a
-          lake and terraced mountains.
-        </p>
+        <p>{description}</p>
         <p className="mt-1 pointer-fine:hidden">
           Drag with one finger to turn the view, drag with two to move it, and
           pinch to zoom.

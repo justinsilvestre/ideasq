@@ -115,3 +115,55 @@ test.describe("the site on a phone", () => {
     ).toHaveText("The House of Spirits");
   });
 });
+
+test.describe("the neighbourhood page on a phone", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/neighbourhood-slice.html");
+    await page.getByText("Meeting hall", { exact: true }).waitFor();
+  });
+
+  test("explains the touch gestures", async ({ page }) => {
+    await expect(page.getByText(/pinch to zoom/)).toBeVisible();
+  });
+
+  test("keeps the page still while the viewer drags across the scene", async ({
+    page,
+  }) => {
+    await dragAcrossScene(page);
+    await expect
+      .poll(() => page.evaluate(() => window.visualViewport?.pageTop ?? 0))
+      .toBe(0);
+  });
+
+  test("offers a button that resets the view", async ({ page }) => {
+    await expect(
+      page.getByRole("button", { name: "Reset view" }),
+    ).toBeVisible();
+  });
+
+  test("fits its controls within the screen", async ({ page }) => {
+    const box = await page
+      .getByRole("navigation", { name: "Neighbourhood page" })
+      .boundingBox();
+    const viewport = page.viewportSize();
+    expect((box?.x ?? -1) + (box?.width ?? Infinity)).toBeLessThanOrEqual(
+      viewport?.width ?? 0,
+    );
+  });
+
+  test("names a building, with its size, when the viewer taps it", async ({
+    page,
+  }) => {
+    // The meeting hall's roof, in the opening view.
+    await tapScene(page, 0.77, 0.442);
+    await expect(page.getByText("22 × 15 m, 2 storeys")).toBeVisible();
+  });
+
+  test("reaches the whole settlement from its menu", async ({ page }) => {
+    await page.getByRole("button", { name: "Menu" }).tap();
+    await page
+      .getByRole("link", { name: "Explore the settlement freely" })
+      .tap();
+    await expect(page).toHaveURL(/#explore$/);
+  });
+});

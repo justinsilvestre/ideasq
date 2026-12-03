@@ -45,7 +45,10 @@ export function App() {
           onFeature={setShownFeatured}
         />
       </Canvas>
-      <SiteHeader />
+      <SiteHeader
+        title="Settlement layout"
+        description="One compact town of 10,000 people in ten neighbourhoods, between a lake and terraced mountains."
+      />
       <TourOverlay tour={tour} onResetView={resetView} />
     </main>
   );

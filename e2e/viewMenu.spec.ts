@@ -116,7 +116,7 @@ test.describe("the view menu", () => {
 test.describe("the neighbourhood page", () => {
   test("links back to the whole settlement", async ({ page }) => {
     await page.goto("/neighbourhood-slice.html");
-    await page.getByRole("link", { name: "← The whole settlement" }).click();
+    await page.getByRole("link", { name: "The whole settlement" }).click();
     await expect(captionHeading(page)).toHaveText("The settlement");
   });
 
