@@ -9,7 +9,7 @@ import { createTerraceMaterial } from "./terraceMaterial";
  */
 const PLAIN_SOUTH_Z = SHORE_Z + 250;
 const PLAIN_SPACING_M = 12;
-const TERRACE_BAND_DEPTH_M = 760;
+const TERRACE_BAND_DEPTH_M = 900;
 const TERRACE_SPACING_M = 5;
 const MOUNTAIN_SPACING_M = 20;
 const FAR_Z = -5000;

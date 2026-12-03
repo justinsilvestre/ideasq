@@ -44,7 +44,9 @@ describe("terrainHeightAt", () => {
   });
 
   it("rises steeply enough to stand close behind the town", () => {
-    expect(terrainHeightAt(-400, MOUNTAIN_FOOT_Z - 1000)).toBeGreaterThan(400);
+    expect(terrainHeightAt(-400, mountainFootZAt(-400) - 1000)).toBeGreaterThan(
+      400,
+    );
   });
 
   it("dips toward the river's valley", () => {

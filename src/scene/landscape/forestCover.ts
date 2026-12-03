@@ -7,6 +7,7 @@ import {
 } from "../../layout/siteGeography";
 import { DISTRIBUTION_YARD_SITE } from "../../layout/townPlacements";
 import { SHORE_PARK_X_RANGE, shoreParkBackZAt } from "../town/shoreParkPlan";
+import { RIVER_DELTA_TIP_X } from "./lakePlannedShore";
 import { lakeShoreZAt } from "./lakeShore";
 import { hillHeightAt } from "./lowlandHills";
 import { meadowPatchAt } from "./plainGroundGeometry";
@@ -14,9 +15,14 @@ import { meadowPatchAt } from "./plainGroundGeometry";
 /** Height in metres above which the highest ridges show bare rock through the forest. */
 export const TREE_LINE_M = 1150;
 
-/** Forest grows in gullies deeper than this, on the scale of `spurAt`, among the terraces. */
-const GULLY_FOREST_DEPTH = -0.5;
-/** Metres of woodland, as `woodlandAt` measures it, for each unit of gully depth beyond `GULLY_FOREST_DEPTH`. */
+/**
+ * Among the terraces, forest runs down each gully from the slopes above as a tongue that narrows to a point.
+ * At the top terrace it fills a gully wherever `spurAt` falls below `GULLY_MOUTH_DEPTH`.
+ * It ends between these two shares of the terraced slope's height, differently from gully to gully.
+ */
+const GULLY_MOUTH_DEPTH = -0.2;
+const GULLY_TONGUE_END_SHARES = [0.25, 0.8] as const;
+/** Metres of woodland, as `woodlandAt` measures it, for each unit of gully depth beyond the depth at which forest grows. */
 const GULLY_SCALE_M = 120;
 /** The forest above the terraces begins this far above the top terrace, give or take `TERRACE_EDGE_WANDER_M`. */
 const FOREST_ABOVE_TERRACES_M = 12;
@@ -26,9 +32,14 @@ const MOUNTAIN_RIVER_CLEARANCE_M = 85;
 /** The woods give way to open meadow around the town, fully inside the inner distance from its centre. */
 const TOWN_CLEARING = { inner: 600, outer: 760 };
 const LOWLAND_RIVER_CLEARANCE_M = 45;
+/**
+ * Across its delta the river leaves its planned line for the delta's tip.
+ * The woods keep these distances west and east of the tip, south of this distance south.
+ */
+const DELTA_CLEARING = { west: 90, east: 65, northZ: 470 };
 const PASTURE_AREA = { maxX: 1160, minZ: 230, maxZ: 540 };
 const DISTRIBUTION_YARD_CLEARANCE_M = 130;
-const BEACH_CLEARANCE_M = 24;
+const BEACH_CLEARANCE_M = 45;
 const SHORE_PARK_CLEARANCE_M = 10;
 /** A strip of meadow this wide runs along the mountains' foot, below the lowest terraces. */
 const FOOT_MEADOW_M = 30;
@@ -83,19 +94,32 @@ export function canopyHeightAt(x: number, z: number) {
   );
 }
 
-/** Forest fills the gullies among the terraces and the slopes above them, below the bare ridges and back from the river. */
+/** Forest covers the slopes above the terraces and reaches down the gullies among them, below the bare ridges and back from the river. */
 function mountainForestAt(x: number, z: number) {
   const height = unterracedHeightAt(x, z);
   const terraceEdge =
     TERRACE_TOP_M +
     FOREST_ABOVE_TERRACES_M +
     TERRACE_EDGE_WANDER_M * Math.sin(x / 140 + Math.sin(z / 90));
-  const inGully = (GULLY_FOREST_DEPTH - spurAt(x, z)) * GULLY_SCALE_M;
+  const inGully =
+    (gullyForestDepthAt(x, height) - spurAt(x, z)) * GULLY_SCALE_M;
   return Math.min(
     Math.max(height - terraceEdge, inGully),
     TREE_LINE_M - height,
     Math.abs(x - riverXAt(z)) - MOUNTAIN_RIVER_CLEARANCE_M,
   );
+}
+
+/**
+ * Returns the gully depth, on the scale of `spurAt`, below which forest grows at a given height on the terraced slope.
+ * It falls steadily downhill, so that the forest narrows, and passes the deepest gully's depth where the tongue ends.
+ */
+function gullyForestDepthAt(x: number, height: number) {
+  const [lowest, highest] = GULLY_TONGUE_END_SHARES;
+  const endShare =
+    (lowest + highest) / 2 + ((highest - lowest) / 2) * Math.sin(x / 230 + 1);
+  const belowTop = (TERRACE_TOP_M - height) / (TERRACE_TOP_M * (1 - endShare));
+  return GULLY_MOUTH_DEPTH - (GULLY_MOUTH_DEPTH + 1) * belowTop;
 }
 
 /** Woods cover the plain beyond the town's clearing, except on the river, pasture, shore park, beach, the mountains' foot and a few glades. */
@@ -110,11 +134,20 @@ function lowlandWoodsAt(x: number, z: number) {
     glade,
     Math.abs(x - riverXAt(z)) - LOWLAND_RIVER_CLEARANCE_M,
     distanceOutsidePasture(x, z),
+    distanceOutsideRiverDelta(x, z),
     distanceOutsideShorePark(x, z),
     Math.hypot(x - DISTRIBUTION_YARD_SITE.x, z - DISTRIBUTION_YARD_SITE.z) -
       DISTRIBUTION_YARD_CLEARANCE_M,
     lakeShoreZAt(x) - BEACH_CLEARANCE_M - z,
     z - mountainFootZAt(x) - FOOT_MEADOW_M,
+  );
+}
+
+function distanceOutsideRiverDelta(x: number, z: number) {
+  return Math.max(
+    RIVER_DELTA_TIP_X - DELTA_CLEARING.west - x,
+    x - RIVER_DELTA_TIP_X - DELTA_CLEARING.east,
+    DELTA_CLEARING.northZ - z,
   );
 }
 

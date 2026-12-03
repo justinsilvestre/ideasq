@@ -11,15 +11,18 @@ export const SHORE_Z = 520;
 
 /**
  * Where the level ground ends and the mountains begin, north of the town.
- * Away from the town the foot wanders further north, by up to `FOOT_RECESS_M`.
+ * Only right behind the town does the foot touch this line. Elsewhere it curves further north.
  */
 export const MOUNTAIN_FOOT_Z = -620;
 
-const FOOT_RECESS_M = 150;
+/** The foot swings north in broad bays, up to this deep. */
+const FOOT_BAY_M = 200;
 
-/** The foot keeps to its planned line for this distance either side of the town's north–south axis, then wanders. */
-const FOOT_HELD_HALF_WIDTH_M = 300;
-const FOOT_WANDER_START_M = 400;
+/** Each gully also cuts a small bay into the foot, up to this deep, between the toes of the spurs on either side. */
+const FOOT_GULLY_BAY_M = 80;
+
+/** The foot curves away from its planned line over this distance either side of the town's north–south axis. */
+const FOOT_TOE_HALF_WIDTH_M = 300;
 
 /** Height of each terrace above the one below. The steps are tall, so that a few broad terraces show from the town. */
 export const TERRACE_STEP_M = 10;
@@ -105,14 +108,18 @@ export function unterracedHeightAt(x: number, z: number) {
   return slopeHeight * ridges * (0.1 + 0.9 * valley);
 }
 
-/** Returns where the mountains begin at a given distance east: on the planned line behind the town, and further north elsewhere. */
+/**
+ * Returns where the mountains begin at a given distance east: on the planned line behind the town, and further north elsewhere.
+ * The foot curves round the toe of each spur and back into each gully, within broader bays.
+ */
 export function mountainFootZAt(x: number) {
-  const wander =
+  const bay =
     0.5 + 0.3 * Math.sin(x / 380 + 0.7) + 0.2 * Math.sin(x / 170 + 2.1);
-  const hold = smoothstep(
-    (Math.abs(x) - FOOT_HELD_HALF_WIDTH_M) / FOOT_WANDER_START_M,
+  const gullyBay = (1 - spurAt(x, MOUNTAIN_FOOT_Z)) / 2;
+  const hold = smoothstep(Math.abs(x) / FOOT_TOE_HALF_WIDTH_M);
+  return (
+    MOUNTAIN_FOOT_Z - (FOOT_BAY_M * bay + FOOT_GULLY_BAY_M * gullyBay) * hold
   );
-  return MOUNTAIN_FOOT_Z - FOOT_RECESS_M * wander * hold;
 }
 
 /**
