@@ -6,7 +6,7 @@ The site has several views, and one menu reaches all of them. It serves the pres
 - **The tour stops**, one for each governance building (see [the governance tour](governance-tour.md)).
 - **The places to explore**, from the central square out to the rice terraces (see [exploring the settlement's places](exploring-places.md)).
 - **Free exploration**, where the tour's caption and step buttons step aside so the viewer can roam the settlement.
-- **A neighbourhood up close**, a separate page showing a slice of one neighbourhood in detail, with the reasoning behind its dimensions.
+- **A neighbourhood up close**, a separate page showing a slice of one neighbourhood in detail (see [a neighbourhood up close](neighbourhood-slice.md)).
 
 ## Opening and closing the menu
 
@@ -44,7 +44,7 @@ A visitor to the site,
 - when they choose "A neighbourhood up close",
   - [x] sees the neighbourhood page.
 - when they are on the neighbourhood page,
-  - [x] sees a link back to the whole settlement above its title.
+  - [x] sees a link back to the whole settlement at the bottom of the screen.
   - [x] finds the same menu beside that link, reaching every other view.
 
 ## Sharing a view
