@@ -2,6 +2,14 @@
 
 Research and planning for the layout of a compact town of 10,000 people, with a 3D website that illustrates the plan.
 
+## Concept
+
+We are tasked with planning the *governance* of a settlement on a new Earth-like planet. (The other topics out of our scope are education, healthcare, agricultre and art/culture. We are coordinating with the other groups responsible for those areas to the extent that our mutual decisions impact each other's planning and operations.) We have arrived from Earth as a group of 10,000 people, with the same demographic distribution in terms of age, gender, ethnicity, religion, health, and skills as the current European population. We are landing at the equator, where there are equal day and night cycles, abundant sunlight, fertile soil, navigable rivers, and lakes. The planet has similar flora to Earth, but no animal life. 
+
+Our goal is to create a society that prioritizes sustainability, equality, and community well-being. We've decided to aim for a communal living system with collective land ownership and a social system encouraging shared childcare responsibilities rather than traditional nuclear family structures. We have settled on a basic governance structure, legal framework, and social policies that will support this vision.
+
+This is the plan for the physical layout of the settlement, including housing, communal spaces, and essential infrastructure. We aim to inform our layout decisions are based on the best available knowledge and practices, and to back everything up with numbers wherever possible.
+
 ## Repository structure
 
 - **`docs/`**: the research program, findings, and layout plan. These documents describe the current state of the plan; the site follows them.
