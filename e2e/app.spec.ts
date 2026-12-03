@@ -1,4 +1,7 @@
-import { expect, test } from "@playwright/test";
+import { expect as baseExpect, test } from "@playwright/test";
+
+/** Labels appear only once the scene has first been drawn, which takes several seconds. */
+const expect = baseExpect.configure({ timeout: 20_000 });
 
 test.describe("the layout site", () => {
   test("shows the title", async ({ page }) => {
