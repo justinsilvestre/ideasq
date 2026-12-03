@@ -1,92 +1,95 @@
-import { Line } from "@react-three/drei";
-import { sectorBoundaryAngles } from "../../layout/sectorBoundaryAngles";
-import { MAIN_PATH_ANGLES } from "../../layout/townPlacements";
+import { PLOT_ROWS, rowOuterRadius } from "../../layout/plotRows";
+import { GREENWAY_ANGLES, MAIN_PATH_ANGLES } from "../../layout/radialRoutes";
+import { GATHERING_GROUND } from "../../layout/townPlacements";
 import {
   CENTRAL_SQUARE_RADIUS_M,
+  CIVIC_RING,
   HOUSE_GROUP_INNER_LIMIT_M,
+  LANE_WIDTH_M,
   MAIN_PATH_WIDTH_M,
-  NEIGHBOURHOOD_COUNT,
-  RING_ROAD_WIDTH_M,
-  SECTOR_START_ANGLE,
+  SQUARE_RING_WIDTH_M,
   TOWN_RADIUS_M,
 } from "../../layout/townDimensions";
+import { LANE_COLOUR, PARK_COLOUR, PATH_COLOUR } from "./groundColours";
+import { RadialStrip } from "./RadialStrip";
+import { RingSector } from "./RingSector";
 
-const PATH_COLOR = "#d9c7a4";
+/** How far beyond the town edge each avenue runs, to its spaceship. */
+const AVENUE_OVERRUN_M = 30;
 
-/** How far beyond the town edge each main path runs, to its spaceship. */
-const PATH_OVERRUN_M = 30;
+const GREENWAY_PATH_WIDTH_M = 3;
+const EDGE_PATH_WIDTH_M = 3;
+
+const SOUTH = Math.PI / 2;
+
+/** The lanes that follow an arc: around the town-wide buildings, and behind the first and third rows of plots. */
+const RING_LANE_INNER_RADII = [
+  CIVIC_RING.outerRadius,
+  rowOuterRadius(PLOT_ROWS[0]!),
+  rowOuterRadius(PLOT_ROWS[2]!),
+];
 
 /**
- * Draws the town's ground and its routes: ring roads around the square, between the town-wide buildings
- * and the neighbourhoods, and along the town edge for deliveries; the main paths; and faint neighbourhood boundaries.
+ * Draws the town's ground and its routes. The ground is park, and everything paved lies on top of it:
+ * the street around the square, the avenues, the lanes that follow an arc, a path along each greenway, and a path around the edge.
  */
 export function TownGround() {
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} position-y={0.5} receiveShadow>
         <circleGeometry args={[TOWN_RADIUS_M, 128]} />
-        <meshStandardMaterial color="#ebe3cf" />
+        <meshStandardMaterial color={PARK_COLOUR} />
       </mesh>
-      <RingRoad radius={CENTRAL_SQUARE_RADIUS_M + RING_ROAD_WIDTH_M / 2} />
-      <RingRoad radius={HOUSE_GROUP_INNER_LIMIT_M - RING_ROAD_WIDTH_M / 2} />
-      <RingRoad radius={TOWN_RADIUS_M - RING_ROAD_WIDTH_M / 2} />
-      {MAIN_PATH_ANGLES.map((angle) => (
-        <MainPath key={angle} angle={angle} />
+      <RingSector
+        innerRadius={CENTRAL_SQUARE_RADIUS_M}
+        outerRadius={CENTRAL_SQUARE_RADIUS_M + SQUARE_RING_WIDTH_M}
+        y={0.7}
+        color={PATH_COLOUR}
+      />
+      {RING_LANE_INNER_RADII.map((innerRadius) => (
+        <RingSector
+          key={innerRadius}
+          innerRadius={innerRadius}
+          outerRadius={innerRadius + LANE_WIDTH_M}
+          y={0.7}
+          color={LANE_COLOUR}
+        />
       ))}
-      {sectorBoundaryAngles(NEIGHBOURHOOD_COUNT, SECTOR_START_ANGLE).map(
-        (angle) => (
-          <Line
-            key={angle}
-            points={[
-              [
-                Math.cos(angle) * HOUSE_GROUP_INNER_LIMIT_M,
-                0.75,
-                Math.sin(angle) * HOUSE_GROUP_INNER_LIMIT_M,
-              ],
-              [
-                Math.cos(angle) * TOWN_RADIUS_M,
-                0.75,
-                Math.sin(angle) * TOWN_RADIUS_M,
-              ],
-            ]}
-            color="#b8ab8e"
-            lineWidth={1}
-            dashed
-            dashSize={8}
-            gapSize={6}
-          />
-        ),
-      )}
+      <RingSector
+        innerRadius={TOWN_RADIUS_M - EDGE_PATH_WIDTH_M}
+        outerRadius={TOWN_RADIUS_M}
+        y={0.7}
+        color={LANE_COLOUR}
+      />
+      {MAIN_PATH_ANGLES.map((angle) => (
+        <RadialStrip
+          key={angle}
+          angle={angle}
+          from={CENTRAL_SQUARE_RADIUS_M}
+          to={TOWN_RADIUS_M + AVENUE_OVERRUN_M}
+          width={MAIN_PATH_WIDTH_M}
+          y={0.72}
+          color={PATH_COLOUR}
+        />
+      ))}
+      {GREENWAY_ANGLES.map((angle) => (
+        <RadialStrip
+          key={angle}
+          angle={angle}
+          from={greenwayPathStart(angle)}
+          to={TOWN_RADIUS_M}
+          width={GREENWAY_PATH_WIDTH_M}
+          y={0.72}
+          color={LANE_COLOUR}
+        />
+      ))}
     </group>
   );
 }
 
-function RingRoad({ radius }: { radius: number }) {
-  return (
-    <mesh rotation-x={-Math.PI / 2} position-y={0.7}>
-      <ringGeometry
-        args={[
-          radius - RING_ROAD_WIDTH_M / 2,
-          radius + RING_ROAD_WIDTH_M / 2,
-          128,
-        ]}
-      />
-      <meshStandardMaterial color={PATH_COLOR} />
-    </mesh>
-  );
-}
-
-function MainPath({ angle }: { angle: number }) {
-  const start = CENTRAL_SQUARE_RADIUS_M;
-  const end = TOWN_RADIUS_M + PATH_OVERRUN_M;
-  const middle = (start + end) / 2;
-  return (
-    <mesh
-      position={[Math.cos(angle) * middle, 0.72, Math.sin(angle) * middle]}
-      rotation={[-Math.PI / 2, 0, -angle]}
-    >
-      <planeGeometry args={[end - start, MAIN_PATH_WIDTH_M]} />
-      <meshStandardMaterial color={PATH_COLOR} />
-    </mesh>
-  );
+/** The path to the lake starts at the back of the gathering ground; the others start where the house groups begin. */
+function greenwayPathStart(angle: number) {
+  return Math.abs(angle - SOUTH) < 0.01
+    ? GATHERING_GROUND.outerRadius
+    : HOUSE_GROUP_INNER_LIMIT_M;
 }

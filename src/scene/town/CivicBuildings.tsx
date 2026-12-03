@@ -6,15 +6,18 @@ import {
   DISTRIBUTION_YARD_PLACEMENTS,
   DISTRIBUTION_YARD_SITE,
   HOSPICE_PLACEMENTS,
+  SPECIALIST_STORE_PLACEMENTS,
 } from "../../layout/townPlacements";
 import { placeInSite } from "../../layout/polarPlacement";
 import { FlatPatch } from "./FlatPatch";
+import { PAVING_COLOUR } from "./groundColours";
 import { InstancedBuildings } from "./InstancedBuildings";
 
 const PLACEMENTS = [
   ...CIVIC_PLACEMENTS,
   ...HOSPICE_PLACEMENTS,
   ...DISTRIBUTION_YARD_PLACEMENTS,
+  ...SPECIALIST_STORE_PLACEMENTS,
 ] satisfies Placement[];
 
 /** How each use is drawn: as a building with a roof of the given colour, or as open ground of the given colour. */
@@ -24,6 +27,7 @@ const STYLES = {
   kindergarten: { roof: "#e0a63c" },
   kindergartenYard: { ground: "#b9d68a" },
   hospital: { roof: "#c9d4dc" },
+  hospitalForecourt: { ground: PAVING_COLOUR },
   distributionOffices: { roof: "#b98a5e" },
   administration: { roof: "#7c8fb0" },
   court: { roof: "#9a7c9e" },

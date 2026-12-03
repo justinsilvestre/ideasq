@@ -63,11 +63,17 @@ export const CIVIC_BUILDINGS = {
     3,
     2,
   ),
-  /** A full-size football pitch beside the school, which doubles as public open space. */
-  playingField: { width: 100, depth: 64, storeys: 0 },
+  /**
+   * A football pitch behind the school, which doubles as public open space.
+   * It is the smallest size the Laws of the Game allow for a full-size pitch, which is what fits between the avenues.
+   */
+  playingField: { width: 90, depth: 55, storeys: 0 },
   kindergarten: building(KINDERGARTEN_FLOOR_M2, 2, 2.5),
   kindergartenYard: { width: 62, depth: 50, storeys: 0 },
+  /** The hospital's floor area includes a pharmacy for its wards, for patients going home, and for the town at night. */
   hospital: building(HOSPITAL_BEDS * HOSPITAL_M2_PER_BED, 3, 2.5),
+  /** A paved court where ambulances draw up. Our estimate. */
+  hospitalForecourt: { width: 40, depth: 34, storeys: 0 },
   distributionOffices: building(
     DISTRIBUTION_OFFICE_STAFF * OFFICE_M2_PER_WORKER,
     3,
@@ -78,7 +84,7 @@ export const CIVIC_BUILDINGS = {
   /** "Standard" in the plan; this size is our estimate. */
   court: building(1200, 2, 1.5),
   police: building(POLICE_OFFICERS * POLICE_M2_PER_OFFICER, 2, 2),
-  /** A store for furniture, hardware and tool renting. Our estimate. */
+  /** A store for furniture, hardware and tool renting, and the repair workshop attached to it. Our estimates. */
   specialistStore: { width: 30, depth: 20, storeys: 1 },
   storeRepairShop: { width: 20, depth: 10, storeys: 1 },
   /** A single-storey hall for about 20,000 tonnes of goods a year. Its size is our estimate; the plan has no figure. */

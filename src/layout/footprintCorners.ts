@@ -25,3 +25,22 @@ export function distanceFromRadialLine(
   if (along < 0) return Math.hypot(point.x, point.z);
   return Math.abs(point.x * Math.sin(angle) - point.z * Math.cos(angle));
 }
+
+/** Returns whether a point lies within a rectangle of the given size standing at `site`, or within `margin` metres of it. */
+export function isInsideFootprint(
+  point: { x: number; z: number },
+  shape: { width: number; depth: number },
+  site: Site,
+  margin = 0,
+) {
+  const dx = point.x - site.x;
+  const dz = point.z - site.z;
+  const cos = Math.cos(site.rotation);
+  const sin = Math.sin(site.rotation);
+  const alongWidth = dx * cos - dz * sin;
+  const alongDepth = dx * sin + dz * cos;
+  return (
+    Math.abs(alongWidth) <= shape.width / 2 + margin &&
+    Math.abs(alongDepth) <= shape.depth / 2 + margin
+  );
+}

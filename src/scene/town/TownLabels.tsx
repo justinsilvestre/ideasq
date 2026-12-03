@@ -1,110 +1,75 @@
 import { useFrame } from "@react-three/fiber";
+import clsx from "clsx";
 import { useState } from "react";
-import type { Vector3 } from "three";
-import { NEIGHBOURHOODS } from "../../layout/neighbourhoodSites";
-import { MOUNTAIN_FOOT_Z, riverXAt, SHORE_Z } from "../../layout/siteGeography";
-import type { CivicUse } from "../../layout/townPlacements";
-import {
-  CIVIC_PLACEMENTS,
-  DISTRIBUTION_YARD_PLACEMENTS,
-  DISTRIBUTION_YARD_SITE,
-  GATHERING_GROUND,
-  HOSPICE_PLACEMENTS,
-  PARLIAMENT_SITE,
-  SPACESHIP_SITES,
-} from "../../layout/townPlacements";
-import { pointAtAngle } from "../../layout/polarPlacement";
-import { TOWN_RADIUS_M } from "../../layout/townDimensions";
 import { ModelHtml } from "../ModelHtml";
+import type { Label } from "./placeLabels";
+import { DETAIL_LABELS, DISTANT_LABELS, OVERVIEW_LABELS } from "./placeLabels";
 
-const CIVIC_NAMES: Partial<Record<CivicUse, string>> = {
-  hospital: "Hospital",
-  distributionOffices: "Distribution offices",
-  schoolWing: "School",
-  playingField: "Playing field",
-  administration: "Administration",
-  court: "Court",
-  police: "Police",
-  kindergarten: "Kindergarten",
-  specialistStore: "Specialist store",
-  depot: "Depot",
-  repairWorkshop: "Repair workshop",
-};
-
-type Label = { name: string; x: number; z: number; y?: number };
-
-/** Detailed labels appear once the camera comes closer than this to the point it orbits. */
-const DETAIL_DISTANCE_M = 850;
-
-/** The neighbourhood whose centre is labelled: the one west of the town centre, facing the default camera. */
-const LABELLED_NEIGHBOURHOOD = NEIGHBOURHOODS.reduce((west, candidate) =>
-  candidate.centre.x < west.centre.x ? candidate : west,
-);
-
-const DETAIL_LABELS: Label[] = [
-  ...CIVIC_PLACEMENTS,
-  ...DISTRIBUTION_YARD_PLACEMENTS,
-]
-  .flatMap(({ use, site }): Label[] => {
-    const name = CIVIC_NAMES[use];
-    return name ? [{ name, x: site.x, z: site.z }] : [];
-  })
-  // Name each kind of building once, such as the school's two wings.
-  .filter(
-    (label, index, labels) =>
-      labels.findIndex((other) => other.name === label.name) === index,
-  )
-  .concat([
-    { name: "Parliament", ...PARLIAMENT_SITE, y: 20 },
-    { name: "Neighbourhood centre", ...LABELLED_NEIGHBOURHOOD.centre },
-  ]);
-
-const OVERVIEW_LABELS: Label[] = [
-  { name: "House of Spirits", x: 0, z: 0, y: 20 },
-  {
-    name: "Gathering ground",
-    ...pointAtAngle(
-      GATHERING_GROUND.centreAngle,
-      (GATHERING_GROUND.innerRadius + GATHERING_GROUND.outerRadius) / 2,
-    ),
-  },
-  { name: "Spaceship", ...(SPACESHIP_SITES[0] ?? { x: 0, z: 0 }), y: 80 },
-  { name: "Hospice", ...(HOSPICE_PLACEMENTS[1]?.site ?? { x: 0, z: 0 }) },
-  { name: "Warehouse and depot", ...DISTRIBUTION_YARD_SITE, y: 20 },
-  { name: "Shore park", x: -150, z: (TOWN_RADIUS_M + SHORE_Z) / 2, y: 4 },
-  { name: "Lake", x: -200, z: SHORE_Z + 250 },
-  { name: "River", x: riverXAt(-300), z: -300 },
-  { name: "Buffalo pasture", x: 900, z: 380 },
-  { name: "Rice terraces", x: -500, z: MOUNTAIN_FOOT_Z - 450, y: 110 },
-];
+/**
+ * A detailed label appears once the camera comes closer to it than this, so that names never crowd on the horizon.
+ * The names that stand in for detailed ones show from farther away.
+ */
+const DETAIL_RANGE_M = 450;
 
 /**
  * Names the main places of the town and its surroundings.
- * The town-wide buildings are named only when the camera is close enough for the names not to crowd.
+ * The town-wide buildings and tram stops are named only where the camera is close to them.
  */
 export function TownLabels() {
-  const [isClose, setIsClose] = useState(false);
-  useFrame(({ camera, controls }) => {
-    const target = (controls as { target?: Vector3 } | null)?.target;
-    const distance = target
-      ? camera.position.distanceTo(target)
-      : camera.position.length();
-    const isNowClose = distance < DETAIL_DISTANCE_M;
-    if (isNowClose !== isClose) setIsClose(isNowClose);
+  return (
+    <>
+      {OVERVIEW_LABELS.map((label) => (
+        <PlaceLabel key={keyOf(label)} label={label} />
+      ))}
+      {DISTANT_LABELS.map((label) => (
+        <RangedLabel key={keyOf(label)} label={label} from={DETAIL_RANGE_M} />
+      ))}
+      {DETAIL_LABELS.map((label) => (
+        <RangedLabel key={keyOf(label)} label={label} to={DETAIL_RANGE_M} />
+      ))}
+    </>
+  );
+}
+
+const keyOf = (label: Label) => `${label.name}-${label.x}`;
+
+/** Shows a label only while the camera's distance to it lies between `from` and `to` metres. */
+function RangedLabel({
+  label,
+  from = 0,
+  to = Infinity,
+}: {
+  label: Label;
+  from?: number;
+  to?: number;
+}) {
+  const [isInRange, setIsInRange] = useState(false);
+  useFrame(({ camera }) => {
+    const { x, y, z } = camera.position;
+    const distance = Math.hypot(x - label.x, y, z - label.z);
+    const isNowInRange = distance >= from && distance < to;
+    if (isNowInRange !== isInRange) setIsInRange(isNowInRange);
   });
-  const labels = isClose
-    ? [...OVERVIEW_LABELS, ...DETAIL_LABELS]
-    : OVERVIEW_LABELS;
-  return labels.map((label) => (
+  return isInRange ? <PlaceLabel label={label} /> : null;
+}
+
+function PlaceLabel({ label }: { label: Label }) {
+  return (
     <ModelHtml
-      key={`${label.name}-${label.x}`}
       position={[label.x, label.y ?? 12, label.z]}
       center
       zIndexRange={[10, 0]}
     >
-      <span className="pointer-events-none rounded-full bg-white/80 px-2 py-0.5 text-[11px] whitespace-nowrap text-stone-700 shadow-sm select-none">
+      <span
+        className={clsx(
+          "pointer-events-none rounded-full px-2 py-0.5 whitespace-nowrap shadow-sm select-none",
+          label.isTramStop
+            ? "bg-teal-700/85 text-[10px] text-white"
+            : "bg-white/80 text-[11px] text-stone-700",
+        )}
+      >
         {label.name}
       </span>
     </ModelHtml>
-  ));
+  );
 }

@@ -1,0 +1,113 @@
+import { NEIGHBOURHOODS, plotsOfUse } from "../../layout/neighbourhoodSites";
+import { PARLIAMENT_SITE } from "../../layout/parliamentPlan";
+import { pointAtAngle } from "../../layout/polarPlacement";
+import { RING_BOULEVARD } from "../../layout/ringBoulevard";
+import { MOUNTAIN_FOOT_Z, riverXAt, SHORE_Z } from "../../layout/siteGeography";
+import type { CivicUse } from "../../layout/townPlacements";
+import {
+  CIVIC_PLACEMENTS,
+  DISTRIBUTION_YARD_PLACEMENTS,
+  DISTRIBUTION_YARD_SITE,
+  GATHERING_GROUND,
+  HOSPICE_PLACEMENTS,
+  SPACESHIP_SITES,
+} from "../../layout/townPlacements";
+import { CROSS_LINE_STOPS } from "../../layout/tramLines";
+import { SHORE_PARK } from "./shoreParkPlan";
+
+export type Label = {
+  name: string;
+  x: number;
+  z: number;
+  y?: number;
+  isTramStop?: boolean;
+};
+
+const CIVIC_NAMES: Partial<Record<CivicUse, string>> = {
+  hospital: "Hospital and pharmacy",
+  distributionOffices: "Distribution offices",
+  schoolWing: "School",
+  playingField: "Playing field",
+  administration: "Administration",
+  court: "Court",
+  police: "Police",
+  kindergarten: "Kindergarten",
+  warehouse: "Warehouse",
+  depot: "Van depot",
+  repairWorkshop: "Repair workshop",
+};
+
+const BOULEVARD_RADIUS_M =
+  (RING_BOULEVARD.innerRadius + RING_BOULEVARD.outerRadius) / 2;
+
+const WEST = Math.PI;
+const SOUTH = Math.PI / 2;
+
+/** The neighbourhood whose centre is named: the one south-west of the square, facing the default camera. */
+const LABELLED_NEIGHBOURHOOD = NEIGHBOURHOODS[2] ?? { bisector: 0 };
+
+const CIVIC_LABELS = [...CIVIC_PLACEMENTS, ...DISTRIBUTION_YARD_PLACEMENTS]
+  .flatMap(({ use, site }): Label[] => {
+    const name = CIVIC_NAMES[use];
+    return name ? [{ name, x: site.x, z: site.z, y: 16 }] : [];
+  })
+  // Name each kind of building once, such as the school's two wings.
+  .filter(
+    (label, index, labels) =>
+      labels.findIndex((other) => other.name === label.name) === index,
+  );
+
+/** Names that appear only when the camera is close enough for them not to crowd. */
+export const DETAIL_LABELS: Label[] = [
+  ...CIVIC_LABELS,
+  { name: "Parliament", ...PARLIAMENT_SITE, y: 36 },
+  { name: "House of Spirits", x: 0, z: 0, y: 22 },
+  {
+    name: "Gathering ground",
+    ...pointAtAngle(
+      GATHERING_GROUND.centreAngle,
+      (GATHERING_GROUND.innerRadius + GATHERING_GROUND.outerRadius) / 2,
+    ),
+    y: 4,
+  },
+  {
+    name: "Neighbourhood centre",
+    ...pointAtAngle(LABELLED_NEIGHBOURHOOD.bisector, BOULEVARD_RADIUS_M + 8),
+    y: 14,
+  },
+  ...plotsOfUse("specialistStore").map(({ site }) => ({
+    name: "Specialist store",
+    x: site.x,
+    z: site.z,
+  })),
+  ...plotsOfUse("pocketGreen").map(({ site }) => ({
+    name: "Pocket green",
+    x: site.x,
+    z: site.z,
+    y: 8,
+  })),
+  ...CROSS_LINE_STOPS.map((stop) => ({ ...stop, y: 7, isTramStop: true })),
+];
+
+/** Names that give way to the detailed ones when the camera comes close. */
+export const DISTANT_LABELS: Label[] = [
+  { name: "Central square", x: 0, z: 0, y: 44 },
+];
+
+/** Names that are always shown. */
+export const OVERVIEW_LABELS: Label[] = [
+  {
+    name: "Ring boulevard and tram",
+    ...pointAtAngle(WEST, BOULEVARD_RADIUS_M),
+    y: 16,
+  },
+  { name: "Lake walk", ...pointAtAngle(SOUTH, 405), y: 10 },
+  { name: "Spaceship", ...(SPACESHIP_SITES[2] ?? { x: 0, z: 0 }), y: 80 },
+  { name: "Hospice", ...(HOSPICE_PLACEMENTS[1]?.site ?? { x: 0, z: 0 }) },
+  { name: "Warehouse, depot and workshop", ...DISTRIBUTION_YARD_SITE, y: 30 },
+  { name: "Shore park", x: -190, z: SHORE_PARK.z, y: 6 },
+  { name: "Lake", x: -200, z: SHORE_Z + 250 },
+  { name: "River", x: riverXAt(-300), z: -300 },
+  { name: "Buffalo pasture", x: 900, z: 330 },
+  { name: "Rice terraces", x: -500, z: MOUNTAIN_FOOT_Z - 450, y: 110 },
+];

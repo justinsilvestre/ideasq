@@ -1,60 +1,58 @@
-import { houseGroupCounts } from "./houseGroupCounts";
+import { pickSpread } from "./pickSpread";
+import type { Plot } from "./sectorPlots";
 import {
-  CLINIC_PLAN,
-  DISTRIBUTION_CENTRE_PLAN,
-  MEETING_HALL_PLAN,
-  WORKSHOPS_PLAN,
-} from "./neighbourhoodCentrePlans";
-import { plotSlotsInSector, ringRadii } from "./plotSlots";
-import {
-  HOUSE_GROUP_COUNT,
-  HOUSE_GROUP_INNER_LIMIT_M,
-  NEIGHBOURHOOD_COUNT,
-  SECTOR_START_ANGLE,
-  TOWN_RADIUS_M,
-} from "./townDimensions";
+  ALL_PLOTS,
+  greenwayDirection,
+  SECTOR_ANGLE,
+  sectorStartAngle,
+} from "./sectorPlots";
+import { SPECIALIST_STORE_PLOTS } from "./specialistStorePlots";
+import { HOUSE_GROUP_COUNT, NEIGHBOURHOOD_COUNT } from "./townDimensions";
 
-export const SECTOR_ANGLE = (2 * Math.PI) / NEIGHBOURHOOD_COUNT;
+export type PlotUse = "houseGroup" | "specialistStore" | "pocketGreen";
 
-const RING_RADII = ringRadii(HOUSE_GROUP_INNER_LIMIT_M, TOWN_RADIUS_M);
+/** A neighbourhood's pocket green takes the middle plot of the third row, behind the neighbourhood centre. */
+const POCKET_GREEN = { row: 2, index: 1 };
 
-const HOUSE_GROUP_COUNTS = houseGroupCounts(
-  HOUSE_GROUP_COUNT,
-  NEIGHBOURHOOD_COUNT,
-);
-
-/**
- * Where each neighbourhood's centre and house groups stand.
- * The centre takes the plot nearest the town centre, on the sector's middle line, beside the ring road.
- * House groups fill the plots from the inside out; a few neighbourhoods hold one more than the rest.
- */
-export const NEIGHBOURHOODS = Array.from(
+const SECTORS = Array.from(
   { length: NEIGHBOURHOOD_COUNT },
-  (_, index) => {
-    const bisector = SECTOR_START_ANGLE + (index + 0.5) * SECTOR_ANGLE;
-    const [centre, ...plots] = plotSlotsInSector(
-      bisector,
-      SECTOR_ANGLE,
-      RING_RADII,
-    );
-    if (!centre) throw new Error("No room for a neighbourhood centre");
-    return {
-      bisector,
-      centre,
-      houseGroups: plots.slice(0, HOUSE_GROUP_COUNTS[index]),
-    };
-  },
+  (_, index) => index,
 );
 
-/**
- * The neighbourhood centre's buildings, rearranged from the neighbourhood slice to fit one house-group plot.
- * Positions are relative to the plot's centre, with the front, facing the ring road, toward +z.
- */
-export const NEIGHBOURHOOD_CENTRE_PLAN = [
-  { ...WORKSHOPS_PLAN, x: -12, z: -20 },
-  { ...MEETING_HALL_PLAN, x: 19, z: -17.5 },
-  { ...DISTRIBUTION_CENTRE_PLAN, x: 21, z: 16 },
-  { ...CLINIC_PLAN, x: -22, z: 19 },
-];
+const STORE_SECTORS = SPECIALIST_STORE_PLOTS.map((plot) => plot.sector);
 
-export const NEIGHBOURHOOD_SQUARE_PLAN = { x: -1, z: 4, width: 26, depth: 28 };
+/** Plots that neither house groups nor stores need become pocket greens, in neighbourhoods without a store. */
+const POCKET_GREEN_SECTORS = pickSpread(
+  SECTORS.filter((sector) => !STORE_SECTORS.includes(sector)),
+  ALL_PLOTS.length - HOUSE_GROUP_COUNT - SPECIALIST_STORE_PLOTS.length,
+);
+
+function useOf(plot: Plot): PlotUse {
+  if (SPECIALIST_STORE_PLOTS.includes(plot)) return "specialistStore";
+  const isPocketGreen =
+    POCKET_GREEN_SECTORS.includes(plot.sector) &&
+    plot.row === POCKET_GREEN.row &&
+    plot.index === POCKET_GREEN.index;
+  return isPocketGreen ? "pocketGreen" : "houseGroup";
+}
+
+/**
+ * Each neighbourhood: the direction of its middle line, where its tram stop and centre stand on the ring boulevard,
+ * and its plots with their uses. Every neighbourhood has ten or eleven house groups.
+ */
+export const NEIGHBOURHOODS = SECTORS.map((sector) => ({
+  sector,
+  bisector: sectorStartAngle(sector) + SECTOR_ANGLE / 2,
+  greenwayDirection: greenwayDirection(sector),
+  plots: ALL_PLOTS.filter((plot) => plot.sector === sector).map((plot) => ({
+    ...plot,
+    use: useOf(plot),
+  })),
+}));
+
+/** Returns every plot in the town with the given use. */
+export function plotsOfUse(use: PlotUse) {
+  return NEIGHBOURHOODS.flatMap((neighbourhood) =>
+    neighbourhood.plots.filter((plot) => plot.use === use),
+  );
+}

@@ -1,7 +1,8 @@
 import { BufferGeometry, Float32BufferAttribute } from "three";
 import { ribbonOutline } from "../../layout/ribbonOutline";
 import { RIVER_COURSE, terrainHeightAt } from "../../layout/siteGeography";
-import { densifyPolyline } from "./densifyPolyline";
+import { densifyPolyline } from "../../layout/densifyPolyline";
+import { ribbonTriangles } from "../ribbonTriangles";
 
 const SAMPLE_SPACING_M = 10;
 const SURFACE_ABOVE_GROUND_M = 1;
@@ -34,13 +35,4 @@ export function waterSurfaceHeights(points: [number, number][]) {
       Math.max(...groundHeights.slice(Math.max(0, index - 2), index + 3)) +
       SURFACE_ABOVE_GROUND_M,
   );
-}
-
-function ribbonTriangles(pointCount: number) {
-  const indices = [];
-  for (let index = 0; index < pointCount - 1; index++) {
-    const left = index * 2;
-    indices.push(left, left + 1, left + 2, left + 1, left + 3, left + 2);
-  }
-  return indices;
 }

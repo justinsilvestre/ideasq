@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { distanceFromRadialLine, footprintCorners } from "./footprintCorners";
+import {
+  distanceFromRadialLine,
+  footprintCorners,
+  isInsideFootprint,
+} from "./footprintCorners";
 
 describe("footprintCorners", () => {
   it("returns the corners of an unturned rectangle around its site", () => {
@@ -23,5 +27,22 @@ describe("distanceFromRadialLine", () => {
 
   it("measures to the centre for points behind it", () => {
     expect(distanceFromRadialLine({ x: -3, z: 4 }, 0)).toBe(5);
+  });
+});
+
+describe("isInsideFootprint", () => {
+  const site = { x: 10, z: 0, rotation: Math.PI / 2 };
+  const shape = { width: 20, depth: 4 };
+
+  it("finds a point along the turned rectangle's length", () => {
+    expect(isInsideFootprint({ x: 10, z: 9 }, shape, site)).toBe(true);
+  });
+
+  it("rejects a point beyond the turned rectangle's depth", () => {
+    expect(isInsideFootprint({ x: 13, z: 0 }, shape, site)).toBe(false);
+  });
+
+  it("accepts a point within the margin", () => {
+    expect(isInsideFootprint({ x: 13, z: 0 }, shape, site, 2)).toBe(true);
   });
 });

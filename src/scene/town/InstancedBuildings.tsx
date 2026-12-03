@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import type { InstancedMesh } from "three";
-import { BoxGeometry, Object3D } from "three";
+import { BoxGeometry, Color, Object3D } from "three";
 import { eaveHeightOf } from "../../layout/eaveHeightOf";
 import type { Site } from "../../layout/polarPlacement";
 import { hippedRoofGeometry } from "../hippedRoofGeometry";
@@ -12,26 +12,37 @@ type Shape = {
   heightM?: number;
 };
 
+/** Where one copy stands, with an optional size relative to the geometry and an optional colour of its own. */
+export type InstanceSite = Site & { scale?: number; color?: string };
+
 const EAVE_OVERHANG_M = 1.5;
 const ROOF_PITCH = 0.38;
 
-/** Draws many copies of one building, as plain walls under a hipped roof, at each of the given sites. */
+/**
+ * Draws many copies of one building, as plain walls under a hipped roof, at each of the given sites.
+ * A site's own colour, where it has one, colours the roof in place of `roofColor`.
+ */
 export function InstancedBuildings({
   shape,
   sites,
   wallColor,
-  roofColor,
+  roofColor = "#ffffff",
 }: {
   shape: Shape;
-  sites: Site[];
+  sites: InstanceSite[];
   wallColor: string;
-  roofColor: string;
+  roofColor?: string;
 }) {
   const eaveHeight = wallHeightOf(shape);
   const geometries = useMemo(() => buildingGeometries(shape), [shape]);
+  const wallSites = useMemo(() => sites.map(withoutColor), [sites]);
   return (
     <>
-      <Instances geometry={geometries.walls} sites={sites} y={eaveHeight / 2}>
+      <Instances
+        geometry={geometries.walls}
+        sites={wallSites}
+        y={eaveHeight / 2}
+      >
         <meshStandardMaterial color={wallColor} />
       </Instances>
       <Instances geometry={geometries.roof} sites={sites} y={eaveHeight}>
@@ -39,6 +50,10 @@ export function InstancedBuildings({
       </Instances>
     </>
   );
+}
+
+function withoutColor({ x, z, rotation }: InstanceSite): InstanceSite {
+  return { x, z, rotation };
 }
 
 /** Returns the height of the walls: a hall's own height, or that of its storeys. */
@@ -56,7 +71,7 @@ function buildingGeometries(shape: Shape) {
   return { walls, roof };
 }
 
-/** Places one instanced mesh at every site, raised to height `y`. */
+/** Places one instanced mesh at every site, raised to height `y` times the site's scale. */
 export function Instances({
   geometry,
   sites,
@@ -64,23 +79,13 @@ export function Instances({
   children,
 }: {
   geometry: InstancedMesh["geometry"];
-  sites: Site[];
+  sites: InstanceSite[];
   y: number;
   children: React.ReactNode;
 }) {
   const meshRef = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
-    const mesh = meshRef.current;
-    if (!mesh) return;
-    const dummy = new Object3D();
-    sites.forEach((site, index) => {
-      dummy.position.set(site.x, y, site.z);
-      dummy.rotation.set(0, site.rotation, 0);
-      dummy.updateMatrix();
-      mesh.setMatrixAt(index, dummy.matrix);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
+    if (meshRef.current) placeInstances(meshRef.current, sites, y);
   }, [sites, y]);
   return (
     <instancedMesh
@@ -91,4 +96,21 @@ export function Instances({
       {children}
     </instancedMesh>
   );
+}
+
+function placeInstances(mesh: InstancedMesh, sites: InstanceSite[], y: number) {
+  const dummy = new Object3D();
+  const color = new Color();
+  sites.forEach((site, index) => {
+    const scale = site.scale ?? 1;
+    dummy.position.set(site.x, y * scale, site.z);
+    dummy.rotation.set(0, site.rotation, 0);
+    dummy.scale.setScalar(scale);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(index, dummy.matrix);
+    if (site.color) mesh.setColorAt(index, color.set(site.color));
+  });
+  mesh.instanceMatrix.needsUpdate = true;
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  mesh.computeBoundingSphere();
 }
