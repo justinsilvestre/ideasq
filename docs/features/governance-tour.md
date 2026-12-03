@@ -20,11 +20,15 @@ A visitor to the site,
 - when they press the next or previous button below the view,
   - [x] sees the next or previous stop.
   - [x] sees the counter beside the buttons show which stop they are at, out of how many.
-- when they open the list of stops and choose one,
+- when they press the "All buildings" button,
+  - [x] sees a menu listing every stop, with the stop they are at marked out from the rest.
+- when they choose a stop from that menu,
   - [x] sees that stop.
-  - [x] sees the list close.
-- when they look at the list of stops,
-  - [x] sees the stop they are at marked out from the rest.
+  - [x] sees the menu close.
+- when the menu is open and they press the button again, press Escape, or tap or click anywhere outside it,
+  - [x] sees the menu close.
+- when the menu is open and the tour moves to another stop by other means,
+  - [x] sees the menu close.
 
 ## Arriving at a stop
 
@@ -32,7 +36,7 @@ A viewer,
 
 - when the tour moves to a building's stop,
   - [x] sees the camera glide smoothly from where it was to a view of that building.
-  - [x] sees the featured building, or every one of them where the town has several, outlined, with the rest of the scene gently veiled.
+  - [x] sees the featured building, or every one of them where the town has several, under a clear dome, with the rest of the scene gently veiled.
 - when the tour moves back to the overview,
   - [x] sees the camera glide back to the opening view.
   - [x] sees the whole settlement without any veil.
