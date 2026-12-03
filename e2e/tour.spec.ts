@@ -99,75 +99,7 @@ test.describe("the governance tour", () => {
     await page.goBack();
     await expect(captionHeading(page)).toHaveText("Distribution centres");
   });
-
-  test.describe("from the menu of all buildings", () => {
-    test("expands the menu", async ({ page }) => {
-      await openJumpMenu(page);
-      await expect(jumpMenuButton(page)).toHaveAttribute(
-        "aria-expanded",
-        "true",
-      );
-    });
-
-    test("links each stop to its hash", async ({ page }) => {
-      await openJumpMenu(page);
-      await expect(page.getByRole("link", { name: "Court" })).toHaveAttribute(
-        "href",
-        "#tour/court",
-      );
-    });
-
-    test("jumps to the chosen stop", async ({ page }) => {
-      await openJumpMenu(page);
-      await page.getByRole("link", { name: "Parliament" }).click();
-      await expect(captionHeading(page)).toHaveText("Parliament");
-    });
-
-    test.describe("closes the menu", () => {
-      test("once a stop is chosen", async ({ page }) => {
-        await openJumpMenu(page);
-        await page.getByRole("link", { name: "Parliament" }).click();
-        await expect(jumpMenuLink(page)).toBeHidden();
-      });
-
-      test("when its button is pressed again", async ({ page }) => {
-        await openJumpMenu(page);
-        await jumpMenuButton(page).click();
-        await expect(jumpMenuLink(page)).toBeHidden();
-      });
-
-      test("on Escape", async ({ page }) => {
-        await openJumpMenu(page);
-        await page.keyboard.press("Escape");
-        await expect(jumpMenuLink(page)).toBeHidden();
-      });
-
-      test("on a click elsewhere", async ({ page }) => {
-        await openJumpMenu(page);
-        await page.mouse.click(200, 400);
-        await expect(jumpMenuLink(page)).toBeHidden();
-      });
-
-      test("when the tour moves on by key", async ({ page }) => {
-        await openJumpMenu(page);
-        await page.keyboard.press("ArrowRight");
-        await expect(jumpMenuLink(page)).toBeHidden();
-      });
-    });
-  });
 });
-
-function jumpMenuButton(page: Page) {
-  return tourNav(page).getByRole("button", { name: "All buildings" });
-}
-
-function jumpMenuLink(page: Page) {
-  return page.getByRole("link", { name: "Court" });
-}
-
-async function openJumpMenu(page: Page) {
-  await jumpMenuButton(page).click();
-}
 
 test.describe("a link to a tour stop", () => {
   test("opens that stop", async ({ page }) => {

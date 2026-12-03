@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashOfStop, stopIdInHash } from "./tourHash";
+import { hashOfStop, isExploreHash, stopIdInHash } from "./tourHash";
 
 describe("stopIdInHash", () => {
   it("reads the stop's id from a tour hash", () => {
@@ -20,6 +20,16 @@ describe("stopIdInHash", () => {
 
   it("decodes an escaped id", () => {
     expect(stopIdInHash("#tour/central%20storage")).toBe("central storage");
+  });
+});
+
+describe("isExploreHash", () => {
+  it("recognises the hash for free exploration", () => {
+    expect(isExploreHash("#explore")).toBe(true);
+  });
+
+  it("rejects a tour hash", () => {
+    expect(isExploreHash("#tour/court")).toBe(false);
   });
 });
 

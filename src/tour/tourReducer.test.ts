@@ -3,31 +3,37 @@ import { tourReducer } from "./tourReducer";
 
 const IDS = ["overview", "court", "police"];
 
+function atStop(index: number) {
+  return { index, isExploring: false };
+}
+
+const EXPLORING = { index: 0, isExploring: true };
+
 describe("tourReducer", () => {
   describe("when moving on", () => {
     it("shows the next stop", () => {
-      expect(tourReducer({ index: 0 }, { type: "next", ids: IDS })).toEqual({
-        index: 1,
-      });
+      expect(tourReducer(atStop(0), { type: "next", ids: IDS })).toEqual(
+        atStop(1),
+      );
     });
 
     it("stays at the last stop", () => {
-      expect(tourReducer({ index: 2 }, { type: "next", ids: IDS })).toEqual({
-        index: 2,
-      });
+      expect(tourReducer(atStop(2), { type: "next", ids: IDS })).toEqual(
+        atStop(2),
+      );
     });
   });
 
   describe("when moving back", () => {
     it("shows the previous stop", () => {
-      expect(tourReducer({ index: 2 }, { type: "previous", ids: IDS })).toEqual(
-        { index: 1 },
+      expect(tourReducer(atStop(2), { type: "previous", ids: IDS })).toEqual(
+        atStop(1),
       );
     });
 
     it("stays at the first stop", () => {
-      expect(tourReducer({ index: 0 }, { type: "previous", ids: IDS })).toEqual(
-        { index: 0 },
+      expect(tourReducer(atStop(0), { type: "previous", ids: IDS })).toEqual(
+        atStop(0),
       );
     });
   });
@@ -35,22 +41,46 @@ describe("tourReducer", () => {
   describe("when jumping to a stop by id", () => {
     it("shows that stop", () => {
       expect(
-        tourReducer({ index: 0 }, { type: "show", id: "police", ids: IDS }),
-      ).toEqual({ index: 2 });
+        tourReducer(atStop(0), { type: "show", id: "police", ids: IDS }),
+      ).toEqual(atStop(2));
     });
 
     it("keeps the current stop when the id is unknown", () => {
-      const state = { index: 1 };
+      const state = atStop(1);
       expect(tourReducer(state, { type: "show", id: "zoo", ids: IDS })).toBe(
         state,
       );
     });
 
     it("keeps the same state object when the stop is already shown", () => {
-      const state = { index: 1 };
+      const state = atStop(1);
       expect(tourReducer(state, { type: "show", id: "court", ids: IDS })).toBe(
         state,
       );
+    });
+  });
+
+  describe("when exploring freely", () => {
+    it("returns to the overview without the tour", () => {
+      expect(tourReducer(atStop(2), { type: "explore" })).toEqual(EXPLORING);
+    });
+
+    it("rejoins the tour at the first building on moving on", () => {
+      expect(tourReducer(EXPLORING, { type: "next", ids: IDS })).toEqual(
+        atStop(1),
+      );
+    });
+
+    it("rejoins the tour at the overview on moving back", () => {
+      expect(tourReducer(EXPLORING, { type: "previous", ids: IDS })).toEqual(
+        atStop(0),
+      );
+    });
+
+    it("rejoins the tour at the overview when it is chosen", () => {
+      expect(
+        tourReducer(EXPLORING, { type: "show", id: "overview", ids: IDS }),
+      ).toEqual(atStop(0));
     });
   });
 });

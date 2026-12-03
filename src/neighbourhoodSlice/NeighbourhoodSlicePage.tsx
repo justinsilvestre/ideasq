@@ -12,6 +12,8 @@ import { HOUSE_GROUP_PLAN } from "../layout/houseGroupPlan";
 import { TownLocator } from "./TownLocator";
 import { useSelectionClearing } from "./useSelectionClearing";
 import { ViewControls } from "./ViewControls";
+import { ViewMenu } from "../viewMenu/ViewMenu";
+import { NEIGHBOURHOOD_VIEW_ID } from "../viewMenu/viewMenuSections";
 
 /** An oblique three-quarter view from the south-east that fits the whole slab. */
 const NARROW_SCREEN_DISTANCE_SCALE = 1.9;
@@ -85,6 +87,19 @@ export function NeighbourhoodSlicePage() {
           />
         </Canvas>
         <div className="absolute top-2 left-2 max-w-[calc(100%-1rem)] rounded-md bg-white/85 px-3 py-2 text-stone-800 shadow-sm md:top-3 md:left-3 md:max-w-sm">
+          <div className="mb-1 flex items-center justify-between gap-2 border-b border-stone-200 pb-1">
+            <a
+              href="./"
+              className="flex h-11 items-center text-sm font-medium text-amber-800 hover:underline"
+            >
+              ← The whole settlement
+            </a>
+            <ViewMenu
+              currentViewId={NEIGHBOURHOOD_VIEW_ID}
+              base="./"
+              dock="topLeft"
+            />
+          </div>
           <h1 className="text-sm font-semibold">
             A slice of one neighbourhood
           </h1>
