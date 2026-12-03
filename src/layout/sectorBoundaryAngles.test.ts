@@ -19,3 +19,9 @@ describe("sectorBoundaryAngles", () => {
     ]);
   });
 });
+
+describe("sectorBoundaryAngles with a start angle", () => {
+  it("turns every boundary by that angle", () => {
+    expect(sectorBoundaryAngles(2, 1)).toEqual([1, 1 + Math.PI]);
+  });
+});

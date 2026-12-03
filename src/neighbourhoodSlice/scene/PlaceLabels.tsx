@@ -1,10 +1,10 @@
 import type { Building } from "../layout/sitePlan";
 import {
   BUILDINGS,
-  CHILDCARE,
+  CLINIC,
   COURTYARDS,
+  DISTRIBUTION_CENTRE,
   MEETING_HALL,
-  PLAY_YARD,
   SQUARE,
   WORKSHOPS,
 } from "../layout/sitePlan";
@@ -21,11 +21,8 @@ const COMMON_HOUSES = BUILDINGS.filter(
 const PLACES = [
   { name: "Meeting hall", position: westOf(MEETING_HALL) },
   { name: "Workshops", position: inFrontOf(WORKSHOPS) },
-  { name: "Childcare", position: westOf(CHILDCARE) },
-  {
-    name: "Play yard",
-    position: [PLAY_YARD.x, LABEL_HEIGHT_M, PLAY_YARD.z + PLAY_YARD.depth / 4],
-  },
+  { name: "Clinic", position: westOf(CLINIC) },
+  { name: "Distribution centre", position: inFrontOf(DISTRIBUTION_CENTRE) },
   { name: "Square", position: [SQUARE.x, LABEL_HEIGHT_M, SQUARE.z + 10] },
   ...COMMON_HOUSES.map((building) => ({
     name: "Common house",

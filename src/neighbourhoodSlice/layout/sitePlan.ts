@@ -6,7 +6,7 @@
  */
 
 export type BuildingUse =
-  "home" | "commonHouse" | "hall" | "workshop" | "childcare";
+  "home" | "commonHouse" | "hall" | "workshop" | "clinic" | "distribution";
 
 export type Building = {
   x: number;
@@ -39,7 +39,12 @@ export const HOUSE_GROUP_PLAN = [
   { x: 18, z: 18, width: 24, depth: 14, storeys: 1, use: "commonHouse" },
 ] satisfies Building[];
 
-const COURTYARD_PLAN = { x: 0, z: 0, width: 37, depth: 28 } satisfies Rect;
+export const COURTYARD_PLAN = {
+  x: 0,
+  z: 0,
+  width: 37,
+  depth: 28,
+} satisfies Rect;
 
 const GARDEN_BED_PLAN = [-13, -8.5].map((x) => ({
   x,
@@ -91,7 +96,7 @@ function placeInEveryHouseGroup<T extends { x: number; z: number }>(
 
 export const GROUND = { x: 1, z: 0, width: 150, depth: 124 } satisfies Rect;
 
-/** A double-height hall seating about 300 at 1 m² each. */
+/** A double-height hall seating about 330 at 1 m² each. */
 export const MEETING_HALL = {
   x: 40,
   z: -44,
@@ -110,21 +115,31 @@ export const WORKSHOPS = {
   use: "workshop",
 } satisfies Building;
 
-/** About 250 m², a little above the plan's 215–220 m² of indoor play space. */
-export const CHILDCARE = {
+export const CLINIC = {
   x: 64,
-  z: -10,
-  width: 18,
-  depth: 14,
+  z: -12,
+  width: 16,
+  depth: 12,
   storeys: 1,
-  use: "childcare",
+  use: "clinic",
+} satisfies Building;
+
+/** Counters for groceries and everyday necessities, and a pharmacy. */
+export const DISTRIBUTION_CENTRE = {
+  x: 64,
+  z: 13,
+  width: 18,
+  depth: 18,
+  storeys: 1,
+  use: "distribution",
 } satisfies Building;
 
 export const BUILDINGS = [
   ...placeInEveryHouseGroup(HOUSE_GROUP_PLAN),
   MEETING_HALL,
   WORKSHOPS,
-  CHILDCARE,
+  CLINIC,
+  DISTRIBUTION_CENTRE,
 ] satisfies Building[];
 
 export const STREETS = [
@@ -133,9 +148,6 @@ export const STREETS = [
 ] satisfies Rect[];
 
 export const SQUARE = { x: 30, z: 0, width: 44, depth: 50 } satisfies Rect;
-
-/** The childcare's outdoor play area, about the plan's 450 m². */
-export const PLAY_YARD = { x: 64, z: 12, width: 20, depth: 23 } satisfies Rect;
 
 export const COURTYARDS = placeInEveryHouseGroup([COURTYARD_PLAN]);
 

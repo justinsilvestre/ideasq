@@ -24,7 +24,7 @@ const PLINTH_M = 0.4;
 const SPLIT_USES = new Set<BuildingUse>(["home", "workshop"]);
 
 /** Returns the height of a building's walls, where its roof begins. */
-export function eaveHeightOf(building: Building) {
+export function eaveHeightOf(building: Pick<Building, "storeys">) {
   return building.storeys * STOREY_M + PLINTH_M;
 }
 

@@ -1,12 +1,13 @@
+import { NEIGHBOURHOOD_COUNT } from "../../layout/townDimensions";
 import { residentsHoused } from "../layout/residentsHoused";
 import type { Building, Rect } from "../layout/sitePlan";
 import {
-  CHILDCARE,
+  CLINIC,
+  DISTRIBUTION_CENTRE,
   HOUSE_GROUP_PLACEMENTS,
   HOUSE_GROUP_PLAN,
   HOUSE_GROUP_PLOT,
   MEETING_HALL,
-  PLAY_YARD,
   STREETS,
   WORKSHOPS,
   place,
@@ -44,6 +45,7 @@ export type Rationale = {
 };
 
 const FLOOR_AREA_PER_PERSON_M2 = 32.5;
+const NEIGHBOURHOOD_RESIDENTS = 1_000;
 const STOREY_M = 3.2;
 
 /** How far measurements on a building stand from its walls, so that they clear its eaves. */
@@ -242,55 +244,46 @@ export const RATIONALES = [
     marker: [FOOTPATH.x + 8, 3, 42],
   },
   {
-    id: "childcare",
-    title: "Childcare building",
-    value: `${CHILDCARE.width} × ${CHILDCARE.depth} m, ${areaOf(CHILDCARE)} m²`,
-    kind: "derived",
+    id: "clinic",
+    title: "Clinic",
+    value: `${CLINIC.width} × ${CLINIC.depth} m, ${areaOf(CLINIC)} m²`,
+    kind: "placeholder",
     reasoning:
-      "Each neighbourhood has about 35 children aged 0–2 and 40 aged 3–5 (calc.). Indoor play space of 3.5 m² per child under 2 [32] (3.7 m² in Scotland [33]) and 2.3 m² per child aged 3–5 [32][33] gives about 215–220 m² (calc.).",
-    unsourced:
-      "The sources cover play space only. The rest of the building, for kitchens, offices and toilets, is our estimate.",
-    working: [
-      "Ages 0–2: 35 × 3.5–3.7 m² ≈ 123–130 m²",
-      "Ages 3–5: 40 × 2.3 m² = 92 m²",
-      "Total ≈ 215–220 m²",
-      `${CHILDCARE.width} m × ${CHILDCARE.depth} m = ${areaOf(CHILDCARE)} m²`,
-    ],
-    outlines: [CHILDCARE],
-    dimensions: edgeDimensions(
-      CHILDCARE,
-      heightOf(CHILDCARE) + 0.3,
-      EAVE_CLEARANCE_M,
-    ),
-    marker: markerAbove(CHILDCARE, 6),
+      "The healthcare group wants a small clinic in every neighbourhood. A Scottish general practice serves about 6,800 patients on average [34], so a clinic for 1,000 people is much smaller than a typical practice. The research has no floor-area guidance for primary care centres yet.",
+    working: [],
+    outlines: [CLINIC],
+    dimensions: [],
+    marker: markerAbove(CLINIC, 6),
   },
   {
-    id: "play-yard",
-    title: "Childcare play yard",
-    value: `${PLAY_YARD.width} × ${PLAY_YARD.depth} m, ${areaOf(PLAY_YARD)} m²`,
-    kind: "derived",
+    id: "distribution-centre",
+    title: "Distribution centre",
+    value: `${DISTRIBUTION_CENTRE.width} × ${DISTRIBUTION_CENTRE.depth} m, ${areaOf(DISTRIBUTION_CENTRE)} m²`,
+    kind: "placeholder",
     reasoning:
-      "English guidance allows 6 m² of outdoor site area per nursery place [21]. For about 75 children, that is about 450 m² (calc.).",
+      "The distribution group gives every neighbourhood a centre with counters for groceries and everyday necessities, and a pharmacy. At the EU rate of 94 pharmacists per 100,000 people, the town has about 9 pharmacists, fewer than one per centre (calc.). The distribution group has not given sizes for the centre yet.",
+    unsourced:
+      "The rate of 94 pharmacists per 100,000 people is not yet in the research's source list.",
     working: [
-      "75 children × 6 m² = 450 m²",
-      `${PLAY_YARD.width} m × ${PLAY_YARD.depth} m = ${areaOf(PLAY_YARD)} m²`,
+      "10,000 residents × 94 ÷ 100,000 ≈ 9 pharmacists",
+      `9 pharmacists ÷ ${NEIGHBOURHOOD_COUNT} centres ≈ 0.9 per centre`,
     ],
-    outlines: [PLAY_YARD],
-    dimensions: edgeDimensions(PLAY_YARD, 0.3, 0.8),
-    marker: [PLAY_YARD.x, 3, PLAY_YARD.z],
+    outlines: [DISTRIBUTION_CENTRE],
+    dimensions: [],
+    marker: markerAbove(DISTRIBUTION_CENTRE, 6),
   },
   {
     id: "meeting-hall",
     title: "Meeting hall",
     value: `${MEETING_HALL.width} × ${MEETING_HALL.depth} m, ${areaOf(MEETING_HALL)} m²`,
     kind: "choice",
-    reasoning: `Building codes allow 1.0 m² per person in meeting rooms [35], so the hall holds up to about ${areaOf(MEETING_HALL)} people, roughly a quarter of the neighbourhood's 1,400. That figure is a safety limit, not a comfortable design size.`,
+    reasoning: `Building codes allow 1.0 m² per person in meeting rooms [35], so the hall holds up to about ${areaOf(MEETING_HALL)} people, roughly a third of the neighbourhood's 1,000. That figure is a safety limit, not a comfortable design size.`,
     unsourced:
       "The research gives no figure for how many people a neighbourhood hall should seat. The capacity is our choice.",
     working: [
       `${MEETING_HALL.width} m × ${MEETING_HALL.depth} m = ${areaOf(MEETING_HALL)} m²`,
       `${areaOf(MEETING_HALL)} m² ÷ 1.0 m² per person = ${areaOf(MEETING_HALL)} people`,
-      `${areaOf(MEETING_HALL)} ÷ 1,400 residents ≈ ${Math.round((areaOf(MEETING_HALL) / 1400) * 100)}%`,
+      `${areaOf(MEETING_HALL)} ÷ 1,000 residents ≈ ${Math.round((areaOf(MEETING_HALL) / NEIGHBOURHOOD_RESIDENTS) * 100)}%`,
     ],
     outlines: [MEETING_HALL],
     dimensions: edgeDimensions(

@@ -95,8 +95,8 @@ export function NeighbourhoodSlicePage() {
               one-storey common house.
             </li>
             <li>
-              Part of the neighbourhood centre: meeting hall, workshops, and
-              childcare with its play yard.
+              Part of the neighbourhood centre: meeting hall, workshops, clinic
+              and distribution centre.
             </li>
           </ul>
           <button

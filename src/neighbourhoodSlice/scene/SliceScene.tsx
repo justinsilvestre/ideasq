@@ -1,13 +1,14 @@
 import { RoundedBox } from "@react-three/drei";
 import { createSeededRandom, randomBetween } from "../createSeededRandom";
-import type { Tree } from "../layout/sitePlan";
+import type { Rect, Tree } from "../layout/sitePlan";
 import {
   BUILDINGS,
+  CLINIC,
   COURTYARD_PATHS,
   COURTYARDS,
+  DISTRIBUTION_CENTRE,
   GARDEN_BEDS,
   GROUND,
-  PLAY_YARD,
   SQUARE,
   STREETS,
   TREES,
@@ -24,6 +25,19 @@ import { StrollingPeople } from "./StrollingPeople";
 import { Sun } from "./Sun";
 
 const TREE_JITTER_M = 2.5;
+const SQUARE_COLOR = "#ecd9b8";
+
+const CLINIC_SOUTH_Z = CLINIC.z + CLINIC.depth / 2;
+const DISTRIBUTION_NORTH_Z =
+  DISTRIBUTION_CENTRE.z - DISTRIBUTION_CENTRE.depth / 2;
+
+/** The paved ground between the clinic and the distribution centre, where their verandas face each other. */
+const FORECOURT = {
+  x: CLINIC.x,
+  z: (CLINIC_SOUTH_Z + DISTRIBUTION_NORTH_Z) / 2,
+  width: CLINIC.width,
+  depth: DISTRIBUTION_NORTH_Z - CLINIC_SOUTH_Z,
+} satisfies Rect;
 
 const LOOSE_TREES = TREES.map((tree, index) => {
   const random = createSeededRandom(100 + index);
@@ -78,9 +92,19 @@ export function SliceScene() {
           color={PATH_COLOR}
         />
       ))}
-      <RoundedPatch rect={SQUARE} radius={14} height={0.07} color="#ecd9b8" />
+      <RoundedPatch
+        rect={SQUARE}
+        radius={14}
+        height={0.07}
+        color={SQUARE_COLOR}
+      />
       <Fountain x={SQUARE.x} z={SQUARE.z} />
-      <PlayYard />
+      <RoundedPatch
+        rect={FORECOURT}
+        radius={3}
+        height={0.065}
+        color={SQUARE_COLOR}
+      />
       {COURTYARDS.map((courtyard, index) => (
         <RoundedPatch
           key={index}
@@ -122,22 +146,6 @@ export function SliceScene() {
         z={GROUND.z + GROUND.depth / 2 - 8}
       />
     </>
-  );
-}
-
-function PlayYard() {
-  return (
-    <group>
-      <RoundedPatch rect={PLAY_YARD} radius={3} height={0.06} color="#b9d68a" />
-      <mesh position={[PLAY_YARD.x - 4, 0.3, PLAY_YARD.z + 4]} receiveShadow>
-        <cylinderGeometry args={[3, 3, 0.6, 24]} />
-        <meshStandardMaterial color="#efe0b8" />
-      </mesh>
-      <mesh position={[PLAY_YARD.x + 5, 1.2, PLAY_YARD.z - 5]} castShadow>
-        <boxGeometry args={[3, 2.4, 3]} />
-        <meshStandardMaterial color="#e0a63c" />
-      </mesh>
-    </group>
   );
 }
 

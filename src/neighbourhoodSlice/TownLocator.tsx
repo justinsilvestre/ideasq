@@ -1,16 +1,22 @@
 import { sectorBoundaryAngles } from "../layout/sectorBoundaryAngles";
 import {
   CENTRAL_SQUARE_RADIUS_M,
+  HOUSE_GROUP_INNER_LIMIT_M,
   NEIGHBOURHOOD_COUNT,
+  SECTOR_START_ANGLE,
   TOWN_RADIUS_M,
 } from "../layout/townDimensions";
 import { GROUND } from "./layout/sitePlan";
 
-const SECTOR_ANGLES = sectorBoundaryAngles(NEIGHBOURHOOD_COUNT);
+const SECTOR_ANGLES = sectorBoundaryAngles(
+  NEIGHBOURHOOD_COUNT,
+  SECTOR_START_ANGLE,
+);
 
-/** The slice sits on the bisector of the first sector, halfway between the square and the town edge. */
-const SLICE_ANGLE_DEG = 180 / NEIGHBOURHOOD_COUNT;
-const SLICE_DISTANCE_M = (CENTRAL_SQUARE_RADIUS_M + TOWN_RADIUS_M) / 2;
+/** The slice sits on the bisector of the first sector, in the middle of the ring where house groups stand. */
+const SLICE_ANGLE_DEG =
+  ((SECTOR_START_ANGLE + Math.PI / NEIGHBOURHOOD_COUNT) * 180) / Math.PI;
+const SLICE_DISTANCE_M = (HOUSE_GROUP_INNER_LIMIT_M + TOWN_RADIUS_M) / 2;
 
 const VIEW_EXTENT_M = TOWN_RADIUS_M + 10;
 
@@ -21,7 +27,7 @@ export function TownLocator() {
       <svg
         viewBox={`${-VIEW_EXTENT_M} ${-VIEW_EXTENT_M} ${2 * VIEW_EXTENT_M} ${2 * VIEW_EXTENT_M}`}
         role="img"
-        aria-label="Map of the town with seven neighbourhood sectors around a central square, and a small rectangle marking this slice"
+        aria-label={`Map of the town with ${NEIGHBOURHOOD_COUNT} neighbourhood sectors around a central square, and a small rectangle marking this slice`}
         className="block w-full"
       >
         <circle

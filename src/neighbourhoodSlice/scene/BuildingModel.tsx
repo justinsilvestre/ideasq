@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { Building, BuildingUse } from "../layout/sitePlan";
-import { COURTYARDS, PLAY_YARD, SQUARE } from "../layout/sitePlan";
+import { COURTYARDS, SQUARE } from "../layout/sitePlan";
 import { eaveHeightOf, splitIntoHouses } from "../layout/splitIntoHouses";
 import type { Random } from "../createSeededRandom";
 import { createSeededRandom, randomBetween } from "../createSeededRandom";
@@ -20,7 +20,8 @@ const SHARED_ROOF_COLORS = {
   commonHouse: "#d98b4a",
   hall: "#7c8fb0",
   workshop: "#8a9a6a",
-  childcare: "#e0a63c",
+  clinic: "#e0a63c",
+  distribution: "#b98a5e",
 } satisfies Record<Exclude<BuildingUse, "home">, string>;
 
 const HOME_VERANDA_CHANCE = 0.55;
@@ -85,7 +86,7 @@ function designBuilding(building: Building, random: Random) {
 
 /**
  * Returns which long side of the building, in its own frame, faces the open space it belongs to:
- * a home's courtyard, the play yard for the childcare, or the square for other shared buildings.
+ * a home's courtyard, or the square for the neighbourhood centre's buildings.
  * In that frame the building runs along x, so the long sides face +z and −z.
  */
 function verandaSide(building: Building): 1 | -1 {
@@ -96,9 +97,9 @@ function verandaSide(building: Building): 1 | -1 {
 }
 
 function openSpaceOf(building: Building) {
-  if (building.use === "childcare") return PLAY_YARD;
-  if (building.use === "hall" || building.use === "workshop") return SQUARE;
-  return nearest(COURTYARDS, building);
+  if (building.use === "home" || building.use === "commonHouse")
+    return nearest(COURTYARDS, building);
+  return SQUARE;
 }
 
 function nearest<T extends { x: number; z: number }>(
