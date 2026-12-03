@@ -1,8 +1,12 @@
 import { Canvas } from "@react-three/fiber";
 import { SiteHeader } from "./SiteHeader";
 import { LayoutScene } from "./scene/LayoutScene";
+import { TourOverlay } from "./tour/TourOverlay";
+import { TourScene } from "./tour/TourScene";
+import { useTour } from "./tour/useTour";
 
 export function App() {
+  const tour = useTour();
   return (
     <main className="relative h-full bg-sky-100">
       <Canvas
@@ -10,10 +14,16 @@ export function App() {
         // A view from above the lake, looking north over the town toward the terraced mountains.
         camera={{ position: [250, 650, 1250], fov: 45, near: 1, far: 50_000 }}
         shadows
+        // The tour's highlight masks its featured buildings in the stencil buffer.
+        gl={{ stencil: true }}
+        // Keeps the scene's labels beneath the controls laid over it.
+        className="isolate"
       >
         <LayoutScene />
+        <TourScene stop={tour.stop} />
       </Canvas>
       <SiteHeader />
+      <TourOverlay tour={tour} />
     </main>
   );
 }

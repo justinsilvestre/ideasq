@@ -3,7 +3,18 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "e2e",
   use: { baseURL: "http://localhost:4173" },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        // Without the GPU, headless Chromium draws the scene at about two frames a second, and input waits on each frame.
+        launchOptions: {
+          args: process.platform === "darwin" ? ["--use-angle=metal"] : [],
+        },
+      },
+    },
+  ],
   webServer: {
     command: "npm run build && npm run preview",
     url: "http://localhost:4173",
