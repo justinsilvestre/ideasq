@@ -3,10 +3,12 @@ import { SiteHeader } from "./SiteHeader";
 import { LayoutScene } from "./scene/LayoutScene";
 import { TourOverlay } from "./tour/TourOverlay";
 import { TourScene } from "./tour/TourScene";
+import { useStopFlight } from "./tour/useStopFlight";
 import { useTour } from "./tour/useTour";
 
 export function App() {
   const tour = useTour();
+  const { flight, resetView } = useStopFlight(tour.stop);
   return (
     <main className="relative h-full bg-sky-100">
       <Canvas
@@ -20,10 +22,10 @@ export function App() {
         className="isolate"
       >
         <LayoutScene />
-        <TourScene stop={tour.stop} />
+        <TourScene stop={tour.stop} flight={flight} />
       </Canvas>
       <SiteHeader />
-      <TourOverlay tour={tour} />
+      <TourOverlay tour={tour} onResetView={resetView} />
     </main>
   );
 }

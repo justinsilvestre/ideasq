@@ -8,7 +8,7 @@ export function NavButton({
   children,
 }: {
   label: string;
-  disabled: boolean;
+  disabled?: boolean;
   onClick: () => void;
   children: ReactNode;
 }) {
@@ -16,6 +16,7 @@ export function NavButton({
     <button
       type="button"
       aria-label={label}
+      title={label}
       disabled={disabled}
       onClick={onClick}
       className="grid size-11 place-items-center rounded-full text-2xl hover:bg-stone-100 disabled:opacity-30"

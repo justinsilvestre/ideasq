@@ -2,8 +2,8 @@ import { NavButton } from "./NavButton";
 import { ViewMenu } from "../viewMenu/ViewMenu";
 
 /**
- * The previous and next buttons, the step counter, and the menu of every view.
- * While the viewer explores freely, only the menu is shown.
+ * The previous and next buttons, the step counter, a button that returns the camera to the current view, and the menu of every view.
+ * While the viewer explores freely, only the reset button and the menu are shown.
  */
 export function TourNav({
   index,
@@ -12,6 +12,7 @@ export function TourNav({
   isExploring,
   onPrevious,
   onNext,
+  onResetView,
 }: {
   index: number;
   count: number;
@@ -19,6 +20,7 @@ export function TourNav({
   isExploring: boolean;
   onPrevious: () => void;
   onNext: () => void;
+  onResetView: () => void;
 }) {
   return (
     <nav
@@ -46,6 +48,9 @@ export function TourNav({
           </NavButton>
         </>
       )}
+      <NavButton label="Reset view" onClick={onResetView}>
+        ↺
+      </NavButton>
       <ViewMenu currentViewId={viewId} />
     </nav>
   );
