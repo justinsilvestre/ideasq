@@ -1,20 +1,39 @@
 import { Line } from "@react-three/drei";
 import { useMemo } from "react";
+import { isWoodedAt } from "./forestCover";
 import { irrigationChannelPath } from "./irrigationChannelPath";
-import { WATER_COLOUR } from "./waterColour";
 
 /** Heights in metres of the terraces that the channels follow. */
 const CHANNEL_HEIGHTS_M = [30, 80, 140];
 
-/** Draws the channels that carry river water west across the terraced slopes. */
+/** A muted water colour, so that the channels show as fine lines rather than bright strokes. */
+const CHANNEL_COLOUR = "#7fa9ad";
+
+/** Draws the channels that carry river water west across the terraced slopes, hidden where they pass under forest. */
 export function IrrigationChannels() {
-  const paths = useMemo(() => CHANNEL_HEIGHTS_M.map(irrigationChannelPath), []);
-  return paths.map((path, index) => (
+  const runs = useMemo(
+    () =>
+      CHANNEL_HEIGHTS_M.flatMap((height) =>
+        openRuns(irrigationChannelPath(height)),
+      ),
+    [],
+  );
+  return runs.map((run) => (
     <Line
-      key={CHANNEL_HEIGHTS_M[index]}
-      points={path}
-      color={WATER_COLOUR}
-      lineWidth={2}
+      key={run[0]!.join()}
+      points={run}
+      color={CHANNEL_COLOUR}
+      lineWidth={1.2}
     />
   ));
+}
+
+/** Splits a channel into the runs that cross open terraces, leaving out the stretches under forest. */
+function openRuns(path: [number, number, number][]) {
+  const runs: [number, number, number][][] = [[]];
+  for (const point of path) {
+    if (isWoodedAt(point[0], point[2])) runs.push([]);
+    else runs.at(-1)!.push(point);
+  }
+  return runs.filter((run) => run.length > 1);
 }

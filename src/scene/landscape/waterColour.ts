@@ -1,5 +1,3 @@
-export const WATER_COLOUR = "#3f7fb5";
-
 /** The lake's colour where it is shallow, along the shore. */
 export const SHALLOW_WATER_COLOUR = "#8fb0a0";
 export const MID_WATER_COLOUR = "#5f8f8c";
