@@ -11,6 +11,13 @@ export function App() {
   const { flight, resetView } = useStopFlight(tour.stop);
   return (
     <main className="relative h-full bg-sky-100">
+      {/* Sits behind the canvas, which stays clear until the scene's first frame covers this notice. */}
+      <p
+        aria-hidden
+        className="absolute inset-0 grid place-items-center text-lg text-stone-500"
+      >
+        Loading the settlement…
+      </p>
       <Canvas
         aria-label="3D view of the settlement layout"
         // A view from above the lake, looking north over the town toward the terraced mountains.
