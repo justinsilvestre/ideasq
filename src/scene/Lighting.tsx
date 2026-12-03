@@ -1,10 +1,12 @@
+/** Lights the scene with a warm, fairly high tropical sun from the south-east and a cool fill from the sky. */
 export function Lighting() {
   return (
     <>
-      <hemisphereLight args={["#ffffff", "#7c9a5c", 1.2]} />
+      <hemisphereLight args={["#d6e6f5", "#8f9a6a", 1.15]} />
       <directionalLight
-        position={[800, 1200, 600]}
-        intensity={1.5}
+        position={[900, 1000, 700]}
+        color="#ffe9c4"
+        intensity={2.1}
         castShadow
       />
     </>

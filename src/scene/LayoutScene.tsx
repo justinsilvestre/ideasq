@@ -4,11 +4,14 @@ import { Landscape } from "./landscape/Landscape";
 import { Lighting } from "./Lighting";
 import { Town } from "./Town";
 
+/** The colour of the sky at the horizon, into which distant land fades. */
+const HAZE_COLOUR = "#d3e1ea";
+
 export function LayoutScene() {
   return (
     <>
-      <color attach="background" args={["#dbeafe"]} />
-      <fog attach="fog" args={["#dbeafe", 4000, 12000]} />
+      <color attach="background" args={[HAZE_COLOUR]} />
+      <fog attach="fog" args={[HAZE_COLOUR, 2500, 10_000]} />
       <Lighting />
       <Landscape />
       <Town />
