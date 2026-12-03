@@ -1,9 +1,17 @@
 /** The sun's shadows cover the town and its spaceships, this far from the centre in every direction. */
 const SHADOW_REACH_M = 700;
-const SHADOW_MAP_SIZE = 4096;
 
-/** Lights the scene with a warm, fairly high tropical sun from the south-east and a cool fill from the sky. */
-export function Lighting() {
+/**
+ * Lights the scene with a warm, fairly high tropical sun from the south-east and a cool fill from the sky.
+ * The sun's shadows are drawn on a square map `shadowMapSize` pixels across.
+ */
+export function Lighting({
+  castsShadows,
+  shadowMapSize,
+}: {
+  castsShadows: boolean;
+  shadowMapSize: number;
+}) {
   return (
     <>
       <hemisphereLight args={["#d6e6f5", "#8f9a6a", 1.15]} />
@@ -11,8 +19,8 @@ export function Lighting() {
         position={[900, 1000, 700]}
         color="#ffe9c4"
         intensity={2.1}
-        castShadow
-        shadow-mapSize={[SHADOW_MAP_SIZE, SHADOW_MAP_SIZE]}
+        castShadow={castsShadows}
+        shadow-mapSize={[shadowMapSize, shadowMapSize]}
         shadow-camera-left={-SHADOW_REACH_M}
         shadow-camera-right={SHADOW_REACH_M}
         shadow-camera-top={SHADOW_REACH_M}
