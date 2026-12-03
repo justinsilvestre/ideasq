@@ -28,7 +28,7 @@ The neighbourhood slice fixes the size of a house group at **about 96 people**, 
 |---|---|---|---|
 | Cluster | about 12–14 people | about 730 | kitchen, living room; a private room for each adult |
 | House group | about 96 people | about 104 | common house with community kitchen, laundry, guest rooms |
-| Neighbourhood | about 1,400 people | 7 | meeting hall, workshops, clinic |
+| Neighbourhood | about 1,000 people | 10 | meeting hall, workshops, clinic, distribution centre |
 | Town | 10,000 people | 1 | central square and the settlement-wide buildings |
 
 - **Living space is about 30–35 m² per person, including shared rooms** [13][14][16], or **300,000–350,000 m²** in total **(calc.)**.
@@ -52,19 +52,24 @@ Around the square, within a few minutes' walk of it:
 - **The school**, for about 1,030 pupils aged 6–15 [3] **(calc.)**, with 100 teachers (education group). That is about 10 pupils per teacher, fewer than the EU's 13.3 in primary and 11.7 in lower secondary [12] **(calc.)**. Its site could take up to about 5 ha at English guidance rates [21] **(calc.)**, less if its playing fields double as public open space.
 - **The kindergarten**, for about 520 children aged 0–5 [3] **(calc.)**, with 45 caretakers (education group). It needs about 1,500 m² of indoor play space and about 3,100 m² outdoors [21][32][33] **(calc.)**.
 - **The hospital**, with about 51 beds at the EU rate [8] **(calc.)** on a main lane wide enough for emergency vehicles.
+- **The pharmacy**, beside the hospital, with about 9 pharmacists at the EU rate of 94 per 100,000 people (distribution group).
+- **Offices for the distribution group's acquisition staff**, about 128 people in planning, IT, inspection and personnel (distribution group).
 
 ## Neighbourhoods
 
-Seven neighbourhoods of about 1,400 people each surround the centre. Each one is a sector reaching from the central square to the edge of the town, and holds about 15 house groups **(calc.)** arranged around shared courtyards and gardens. Each neighbourhood centre has:
+Ten neighbourhoods of about 1,000 people each surround the centre (distribution group), within the 1,000–1,500 people that research and practice suggest [15][19]. Each one is a sector reaching from the central square to the edge of the town, and holds about 10 house groups **(calc.)** arranged around shared courtyards and gardens. Each neighbourhood centre has:
 
 - **A meeting hall** seating about 330 people at the building-code limit of 1.0 m² each [35].
 - **Workshops**, whose size the research has not yet set.
 - **A small clinic** (healthcare group). This takes the place of the childcare building in the neighbourhood slice, since children go to the central kindergarten.
+- **A distribution centre** with counters for food, everyday necessities and furniture, and a tool library (distribution group).
 
 ## At the edge of the town
 
 - **The five spaceships stand at the edge of the town** as cultural houses and archives (art/culture group), each at the end of a main path from the centre. There they need no clearing inside the town and are easy to find.
 - **A hospice** stands in a quiet spot by the lakeshore, apart from the hospital (healthcare group).
+- **The central warehouse, transport depot and repair workshop** stand together at the downstream edge of the town, by the river (distribution group). The warehouse handles about 20,000 tonnes of goods a year, with cold storage and a strategic reserve.
+- **Delivery vans reach every neighbourhood centre and house group** from the depot along lanes at least 6 m wide, the width of the lanes in the neighbourhood slice. Home deliveries serve older and disabled residents (distribution group).
 
 ## Outside the town
 

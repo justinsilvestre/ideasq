@@ -37,6 +37,10 @@ We will have a House of Spirits to serve as a space for all religions and spirit
 
 ![house of spirits](docs/house-of-spirits.png)
 
+## Input from the distribution group
+
+Goods reach residents through a central warehouse and transport depot, and a distribution centre in each of 10 neighbourhoods of about 1,000 people. A pharmacy, a repair workshop and home delivery for older and disabled residents complete the system. Their staffing model is in [`docs/planet_y_distribution_staffing.xlsx`](docs/planet_y_distribution_staffing.xlsx).
+
 ## Repository structure
 
 - **`docs/`**: the research program, findings, and layout plan. These documents describe the current state of the plan; the site follows them.
