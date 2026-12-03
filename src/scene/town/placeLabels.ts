@@ -2,7 +2,12 @@ import { NEIGHBOURHOODS, plotsOfUse } from "../../layout/neighbourhoodSites";
 import { PARLIAMENT_SITE } from "../../layout/parliamentPlan";
 import { pointAtAngle } from "../../layout/polarPlacement";
 import { RING_BOULEVARD } from "../../layout/ringBoulevard";
-import { MOUNTAIN_FOOT_Z, riverXAt, SHORE_Z } from "../../layout/siteGeography";
+import {
+  MOUNTAIN_FOOT_Z,
+  riverXAt,
+  SHORE_Z,
+  unterracedHeightAt,
+} from "../../layout/siteGeography";
 import type { CivicUse } from "../../layout/townPlacements";
 import {
   CIVIC_PLACEMENTS,
@@ -12,7 +17,7 @@ import {
   SPACESHIP_SITES,
 } from "../../layout/townPlacements";
 import { CROSS_LINE_STOPS } from "../../layout/tramLines";
-import { SHORE_PARK } from "./shoreParkPlan";
+import { shoreWalkZAt } from "./shoreParkPlan";
 
 export type Label = {
   name: string;
@@ -104,9 +109,14 @@ export const OVERVIEW_LABELS: Label[] = [
   { name: "Lake walk", ...pointAtAngle(SOUTH, 405), y: 10 },
   { name: "Spaceship", ...(SPACESHIP_SITES[2] ?? { x: 0, z: 0 }), y: 80 },
   { name: "Warehouse, depot and workshop", ...DISTRIBUTION_YARD_SITE, y: 30 },
-  { name: "Shore park", x: -190, z: SHORE_PARK.z, y: 6 },
+  { name: "Shore park", x: -190, z: shoreWalkZAt(-190) - 20, y: 6 },
   { name: "Lake", x: -200, z: SHORE_Z + 250 },
   { name: "River", x: riverXAt(-300), z: -300 },
   { name: "Buffalo pasture", x: 900, z: 330 },
-  { name: "Rice terraces", x: -500, z: MOUNTAIN_FOOT_Z - 450, y: 110 },
+  {
+    name: "Rice terraces",
+    x: -500,
+    z: MOUNTAIN_FOOT_Z - 220,
+    y: unterracedHeightAt(-500, MOUNTAIN_FOOT_Z - 220) + 25,
+  },
 ];

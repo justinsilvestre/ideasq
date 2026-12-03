@@ -1,29 +1,37 @@
-import { SHORE_Z } from "../../layout/siteGeography";
-import { WATER_COLOUR } from "./waterColour";
+import { useEffect, useMemo } from "react";
+import { Instances } from "../town/InstancedBuildings";
+import { createLakeBeachGeometry, createLakeGeometry } from "./lakeGeometry";
+import { createLakeReedClumpGeometry } from "./lakeReedClumpGeometry";
+import { lakeReedSites } from "./lakeReedSites";
 
-const LAKE_WIDTH_M = 12_000;
-const LAKE_DEPTH_M = 6_000;
-const SHORE_STRIP_DEPTH_M = 15;
+const REED_SITES = lakeReedSites();
 
-/** Draws the lake south of the town and the public sandy shore along its edge. */
+/** Draws the lake south of the town, with its sandy beaches and reedy stretches along a ragged shore. */
 export function Lake() {
+  const geometries = useMemo(
+    () => ({
+      water: createLakeGeometry(),
+      beach: createLakeBeachGeometry(),
+      reed: createLakeReedClumpGeometry(),
+    }),
+    [],
+  );
+  useEffect(
+    () => () =>
+      Object.values(geometries).forEach((geometry) => geometry.dispose()),
+    [geometries],
+  );
   return (
     <>
-      <mesh
-        rotation-x={-Math.PI / 2}
-        position={[0, 0.3, SHORE_Z + LAKE_DEPTH_M / 2]}
-      >
-        <planeGeometry args={[LAKE_WIDTH_M, LAKE_DEPTH_M]} />
-        <meshStandardMaterial color={WATER_COLOUR} roughness={0.2} />
+      <mesh geometry={geometries.water}>
+        <meshStandardMaterial vertexColors roughness={0.2} />
       </mesh>
-      <mesh
-        rotation-x={-Math.PI / 2}
-        position={[0, 0.15, SHORE_Z - SHORE_STRIP_DEPTH_M / 2]}
-        receiveShadow
-      >
-        <planeGeometry args={[LAKE_WIDTH_M, SHORE_STRIP_DEPTH_M]} />
-        <meshStandardMaterial color="#e3d3a4" />
+      <mesh geometry={geometries.beach} receiveShadow>
+        <meshStandardMaterial vertexColors />
       </mesh>
+      <Instances geometry={geometries.reed} sites={REED_SITES} y={0}>
+        <meshStandardMaterial color="#ffffff" flatShading />
+      </Instances>
     </>
   );
 }
