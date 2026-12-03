@@ -47,6 +47,7 @@ The central square holds the buildings everyone shares:
 - **The parliament**, for 22 members, with room for the public to attend. As the seat of the town's government, it should be a stately building.
 - **An open gathering ground of about 0.5–1 ha**, enough for all 10,000 residents at 1–2 people per m² [37] **(calc.)**. It opens off the square's south side, toward the lake, so that a crowd can face the square.
 - **The House of Spirits** (art/culture group): twelve rooms of 30° each around a central room of silence. Five large halls serve the largest faiths and a secular celebration hall, five small rooms serve smaller faiths, and two rooms are left open for any use. Standing at the centre, it is the same distance from every neighbourhood. Its rooms follow the diagram's proportions; their sizes wait on attendance figures.
+- **The square is paved for gathering**, with a stone ring around the House of Spirits, a stone forecourt before the parliament, rings of benches and lamps under shade trees, and a pair of shallow basins on the axis to the lake. The opening toward the gathering ground stays clear, so that a crowd can pass.
 
 Around the square, within a few minutes' walk of it:
 

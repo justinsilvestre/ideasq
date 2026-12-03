@@ -54,6 +54,30 @@ A viewer at the overview,
 - when they look at the caption card,
   - [x] reads a short description of the settlement.
 
+## Seeing the buildings
+
+A viewer at a building's stop,
+
+- when they look at the featured building,
+  - [x] can tell it from its neighbours by its form, not only by the colour of its roof.
+  - [x] sees windows on every storey and a door on the side that faces the public.
+- when the stop is the administration,
+  - [x] sees offices above a ground-floor arcade, where residents come in under cover from the square.
+- when the stop is the court,
+  - [x] sees a stone building on a podium, entered through a columned portico up broad steps.
+- when the stop is the police department,
+  - [x] sees a white building with blue bands, an entrance canopy with a blue lamp, and a radio mast.
+- when the stop is the parliament,
+  - [x] sees its domed chamber on a podium, with a pedimented porch, steps and flags facing the square.
+- when the stop is the central storage,
+  - [x] sees a long hall with roller doors, a platform where it loads onto the tram, and its office joined to it by a covered link.
+- when the stop is the vehicle workshop,
+  - [x] sees a hall under a sawtooth roof, with tall bay doors and the tram siding entering its west end.
+- when the stop is the specialist stores,
+  - [x] sees shopfronts under striped awnings, each beside a small repair workshop with a roller door.
+- when the stop is the distribution centres,
+  - [x] sees each one marked by a glazed lantern on its roof, with a veranda over market stalls toward the tram stop.
+
 ## Linking to a stop
 
 A visitor to the site,
@@ -80,6 +104,7 @@ Links to the site's other views are described with the [view menu](view-menu.md)
 
 ### Phones
 
+- [x] Each kind of building, with all its details, is drawn in one draw call, so the detail costs phones little.
 - [x] The buttons are large enough to tap.
 - [x] On a narrow screen, the caption sits above the controls at the bottom of the screen.
 - [x] Viewers who ask their device for reduced motion jump to each stop instead of gliding.
