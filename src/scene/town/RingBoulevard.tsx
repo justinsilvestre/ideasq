@@ -71,5 +71,7 @@ function CentreBuilding({ building }: { building: CentreBuildingPlan }) {
       ),
     [building],
   );
-  return <InstancedModel geometry={geometry} sites={sites} />;
+  return (
+    <InstancedModel geometry={geometry} sites={sites} name={building.use} />
+  );
 }

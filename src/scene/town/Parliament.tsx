@@ -39,6 +39,7 @@ export function Parliament() {
   const geometry = useMemo(() => parliamentGeometry(), []);
   return (
     <mesh
+      name="parliament"
       geometry={geometry}
       material={MODEL_MATERIAL}
       position={[PARLIAMENT_SITE.x, 0.9, PARLIAMENT_SITE.z]}

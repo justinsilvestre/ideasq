@@ -90,7 +90,7 @@ function CivicModel({
 }) {
   const geometry = useMemo(() => CIVIC_MODELS[use](roof), [use, roof]);
   const sites = useMemo(() => sitesOf(use), [use]);
-  return <InstancedModel geometry={geometry} sites={sites} />;
+  return <InstancedModel geometry={geometry} sites={sites} name={use} />;
 }
 
 function sitesOf(use: CivicUse) {

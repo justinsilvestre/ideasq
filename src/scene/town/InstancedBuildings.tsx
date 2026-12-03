@@ -87,18 +87,21 @@ function buildingGeometries(shape: Shape) {
 /**
  * Places one instanced mesh at every site, raised to height `y` times the site's scale above the site's ground.
  * Copies cast shadows only when `castShadow` is set.
+ * A `name` lets other parts of the site find the mesh in the scene.
  */
 export function Instances({
   geometry,
   sites,
   y,
   castShadow = false,
+  name,
   children,
 }: {
   geometry: InstancedMesh["geometry"];
   sites: InstanceSite[];
   y: number;
   castShadow?: boolean;
+  name?: string;
   children: React.ReactNode;
 }) {
   const meshRef = useRef<InstancedMesh>(null);
@@ -111,6 +114,7 @@ export function Instances({
       args={[geometry, undefined, sites.length]}
       castShadow={castShadow}
       receiveShadow
+      name={name}
     >
       {children}
     </instancedMesh>
