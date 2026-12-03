@@ -18,12 +18,12 @@ describe("hillHeightAt", () => {
     expect(Math.max(...heightsAlong(ring))).toBe(0);
   });
 
-  it("keeps the river and the pasture beside it on level ground", () => {
+  it("keeps the river and the meadow along its banks on level ground", () => {
     const riverbank = Array.from(
       { length: 60 },
       (_, index): [number, number] => {
         const z = MOUNTAIN_FOOT_Z + index * 20;
-        return [riverXAt(z) + 400, z];
+        return [riverXAt(z) + 200, z];
       },
     );
     expect(Math.max(...heightsAlong(riverbank))).toBe(0);

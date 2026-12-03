@@ -32,9 +32,9 @@ describe("CROSS_LINE_PATH", () => {
     expect(CROSS_LINE_PATH[0]?.[1]).toBeLessThan(MOUNTAIN_FOOT_Z + 20);
   });
 
-  it("ends across the river, at the pasture", () => {
+  it("ends at the depot, short of the river", () => {
     const [x = 0, z = 0] = CROSS_LINE_PATH.at(-1) ?? [];
-    expect(x).toBeGreaterThan(riverXAt(z) + 40);
+    expect(x).toBeLessThan(riverXAt(z) - 40);
   });
 
   it("keeps clear of every spaceship's hull and legs, though it may cross the edge of a plaza", () => {

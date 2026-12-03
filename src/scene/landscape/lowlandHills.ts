@@ -2,11 +2,11 @@ import { MOUNTAIN_FOOT_Z } from "../../layout/siteGeography";
 import { lakeShoreZAt } from "./lakeShore";
 
 /**
- * The level basin that holds the town and its spaceships, the river and the buffalo pasture, as a circle around the town
- * and a rectangle along the river from the mountains' foot to the lake.
+ * The level basin that holds the town and its spaceships and the river, as a circle around the town
+ * and a strip along the river from the mountains' foot to the lake.
  */
 const BASIN_CIRCLE = { x: 50, z: 0, radius: 900 };
-const BASIN_RIVER_STRIP = { minX: 350, maxX: 1300 };
+const BASIN_RIVER_STRIP = { minX: 350, maxX: 950 };
 
 const HILL_TOP_M = 110;
 
@@ -20,7 +20,7 @@ const BEACH_SETBACK_M = 20;
 
 /**
  * Returns the height of the low wooded hills on the plain at a point.
- * The ground is level within the basin around the town, the river and the pasture,
+ * The ground is level within the basin around the town and the river,
  * along the foot of the mountains, where the terraces begin, and at the lakeshore. Elsewhere it rolls into hills.
  */
 export function hillHeightAt(x: number, z: number) {

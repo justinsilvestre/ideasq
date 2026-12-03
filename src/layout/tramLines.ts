@@ -62,9 +62,9 @@ const SQUARE_BYPASS = Array.from({ length: 22 }, (_, index) =>
 );
 
 /**
- * The cross line's course, from the foot of the terraces to the buffalo pasture:
+ * The cross line's course, from the foot of the terraces to the depot:
  * around the northern spaceship, down the north avenue, around the square, out along the south-east avenue,
- * past the south-eastern spaceship, through the distribution yard and over the river.
+ * past the south-eastern spaceship and into the distribution yard.
  */
 const CROSS_LINE_WAYPOINTS: PlanPoint[] = [
   ...NORTH_SHIP_BYPASS,
@@ -74,7 +74,7 @@ const CROSS_LINE_WAYPOINTS: PlanPoint[] = [
   at(SOUTH_EAST, 445),
   at(SOUTH_EAST, TOWN_RADIUS_M),
   [312, YARD_TRACK_Z],
-  [735, YARD_TRACK_Z],
+  [DISTRIBUTION_YARD_SITE.x + 40, YARD_TRACK_Z],
 ];
 
 const WAYPOINT_SPACING_M = 10;
@@ -98,7 +98,6 @@ export const CROSS_LINE_STOPS = [
   stop("South-east junction", at(SOUTH_EAST, CIRCLE_LINE_RADIUS_M)),
   stop("Lakeside", at(SOUTH_EAST, 432)),
   stop("Depot", [DISTRIBUTION_YARD_SITE.x, YARD_TRACK_Z]),
-  stop("Pasture", [728, YARD_TRACK_Z]),
 ];
 
 /** The circle line stops at every neighbourhood centre. */

@@ -126,17 +126,10 @@ export const EXPLORE_PLACES = [
     ),
   },
   {
-    id: "buffalo-pasture",
-    title: "The buffalo pasture",
-    comment:
-      "Buffalo graze along the river downstream of the town, which draws its water upstream. They also plough the terraces.",
-    footprints: [area(800, 380, 320, 280)],
-  },
-  {
     id: "rice-terraces",
     title: "The rice terraces",
     comment:
-      "Irrigated terraces climb the mountainsides, fed by channels from the river. The farmers who share the water plan its use together.",
+      "Irrigated terraces climb the mountainsides, fed by channels from the river. The farmers who share the water plan its use together. Water buffalo plough and puddle the flooded paddies before planting, and help keep up the earth banks between them.",
     footprints: [area(-500, MOUNTAIN_FOOT_Z - 250, 700, 500)],
   },
 ] satisfies ExplorePlace[];

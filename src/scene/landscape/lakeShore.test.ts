@@ -75,11 +75,6 @@ describe("lakeShoreZAt", () => {
       expect(tip >= 80 && tip <= 90).toBe(true);
     });
 
-    it("keeps within 8 m south of the pasture east of the delta", () => {
-      const offsets = offsetsBetween(900, 1150);
-      expect(Math.min(...offsets) >= 0 && Math.max(...offsets) <= 8).toBe(true);
-    });
-
     it("bends smoothly, with no kinks", () => {
       const turns = xsBetween(-1000, PLANNED_EAST, 1).map(
         (x) => lakeShoreZAt(x + 1) - 2 * lakeShoreZAt(x) + lakeShoreZAt(x - 1),

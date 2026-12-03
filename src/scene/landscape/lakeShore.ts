@@ -6,8 +6,8 @@ import {
   RIVER_MOUTH_SHORE_XS,
 } from "./lakePlannedShore";
 
-/** The stretch of shore, from west to east, shaped around the town, the shore park and the buffalo pasture. */
-export const PLANNED_SHORE_X_RANGE = [-600, 1150] as const;
+/** The stretch of shore, from west to east, shaped around the town, the shore park and the river's delta. */
+export const PLANNED_SHORE_X_RANGE = [-600, 950] as const;
 
 /** How far beyond the west and east ends of the planned stretch the shore takes to turn wild. */
 const BLEND_LENGTHS_M = [300, 400] as const;

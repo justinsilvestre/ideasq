@@ -45,7 +45,7 @@ test.describe("the places to explore", () => {
     test("count the places", async ({ page }) => {
       await expect(
         page.getByRole("navigation", { name: "Tour" }),
-      ).toContainText("1 / 13");
+      ).toContainText("1 / 12");
     });
   });
 

@@ -12,8 +12,8 @@ describe("isWoodedAt", () => {
     expect(isWoodedAt(0, -550)).toBe(false);
   });
 
-  it("leaves the buffalo pasture open", () => {
-    expect(isWoodedAt(900, 400)).toBe(false);
+  it("woods the plain east of the river, downstream of the town", () => {
+    expect(isWoodedAt(1000, 400)).toBe(true);
   });
 
   it("leaves the beach open", () => {

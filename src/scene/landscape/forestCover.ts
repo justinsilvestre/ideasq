@@ -1,6 +1,5 @@
 import {
   mountainFootZAt,
-  riverXAt,
   spurAt,
   TERRACE_TOP_M,
   unterracedHeightAt,
@@ -47,7 +46,6 @@ const TOWN_CLEARING = { inner: 600, outer: 760 };
  * The woods keep these distances west and east of the tip, south of this distance south.
  */
 const DELTA_CLEARING = { west: 90, east: 130, northZ: 470 };
-const PASTURE_AREA = { maxX: 1160, minZ: 230, maxZ: 540 };
 const DISTRIBUTION_YARD_CLEARANCE_M = 130;
 const BEACH_CLEARANCE_M = 45;
 const SHORE_PARK_CLEARANCE_M = 10;
@@ -132,7 +130,7 @@ function gullyForestDepthAt(x: number, height: number) {
   return GULLY_MOUTH_DEPTH - (GULLY_MOUTH_DEPTH + 1) * belowTop;
 }
 
-/** Woods cover the plain beyond the town's clearing, except on the river, pasture, shore park, beach, the mountains' foot and a few glades. */
+/** Woods cover the plain beyond the town's clearing, except on the river, shore park, beach, the mountains' foot and a few glades. */
 function lowlandWoodsAt(x: number, z: number) {
   const clearing =
     (Math.hypot(x, z) - TOWN_CLEARING.inner) /
@@ -143,7 +141,6 @@ function lowlandWoodsAt(x: number, z: number) {
   return Math.min(
     glade,
     distanceBeyondRiverSetback(x, z, LOWLAND_RIVER_SETBACK_M),
-    distanceOutsidePasture(x, z),
     distanceOutsideRiverDelta(x, z),
     distanceOutsideShorePark(x, z),
     Math.hypot(x - DISTRIBUTION_YARD_SITE.x, z - DISTRIBUTION_YARD_SITE.z) -
@@ -187,15 +184,6 @@ function distanceOutsideRiverDelta(x: number, z: number) {
     RIVER_DELTA_TIP_X - DELTA_CLEARING.west - x,
     x - RIVER_DELTA_TIP_X - DELTA_CLEARING.east,
     DELTA_CLEARING.northZ - z,
-  );
-}
-
-function distanceOutsidePasture(x: number, z: number) {
-  return Math.max(
-    riverXAt(z) - x,
-    x - PASTURE_AREA.maxX,
-    PASTURE_AREA.minZ - z,
-    z - PASTURE_AREA.maxZ,
   );
 }
 

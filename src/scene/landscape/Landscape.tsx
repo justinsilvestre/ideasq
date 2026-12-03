@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from "react";
-import { BuffaloPasture } from "./BuffaloPasture";
 import { IrrigationChannels } from "./IrrigationChannels";
 import { Lake } from "./Lake";
 import { ForestTrees } from "./ForestTrees";
@@ -21,7 +20,6 @@ export function Landscape() {
       <Lake />
       <River />
       <IrrigationChannels />
-      <BuffaloPasture />
     </>
   );
 }

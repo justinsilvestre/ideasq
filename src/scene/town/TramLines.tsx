@@ -2,7 +2,6 @@ import { useMemo } from "react";
 import { BoxGeometry } from "three";
 import { ribbonOutline } from "../../layout/ribbonOutline";
 import { TRACK_BED_WIDTH_M, TRAM_RING_RADII } from "../../layout/ringBoulevard";
-import { riverXAt } from "../../layout/siteGeography";
 import { CROSS_LINE_PATH, WORKSHOP_SIDING } from "../../layout/tramLines";
 import { flatRibbonGeometry } from "../flatRibbonGeometry";
 import {
@@ -22,9 +21,6 @@ const RAIL_Y = 0.84;
 const PLATFORM = { length: 18, height: 0.35, width: 2.4 };
 const SHELTER = { width: 9, depth: 2, storeys: 1, heightM: 2.7 };
 const TRAM = { length: 16, height: 2.9, width: 2.3 };
-
-/** The deck that carries the cross line over the river, which lies a metre above the plain. */
-const BRIDGE = { length: 56, width: 5, y: 1.5 };
 
 /** Draws the tram: the circle line around the ring boulevard, the cross line, platforms and shelters at the stops, and a few trams. */
 export function TramLines() {
@@ -46,7 +42,6 @@ export function TramLines() {
       ))}
       <Track points={CROSS_LINE_PATH} />
       <Track points={WORKSHOP_SIDING} />
-      <RiverBridge />
       <Instances geometry={geometries.platform} sites={PLATFORM_SITES} y={0.9}>
         <meshStandardMaterial color={PLATFORM_COLOUR} />
       </Instances>
@@ -108,27 +103,6 @@ function CircleTrack({ radius }: { radius: number }) {
           color={RAIL_COLOUR}
         />
       ))}
-    </>
-  );
-}
-
-function RiverBridge() {
-  const z = CROSS_LINE_PATH.at(-1)?.[1] ?? 0;
-  const x = riverXAt(z);
-  const span = useMemo(
-    () =>
-      [-BRIDGE.length / 2, BRIDGE.length / 2].map(
-        (offset): [number, number] => [x + offset, z],
-      ),
-    [x, z],
-  );
-  return (
-    <>
-      <mesh position={[x, BRIDGE.y - 0.3, z]}>
-        <boxGeometry args={[BRIDGE.length, 0.6, BRIDGE.width]} />
-        <meshStandardMaterial color="#b9b2a2" />
-      </mesh>
-      <Track points={span} y={BRIDGE.y - BED_Y + 0.02} />
     </>
   );
 }

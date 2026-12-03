@@ -142,7 +142,6 @@ export const STRUCTURE_LABELS: Label[] = [
   { name: "Shore park", x: -190, z: shoreWalkZAt(-190) - 20, y: 6 },
   { name: "Lake", x: -450, z: SHORE_Z + 150 },
   { name: "River", x: riverXAt(-300), z: -300 },
-  { name: "Buffalo pasture", x: 800, z: 380 },
   {
     name: "Rice terraces",
     x: -500,

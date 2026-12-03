@@ -29,7 +29,7 @@ const SOUTHERNMOST_Z = RIVER_MOUTH_Z - RIVER_MOUTH_APPROACH_M - 15;
 /**
  * Returns trees along both banks of the river, standing back from the water on the ground's height.
  * They grow in loose groups of uneven size, with open bank between, and most stand near the water.
- * They keep off the beach and, past the town, clear of the tram bridge, the distribution yard and the spaceships' plazas.
+ * They keep off the beach and, past the town, clear of the distribution yard and the spaceships' plazas.
  */
 export function riverbankTreeSites() {
   const random = createSeededRandom(2741);

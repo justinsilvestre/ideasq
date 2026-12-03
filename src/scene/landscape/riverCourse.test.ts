@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { RIVER_COURSE, riverXAt, SHORE_Z } from "../../layout/siteGeography";
+import { RIVER_COURSE, riverXAt } from "../../layout/siteGeography";
 import { RIVER_DELTA_TIP_X } from "./lakePlannedShore";
-import { pastureOutline } from "./pastureLayout";
 import {
   RIVER_MOUTH_Z,
   RIVER_TOWN_REACH,
@@ -14,23 +13,6 @@ const [TOWN_NORTH_Z, TOWN_SOUTH_Z] = RIVER_TOWN_REACH;
 function zsBetween(from: number, to: number, step = 5) {
   const count = Math.floor((to - from) / step) + 1;
   return Array.from({ length: count }, (_, index) => from + index * step);
-}
-
-const PASTURE_SOUTH_Z = SHORE_Z - 20;
-
-type PlanPoint = [number, number];
-
-function distanceToSegment(
-  [x, z]: PlanPoint,
-  [x1, z1]: PlanPoint,
-  [x2, z2]: PlanPoint,
-) {
-  const lengthSquared = (x2 - x1) ** 2 + (z2 - z1) ** 2;
-  const along = Math.min(
-    Math.max(((x - x1) * (x2 - x1) + (z - z1) * (z2 - z1)) / lengthSquared, 0),
-    1,
-  );
-  return Math.hypot(x - (x1 + along * (x2 - x1)), z - (z1 + along * (z2 - z1)));
 }
 
 function largestSwing(points: [number, number][]) {
@@ -95,40 +77,6 @@ describe("riverCentreLine", () => {
         ),
       );
       expect(Math.max(...strays)).toBeLessThan(0.5);
-    });
-
-    it("keeps at least 40 m from the pasture's fence", () => {
-      const fence = pastureOutline();
-      const distances = deltaPoints().map((point) =>
-        Math.min(
-          ...fence.map((corner, index) =>
-            distanceToSegment(
-              point,
-              corner,
-              fence[(index + 1) % fence.length]!,
-            ),
-          ),
-        ),
-      );
-      expect(Math.min(...distances)).toBeGreaterThanOrEqual(40);
-    });
-
-    it("keeps at least 60 m from the pasture's fence once past its southern edge", () => {
-      const fence = pastureOutline();
-      const distances = deltaPoints()
-        .filter(([, z]) => z >= PASTURE_SOUTH_Z + 25)
-        .map((point) =>
-          Math.min(
-            ...fence.map((corner, index) =>
-              distanceToSegment(
-                point,
-                corner,
-                fence[(index + 1) % fence.length]!,
-              ),
-            ),
-          ),
-        );
-      expect(Math.min(...distances)).toBeGreaterThanOrEqual(60);
     });
   });
 });
