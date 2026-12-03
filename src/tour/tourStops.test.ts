@@ -67,6 +67,17 @@ describe("TOUR_STOPS", () => {
     expect(court.view?.target[0]).toBeCloseTo(court.footprints[0]?.x ?? NaN);
   });
 
+  it("names the scene's models of the featured buildings", () => {
+    expect(stopWithId("central-storage").models).toEqual([
+      "warehouse",
+      "warehouseOffice",
+    ]);
+  });
+
+  it("features nothing at the overview", () => {
+    expect(stopWithId("overview").models).toEqual([]);
+  });
+
   it("gives the amount in town from the governance group's table", () => {
     expect(stopWithId("specialist-stores").amount).toBe("2 to 4");
   });

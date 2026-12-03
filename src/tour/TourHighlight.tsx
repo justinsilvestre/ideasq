@@ -1,118 +1,104 @@
 import { useFrame } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { Group, Mesh } from "three";
+import { useEffect, useMemo, useRef } from "react";
+import type { Group, Object3D } from "three";
 import {
   Color,
+  InstancedMesh,
+  Mesh,
   MeshBasicMaterial,
   NotEqualStencilFunc,
   PlaneGeometry,
   ReplaceStencilOp,
   ShaderMaterial,
-  SphereGeometry,
 } from "three";
-import type { Footprint } from "./Footprint";
+import type { Darkening } from "./darkening";
+import { NO_DARKENING, stepDarkening } from "./darkening";
 
-const VEIL_COLOUR = "#dbe4ec";
-const VEIL_OPACITY = 0.45;
-const FADE_SECONDS = 0.4;
+const SHADE_COLOUR = "#0a1420";
+const SHADE_OPACITY = 0.6;
 
-/** The stencil value marking pixels where a featured building shows through the veil. */
+/** The stencil value marking pixels where a featured building is seen. */
 const FEATURED = 1;
 
-/** Draw order after the opaque and ordinary transparent scene: the mask, then the veil. */
+/** Draw order after the opaque and ordinary transparent scene: the featured buildings' mask, then the shade. */
 const MASK_ORDER = 1000;
-const VEIL_ORDER = 1001;
-
-/** How far the domes sink below the ground, so that their rims do not flicker against it. */
-const SINK_M = 1;
-
-/** How much taller a dome is than the building beneath it, so that it clears the roof's corners. */
-const DOME_HEIGHT_PER_BUILDING_HEIGHT = 1.5;
+const SHADE_ORDER = 1001;
 
 /**
- * Highlights the buildings standing on the given footprints by veiling the rest of the scene,
- * leaving a clear dome over each building.
- * The renderer must have a stencil buffer.
+ * Darkens everything but the featured models, which are named by their names in the scene.
+ * Each change of models fades the darkening out and back in. The renderer must have a stencil buffer.
  */
-export function TourHighlight({
-  footprints,
-}: {
-  footprints: readonly Footprint[];
-}) {
-  const [shown, setShown] = useState(footprints);
-  if (footprints.length > 0 && footprints !== shown) setShown(footprints);
-
+export function TourHighlight({ models }: { models: readonly string[] }) {
   const resources = useMemo(() => createResources(), []);
   useEffect(() => () => disposeResources(resources), [resources]);
 
-  const groupRef = useRef<Group>(null);
-  const veilRef = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null);
-  const fade = useRef(0);
-  useFrame((_, delta) => {
-    const target = footprints.length > 0 ? 1 : 0;
-    const step = Math.sign(target - fade.current) * (delta / FADE_SECONDS);
-    fade.current = Math.min(Math.max(fade.current + step, 0), 1);
-    const veilOpacity = veilRef.current?.material.uniforms.opacity;
-    if (veilOpacity) veilOpacity.value = fade.current * VEIL_OPACITY;
-    if (groupRef.current) groupRef.current.visible = fade.current > 0;
+  const masksRef = useRef<Group>(null);
+  const shadeRef = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null);
+  const darkening = useRef<Darkening>(NO_DARKENING);
+  useFrame(({ scene }, delta) => {
+    const masks = masksRef.current;
+    const shade = shadeRef.current;
+    if (!masks || !shade) return;
+    const seconds = prefersReducedMotion() ? Infinity : delta;
+    const previous = darkening.current;
+    darkening.current = stepDarkening(previous, models, seconds);
+    const { featured, level } = darkening.current;
+    if (featured !== previous.featured)
+      replaceMasks(masks, featured, scene, resources.mask);
+    const opacity = shade.material.uniforms.opacity;
+    if (opacity) opacity.value = level * SHADE_OPACITY;
+    masks.visible = shade.visible = level > 0;
   });
 
-  if (shown.length === 0) return null;
-  const pad = paddingFor(shown);
   return (
-    <group ref={groupRef} visible={false}>
-      {shown.map((footprint, index) => (
-        <mesh
-          key={index}
-          position={[footprint.x, -SINK_M, footprint.z]}
-          scale={domeScale(footprint, pad)}
-          geometry={resources.dome}
-          material={resources.mask}
-          renderOrder={MASK_ORDER}
-          dispose={null}
-        />
-      ))}
+    <>
+      <group ref={masksRef} visible={false} />
       <mesh
-        ref={veilRef}
+        ref={shadeRef}
+        visible={false}
         geometry={resources.screen}
-        material={resources.veil}
-        renderOrder={VEIL_ORDER}
+        material={resources.shade}
+        renderOrder={SHADE_ORDER}
         frustumCulled={false}
         dispose={null}
       />
-    </group>
+    </>
   );
 }
 
-/**
- * Returns how far the highlight extends beyond each building, in metres.
- * It grows with the spread of the footprints, so that small buildings seen from far away still stand out.
- */
-function paddingFor(footprints: readonly Footprint[]) {
-  const xs = footprints.map(({ x }) => x);
-  const zs = footprints.map(({ z }) => z);
-  const middleX = (Math.min(...xs) + Math.max(...xs)) / 2;
-  const middleZ = (Math.min(...zs) + Math.max(...zs)) / 2;
-  const spread = Math.max(
-    ...footprints.map(
-      ({ x, z, width, depth }) =>
-        Math.hypot(x - middleX, z - middleZ) + Math.hypot(width, depth) / 2,
-    ),
+/** Fills `masks` with a copy of each of the scene's meshes named in `names`, drawn into the stencil buffer only. */
+function replaceMasks(
+  masks: Group,
+  names: readonly string[],
+  scene: Object3D,
+  material: MeshBasicMaterial,
+) {
+  masks.clear();
+  const sources = names.flatMap((name) =>
+    scene.getObjectsByProperty("name", name),
   );
-  return Math.min(Math.max(spread * 0.03, 3), 14);
+  for (const source of sources)
+    if (source instanceof Mesh) masks.add(maskOf(source, material));
 }
 
-/** Returns the radii of a dome that covers the footprint's building with `pad` metres to spare around it. */
-function domeScale(footprint: Footprint, pad: number) {
-  const radius = Math.hypot(footprint.width, footprint.depth) / 2 + pad;
-  const height =
-    (footprint.height + pad) * DOME_HEIGHT_PER_BUILDING_HEIGHT + SINK_M;
-  return [radius, height, radius] as const;
+/** Returns a mesh drawn exactly where `source` is, so that it passes the depth test only where `source` is seen. */
+function maskOf(source: Mesh, material: MeshBasicMaterial) {
+  const mask =
+    source instanceof InstancedMesh
+      ? new InstancedMesh(source.geometry, material, source.count)
+      : new Mesh(source.geometry, material);
+  if (source instanceof InstancedMesh && mask instanceof InstancedMesh)
+    mask.instanceMatrix = source.instanceMatrix;
+  source.updateWorldMatrix(true, false);
+  mask.matrixAutoUpdate = false;
+  mask.matrix.copy(source.matrixWorld);
+  mask.renderOrder = MASK_ORDER;
+  mask.frustumCulled = false;
+  return mask;
 }
 
 function createResources() {
   return {
-    dome: new SphereGeometry(1, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2),
     screen: new PlaneGeometry(2, 2),
     mask: new MeshBasicMaterial({
       colorWrite: false,
@@ -122,15 +108,15 @@ function createResources() {
       stencilRef: FEATURED,
       stencilZPass: ReplaceStencilOp,
     }),
-    veil: veilMaterial(),
+    shade: shadeMaterial(),
   };
 }
 
-/** Returns a material that covers the whole screen in haze, except where the stencil marks a featured building. */
-function veilMaterial() {
+/** Returns a material that shades the whole screen, except where the stencil marks a featured building. */
+function shadeMaterial() {
   return new ShaderMaterial({
     uniforms: {
-      colour: { value: new Color(VEIL_COLOUR) },
+      colour: { value: new Color(SHADE_COLOUR) },
       opacity: { value: 0 },
     },
     vertexShader: /* glsl */ `
@@ -157,4 +143,8 @@ function veilMaterial() {
 
 function disposeResources(resources: ReturnType<typeof createResources>) {
   for (const resource of Object.values(resources)) resource.dispose();
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

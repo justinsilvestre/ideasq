@@ -1,20 +1,19 @@
 import type { Flight } from "./CameraFlight";
 import { CameraFlight } from "./CameraFlight";
 import { TourHighlight } from "./TourHighlight";
-import type { TourStop } from "./tourStops";
 
-/** Flies the camera as `flight` asks and makes the current stop's buildings stand out. Rendered inside the canvas. */
+/** Flies the camera as `flight` asks and darkens all but the `featured` models. Rendered inside the canvas. */
 export function TourScene({
-  stop,
+  featured,
   flight,
 }: {
-  stop: TourStop;
+  featured: readonly string[];
   flight: Flight;
 }) {
   return (
     <>
       <CameraFlight flight={flight} />
-      <TourHighlight footprints={stop.footprints} />
+      <TourHighlight models={featured} />
     </>
   );
 }

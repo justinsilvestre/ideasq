@@ -6,6 +6,8 @@ import { TourScene } from "./tour/TourScene";
 import { useStopFlight } from "./tour/useStopFlight";
 import { useTour } from "./tour/useTour";
 
+const NOTHING = [] as const;
+
 export function App() {
   const tour = useTour();
   const { flight, resetView } = useStopFlight(tour.stop);
@@ -23,13 +25,16 @@ export function App() {
         // A view from above the lake, looking north over the town toward the terraced mountains.
         camera={{ position: [250, 720, 1400], fov: 45, near: 1, far: 50_000 }}
         shadows
-        // The tour's highlight masks its featured buildings in the stencil buffer.
+        // The tour marks its featured buildings in the stencil buffer, to darken all else.
         gl={{ stencil: true }}
         // Keeps the scene's labels beneath the controls laid over it.
         className="isolate"
       >
         <LayoutScene />
-        <TourScene stop={tour.stop} flight={flight} />
+        <TourScene
+          featured={tour.isExploring ? NOTHING : tour.stop.models}
+          flight={flight}
+        />
       </Canvas>
       <SiteHeader />
       <TourOverlay tour={tour} onResetView={resetView} />

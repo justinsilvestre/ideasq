@@ -34,6 +34,7 @@ type Figure = { label: string; value: string };
 /**
  * One stop on the tour of the governance buildings.
  * `amount` and `comment` come from the governance group's tables, and `figures` are measured from the layout.
+ * `models` names the scene's models of the featured buildings, and `footprints` gives where each building stands.
  * The overview has no `view`, and returns the camera to the site's opening view.
  */
 export type TourStop = {
@@ -42,6 +43,7 @@ export type TourStop = {
   amount?: string;
   comment?: string;
   figures: Figure[];
+  models: string[];
   footprints: Footprint[];
   view?: CameraView;
 };
@@ -57,6 +59,7 @@ export const TOUR_STOPS = [
     comment:
       "Ten neighbourhoods of about 1,000 people around a central square, between the lake and the terraced mountains.",
     figures: [],
+    models: [],
     footprints: [],
   },
   buildingStop({
@@ -64,6 +67,7 @@ export const TOUR_STOPS = [
     title: "Distribution centres",
     amount: "10",
     comment: "Includes groceries, necessities and pharmacies.",
+    models: ["distribution"],
     footprints: NEIGHBOURHOODS.map(({ bisector, greenwayDirection }) =>
       footprintAt(
         siteOnBoulevard(bisector, DISTRIBUTION_CENTRE, greenwayDirection),
@@ -128,6 +132,7 @@ export const TOUR_STOPS = [
     title: "Parliament",
     amount: "1",
     comment: "A representative house, with room for the public to attend.",
+    models: ["parliament"],
     footprints: [parliamentFootprint()],
     figures: [
       { label: "Members", value: "22" },
@@ -153,7 +158,7 @@ function civicStop({
   uses,
   figures = [],
   ...stop
-}: Omit<TourStop, "view" | "footprints" | "figures"> & {
+}: Omit<TourStop, "view" | "models" | "footprints" | "figures"> & {
   uses: CivicUse[];
   figures?: Figure[];
 }) {
@@ -168,6 +173,7 @@ function civicStop({
   );
   return buildingStop({
     ...stop,
+    models: uses,
     footprints: placements.map(({ use, site }) =>
       footprintAt(site, CIVIC_BUILDINGS[use]),
     ),
