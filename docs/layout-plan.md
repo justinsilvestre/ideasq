@@ -9,7 +9,7 @@ The settlement is **one compact town** on the flat ground where forested mountai
 - **The lakeshore is public open space**, counting toward the 15–20% the town keeps open [26].
 - **Irrigated rice terraces climb the mountainsides** behind the town (agriculture group), fed by channels from the river above it. As in Bali's subak system, the farmers who share a water source schedule its use and their planting together [56][57], so the channels are laid out as one network rather than field by field.
 - **Irrigation is the largest use of the river's water.** Paddy rice needs about 2,500 litres of rain and irrigation per kg of rough rice [65]. The town's whole household use, about 475,000 m³ a year [38], would grow only about 190 tonnes of rice **(calc.)**.
-- **Buffalo graze along the river downstream of the town** and plough the terraces (agriculture group). The town draws its water upstream of the pasture. The upstream intake is our own precaution and has no source yet.
+- **Water buffalo work the terraces** (agriculture group). They plough and puddle the flooded paddies before planting, and help keep up the earth banks between them. The plan gives them no pasture of their own.
 
 ## The town as a whole
 
@@ -67,7 +67,7 @@ Around the square, within a few minutes' walk of it:
 - **A lake walk** continues the axis from the parliament through the gathering ground to the shore park and a pier.
 - **A tram has two lines.**
   - **The circle line** runs round the ring boulevard and stops at every neighbourhood centre.
-  - **The cross line** runs from the foot of the terraces, past the northern spaceship and down the north avenue. It goes round the east side of the square, with stops for the government buildings, the hospital and the gathering ground. Then it runs out along the south-east avenue past the lakeside to the depot, where a siding enters the repair workshop, and over the river to the pasture.
+  - **The cross line** runs from the foot of the terraces, past the northern spaceship and down the north avenue. It goes round the east side of the square, with stops for the government buildings, the hospital and the gathering ground. Then it runs out along the south-east avenue past the lakeside to the depot, where it ends and a siding enters the repair workshop.
 - **Three specialist stores** for furniture, hardware and tool renting stand beside the ring boulevard and the tram, each with a repair workshop attached. Three is the fewest that keeps every home within a 10-minute walk of one at 0.8 m/s [28] **(calc.)**.
 
 ## Neighbourhoods

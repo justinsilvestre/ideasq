@@ -8,7 +8,7 @@ The places run in the order of a walk from the centre of the town out to its lan
 - the school, the kindergarten, and the hospital and hospice
 - a neighbourhood centre, and the ring boulevard and tram
 - a spaceship, the shore park and lake walk
-- the warehouse, depot and workshop, the buffalo pasture and the rice terraces
+- the warehouse, depot and workshop, and the rice terraces, where water buffalo plough the paddies
 
 ## Stepping through the places
 
@@ -17,7 +17,7 @@ A visitor to the site,
 - when they choose a place from the menu, under "Places in the settlement",
   - [x] sees the camera glide to that place.
   - [x] sees the place's name and a sentence or two about it.
-  - [x] sees previous and next buttons and a count, such as "1 / 13", in place of the governance tour's.
+  - [x] sees previous and next buttons and a count, such as "1 / 12", in place of the governance tour's.
   - [x] sees the place's surroundings as they are, without the darkening that picks out the governance tour's buildings.
 - when they press the next or previous button,
   - [x] sees the camera glide to the next or previous place, with its name and description.

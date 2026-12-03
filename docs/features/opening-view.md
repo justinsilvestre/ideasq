@@ -16,7 +16,7 @@ A viewer opening the site,
   - [x] sees the whole town, the lakeshore, the river and the terraced mountains behind it.
   - [x] sees the town in the middle of the screen, clear of the site's title panel.
 - when they look at the labels,
-  - [x] reads the names of the central square, the ring boulevard and tram, the shore park, the lake, the river, the buffalo pasture, the rice terraces and the forest.
+  - [x] reads the names of the central square, the ring boulevard and tram, the shore park, the lake, the river, the rice terraces and the forest.
   - [x] sees each of the ten neighbourhoods marked with its number, from 1 to 10.
   - [x] reads a label saying that the town has ten neighbourhoods.
   - [x] sees no names of single buildings, landmarks or tram stops.
