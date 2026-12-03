@@ -58,6 +58,6 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{json,css,html,yml,yaml}": "prettier --write"
+    "*.{json,css,html,yml,yaml,md}": "prettier --write"
   }
 }
