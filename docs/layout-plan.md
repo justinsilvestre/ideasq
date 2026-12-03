@@ -51,28 +51,38 @@ Around the square, within a few minutes' walk of it:
 
 - **The school**, for about 1,030 pupils aged 6–15 [3] **(calc.)**, with 100 teachers (education group). That is about 10 pupils per teacher, fewer than the EU's 13.3 in primary and 11.7 in lower secondary [12] **(calc.)**. Its site could take up to about 5 ha at English guidance rates [21] **(calc.)**. We give it about 1.8 ha, including a full-size playing field that doubles as public open space **(calc.)**.
 - **The kindergarten**, for about 520 children aged 0–5 [3] **(calc.)**, with 45 caretakers (education group). It needs about 1,500 m² of indoor play space and about 3,100 m² outdoors [21][32][33] **(calc.)**.
-- **The hospital**, with about 51 beds at the EU rate [8] **(calc.)** on a main lane wide enough for emergency vehicles.
+- **The hospital**, with about 51 beds at the EU rate [8] **(calc.)** on a main lane wide enough for emergency vehicles. It has its own pharmacy for its wards and for prescriptions at night.
+- **The hospice**, beside the hospital, with its own garden, so that it shares staff and stays easy for families to visit (healthcare group).
 - **The administration building**, a large office building whose ground floor is open to residents who come in person. Its size is not yet set.
 - **The court**. Its size is not yet set.
 - **The police department**, for 48 officers.
-- **The distribution offices**, for about 128 acquisition staff in planning, IT, inspection and personnel (distribution group).
-- **Specialist stores** for furniture, hardware and tool renting, each with a repair workshop attached (distribution group). The distribution group asks for two to four; we plan three, evenly spaced on the ring road around the centre.
+- **The distribution offices**, for about 128 acquisition staff in planning, IT, inspection and personnel.
+
+## Streets, greens and the tram
+
+- **Five avenues and five greenways run out from the square** along the boundaries between neighbourhoods, alternating. The avenues are paved, tree-lined and wide enough for emergency vehicles, and each ends at a spaceship. The greenways are car-free and widen toward the town's edge.
+- **A ring boulevard of park crosses them about 320 m from the centre.** The neighbourhood centres stand on it.
+- **A lake walk** continues the axis from the parliament through the gathering ground to the shore park and a pier.
+- **A tram has two lines.**
+  - **The circle line** runs round the ring boulevard and stops at every neighbourhood centre.
+  - **The cross line** runs from the foot of the terraces, past the northern spaceship and down the north avenue. It goes round the east side of the square, with stops for the government buildings, the hospital and the gathering ground. Then it runs out along the south-east avenue past the lakeside to the depot, where a siding enters the repair workshop, and over the river to the pasture.
+- **Three specialist stores** for furniture, hardware and tool renting stand beside the ring boulevard and the tram, each with a repair workshop attached. Three is the fewest that keeps every home within a 10-minute walk of one at 0.8 m/s [28] **(calc.)**.
 
 ## Neighbourhoods
 
-Ten neighbourhoods of about 1,000 people each surround the centre (distribution group), within the 1,000–1,500 people that research and practice suggest [15][19]. Each one is a sector reaching from the central square to the edge of the town, and holds about 10 house groups **(calc.)** arranged around shared courtyards and gardens. Each neighbourhood centre has:
+Ten neighbourhoods of about 1,000 people each surround the centre, within the 1,000–1,500 people that research and practice suggest [15][19]. Each one is a sector reaching from the central square to the edge of the town, and holds about 10 house groups **(calc.)** arranged around shared courtyards and gardens. Each neighbourhood centre stands around a small square at its stop on the ring boulevard's tram, and has:
 
 - **A meeting hall** seating about 330 people at the building-code limit of 1.0 m² each [35].
 - **Workshops**, whose size the research has not yet set.
 - **A small clinic** (healthcare group). This takes the place of the childcare building in the neighbourhood slice, since children go to the central kindergarten.
-- **A distribution centre** with counters for groceries and everyday necessities, and a pharmacy (distribution group).
+- **A distribution centre** with counters for groceries and everyday necessities, and a pharmacy.
 
 ## At the edge of the town
 
-- **The five spaceships stand at the edge of the town** as cultural houses and archives (art/culture group), each at the end of a main path from the centre. There they need no clearing inside the town and are easy to find.
-- **A hospice** stands in a quiet spot by the lakeshore, apart from the hospital (healthcare group).
-- **The central warehouse, transport depot and repair workshop** stand together at the downstream edge of the town, by the river (distribution group). The warehouse is a hall with a small office attached, and handles about 20,000 tonnes of goods a year, with cold storage and a strategic reserve. The repair workshop is a hall for repairing trucks and buses, and train carriages if the town has a railway.
-- **Delivery vans reach every neighbourhood centre and house group** from the depot along lanes at least 6 m wide, the width of the lanes in the neighbourhood slice. Home deliveries serve older and disabled residents (distribution group).
+- **The five spaceships stand at the edge of the town** as cultural houses and archives (art/culture group), each at the end of an avenue from the centre. There they need no clearing inside the town and are easy to find.
+- **Each ship carried 2,000 of us.** Allowing about 55 m³ of living space per passenger, as on the International Space Station, and half the hull for engines, life support and cargo, each hull holds about 220,000 m³. As a low, rounded hull resting on the ground, that is about 102 m across and 36 m tall **(calc.)**. Each stands on a plaza, with a step-free entrance at plaza level facing the town. The living space per passenger is our estimate and has no source in the research yet.
+- **The central warehouse, transport depot and repair workshop** stand together at the downstream edge of the town, by the river. The warehouse is a hall with a small office attached, and handles about 20,000 tonnes of goods a year, with cold storage and a strategic reserve. The repair workshop is a hall for repairing trucks, buses and tram carriages.
+- **Delivery vans reach every neighbourhood centre and house group** from the depot along lanes at least 6 m wide, the width of the lanes in the neighbourhood slice. Home deliveries serve older and disabled residents.
 
 ## Outside the town
 
