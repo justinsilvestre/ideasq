@@ -32,6 +32,7 @@ A viewer,
 - when the tour moves to a building's stop,
   - [x] sees the camera glide smoothly from where it was to a view of that building.
   - [x] sees everything but the featured building, or every one of them where the town has several, darken, while the featured buildings keep their normal brightness.
+  - [x] sees the names of other buildings and places darken along with them, while the featured buildings' own names stay bright.
   - [x] sees the darkening fade out as the camera leaves one stop and fade back in as it arrives at the next.
 - when the stop is a wide view of buildings spread across the town,
   - [x] sees the whole town, with every one of the buildings standing out from the darkened rest.
@@ -108,7 +109,8 @@ Links to the site's other views are described with the [view menu](view-menu.md)
 - [x] The caption's title and comment are large enough to read on a projector.
 - [x] Pressing the tour's keys never scrolls the page or triggers the browser's own shortcuts.
 - [x] The darkening follows the exact outline of the featured buildings, whatever their shape and however many there are, and leaves their neighbours dark.
-- [x] The labels, caption and controls stay at full brightness above the darkening.
+- [x] The caption and controls stay at full brightness above the darkening.
+- [x] The scene's labels darken exactly as much as the scene around them, and fade with it, so that they still help viewers find their way without drawing the eye from the featured buildings.
 - [x] Keys pressed while typing in a text field, or together with Ctrl, Alt or Cmd, do not move the tour.
 - [ ] Each stop's camera view shows the whole of the featured buildings, unobstructed by taller neighbours.
 
@@ -117,6 +119,8 @@ Links to the site's other views are described with the [view menu](view-menu.md)
 - [x] Each kind of building, with all its details, is drawn in one draw call, so the detail costs phones little.
 - [x] The buttons are large enough to tap.
 - [x] On a narrow screen, the caption sits above the controls at the bottom of the screen.
+- [x] A frame that the device is slow to draw pauses the camera's glide and the darkening's fade rather than skipping part of them.
+- [x] The first stop to darken the scene does not stall while the graphics card prepares the darkening.
 - [x] Viewers who ask their device for reduced motion jump to each stop instead of gliding, and see the darkening switch at once instead of fading.
 - [x] The darkening costs phones one extra draw call for each kind of featured building and one screen-wide layer, with no extra pass over the scene.
 - [x] On a phone held upright, the wide views show every one of the featured buildings.
