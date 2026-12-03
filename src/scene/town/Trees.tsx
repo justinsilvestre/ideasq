@@ -28,7 +28,7 @@ export function Trees({ sites }: { sites: InstanceSite[] }) {
       <Instances geometry={geometries.trunk} sites={trunkSites} y={0.5}>
         <meshStandardMaterial color="#7a5c3e" />
       </Instances>
-      <Instances geometry={geometries.crown} sites={sites} y={1.55}>
+      <Instances geometry={geometries.crown} sites={sites} y={1.55} castShadow>
         <meshStandardMaterial color="#ffffff" flatShading />
       </Instances>
     </>

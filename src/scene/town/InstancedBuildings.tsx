@@ -49,10 +49,16 @@ export function InstancedBuildings({
         geometry={geometries.walls}
         sites={wallSites}
         y={eaveHeight / 2}
+        castShadow
       >
         <meshStandardMaterial color={wallColor} />
       </Instances>
-      <Instances geometry={geometries.roof} sites={sites} y={eaveHeight}>
+      <Instances
+        geometry={geometries.roof}
+        sites={sites}
+        y={eaveHeight}
+        castShadow
+      >
         <meshStandardMaterial color={roofColor} flatShading />
       </Instances>
     </>
@@ -78,16 +84,21 @@ function buildingGeometries(shape: Shape) {
   return { walls, roof };
 }
 
-/** Places one instanced mesh at every site, raised to height `y` times the site's scale above the site's ground. */
+/**
+ * Places one instanced mesh at every site, raised to height `y` times the site's scale above the site's ground.
+ * Copies cast shadows only when `castShadow` is set.
+ */
 export function Instances({
   geometry,
   sites,
   y,
+  castShadow = false,
   children,
 }: {
   geometry: InstancedMesh["geometry"];
   sites: InstanceSite[];
   y: number;
+  castShadow?: boolean;
   children: React.ReactNode;
 }) {
   const meshRef = useRef<InstancedMesh>(null);
@@ -98,6 +109,7 @@ export function Instances({
     <instancedMesh
       ref={meshRef}
       args={[geometry, undefined, sites.length]}
+      castShadow={castShadow}
       receiveShadow
     >
       {children}
