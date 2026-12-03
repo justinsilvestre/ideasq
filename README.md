@@ -10,6 +10,16 @@ Our goal is to create a society that prioritizes sustainability, equality, and c
 
 This is the plan for the physical layout of the settlement, including housing, communal spaces, and essential infrastructure. We aim to inform our layout decisions are based on the best available knowledge and practices, and to back everything up with numbers wherever possible.
 
+## Input from the agriculture group
+
+The settlement will be located at a spot where forested mountains meet a river and a lake. We will have terraced community-wide farms, and smaller plots for smaller-scale agriculture throughout the settlement. Livestock such as buffaloes will be raised around the river.
+
+## Input from the healthcare group
+
+We will have community kitchens as meeting places, where people can be served en masse something in the style of a soup kitchen.
+
+There will be hospitals and hospices for those who need specialized care. Every building of a certain size will also have a small clinic.
+
 ## Repository structure
 
 - **`docs/`**: the research program, findings, and layout plan. These documents describe the current state of the plan; the site follows them.
