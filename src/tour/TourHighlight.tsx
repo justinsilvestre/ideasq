@@ -1,8 +1,9 @@
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import type { Group, Object3D } from "three";
+import type { Object3D } from "three";
 import {
   Color,
+  Group,
   InstancedMesh,
   Mesh,
   MeshBasicMaterial,
@@ -12,6 +13,7 @@ import {
   ShaderMaterial,
 } from "three";
 import { SCENE_SHADE_PROPERTY } from "../scene/FeaturedModels";
+import { animationSeconds } from "./animationSeconds";
 import type { Darkening } from "./darkening";
 import { NO_DARKENING, stepDarkening } from "./darkening";
 
@@ -40,6 +42,11 @@ export function TourHighlight({
 }) {
   const resources = useMemo(() => createResources(), []);
   useEffect(() => () => disposeResources(resources), [resources]);
+  const getState = useThree((state) => state.get);
+  useEffect(() => {
+    const { gl, camera, scene } = getState();
+    gl.compile(warmUpGroup(resources), camera, scene);
+  }, [getState, resources]);
 
   const masksRef = useRef<Group>(null);
   const shadeRef = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null);
@@ -48,7 +55,7 @@ export function TourHighlight({
     const masks = masksRef.current;
     const shade = shadeRef.current;
     if (!masks || !shade) return;
-    const seconds = prefersReducedMotion() ? Infinity : delta;
+    const seconds = prefersReducedMotion() ? Infinity : animationSeconds(delta);
     const previous = darkening.current;
     darkening.current = stepDarkening(previous, models, seconds);
     const { featured, level } = darkening.current;
@@ -111,6 +118,22 @@ function maskOf(source: Mesh, material: MeshBasicMaterial) {
   mask.renderOrder = MASK_ORDER;
   mask.frustumCulled = false;
   return mask;
+}
+
+/**
+ * Returns a group drawn with every material the highlight uses, on plain and instanced meshes alike,
+ * so that compiling it up front spares the first stop a stall while the graphics card prepares them.
+ */
+function warmUpGroup({
+  screen,
+  mask,
+  shade,
+}: ReturnType<typeof createResources>) {
+  return new Group().add(
+    new Mesh(screen, mask),
+    new InstancedMesh(screen, mask, 1),
+    new Mesh(screen, shade),
+  );
 }
 
 function createResources() {

@@ -1,6 +1,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import type { Camera, Vector3 } from "three";
+import { animationSeconds } from "./animationSeconds";
 import type { CameraView } from "./CameraView";
 import { easeInOut, interpolateView } from "./glideProgress";
 
@@ -43,7 +44,7 @@ export function CameraFlight({ flight }: { flight: Flight }) {
       controls.enabled = false;
     }
     if (!glide.current) return;
-    glide.current.elapsed += delta;
+    glide.current.elapsed += animationSeconds(delta);
     const progress = prefersReducedMotion()
       ? 1
       : glide.current.elapsed / GLIDE_SECONDS;

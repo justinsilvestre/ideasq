@@ -1,5 +1,5 @@
 import { Canvas } from "@react-three/fiber";
-import { useState } from "react";
+import { memo, useState } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { FeaturedModels } from "./scene/FeaturedModels";
 import { LayoutScene } from "./scene/LayoutScene";
@@ -9,6 +9,9 @@ import { useStopFlight } from "./tour/useStopFlight";
 import { useTour } from "./tour/useTour";
 
 const NOTHING: readonly string[] = [];
+
+/** The scene re-renders only when it must, not each time the tour moves on, so that the camera's glide never stalls. */
+const Scene = memo(LayoutScene);
 
 export function App() {
   const tour = useTour();
@@ -34,7 +37,7 @@ export function App() {
         className="isolate"
       >
         <FeaturedModels value={shownFeatured}>
-          <LayoutScene />
+          <Scene />
         </FeaturedModels>
         <TourScene
           featured={tour.isExploring ? NOTHING : tour.stop.models}
