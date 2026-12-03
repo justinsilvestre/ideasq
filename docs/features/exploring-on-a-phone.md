@@ -45,12 +45,16 @@ A viewer on a phone,
 
 A viewer exploring the settlement,
 
-- when they tap a building or tram stop whose name is hidden because it is far away,
-  - [x] sees its name.
-- when they tap somewhere with no building or tram stop nearby,
-  - [x] sees that name disappear.
-- when they rest the mouse pointer on such a building or tram stop, on a computer,
-  - [x] sees its name until the pointer moves away.
+- when they tap anywhere on a building, ground, spaceship or tram stop whose name is hidden because it is far away,
+  - [x] sees its name above it, in a dark label that stands out from the others.
+- when they tap a place whose name is already showing,
+  - [x] sees no second copy of the name.
+- when they tap somewhere with no named place, such as a house, the land or the lake,
+  - [x] sees the revealed name disappear.
+- when they drag or pinch to move the view,
+  - [x] sees no name appear or disappear.
+- when they rest the mouse pointer on such a place, on a computer,
+  - [x] sees its name until the pointer moves off it.
 
 ## Soundness criteria
 
