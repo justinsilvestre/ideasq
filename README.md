@@ -51,7 +51,7 @@ Goods reach residents through a central warehouse and transport depot, and a dis
   - **`src/viewMenu/`**: the menu that reaches every view of the site, including free exploration (`#explore`) and the neighbourhood page.
   - **`src/neighbourhoodSlice/`**: a separate page, `neighbourhood-slice.html`, showing one neighbourhood up close.
   - **`src/tour/`**: the guided tour of the governance buildings, with its stops, camera glide, highlight and controls. Each stop has its own link, such as `#tour/court`.
-- **`e2e/`**: end-to-end tests run with Playwright.
+- **`e2e/`**: end-to-end tests run with Playwright, on a desktop screen and, in `phone.spec.ts`, on a phone's.
 - **`.github/workflows/ci.yml`**: checks every pull request and deploys `main` to GitHub Pages.
 
 ## Development
@@ -89,3 +89,13 @@ A pre-commit hook lints and formats staged files.
 ## Releases
 
 Every push to `main` that passes CI is built and deployed to GitHub Pages. In the repository's settings, under **Pages**, set the source to **GitHub Actions**.
+
+The site is published at <https://justinsilvestre.github.io/ideasq/>. A QR code linking there, for the presentation's slides, is in `docs/site-qr-code.png` and `docs/site-qr-code.svg`. If the address changes, make new ones with [`qrencode`](https://fukuchi.org/works/qrencode/):
+
+```bash
+qrencode -t PNG -l M -m 4 -s 24 -o docs/site-qr-code.png "https://justinsilvestre.github.io/ideasq/"
+```
+
+```bash
+qrencode -t SVG -l M -m 2 -o docs/site-qr-code.svg "https://justinsilvestre.github.io/ideasq/"
+```

@@ -29,7 +29,7 @@ A visitor to the site,
 
 - when they choose "Explore the settlement freely",
   - [x] sees the camera return to the overview.
-  - [x] sees the tour's caption and step buttons give way, leaving only the menu.
+  - [x] sees the tour's caption and step buttons give way, leaving only the menu and the reset button.
   - [x] can orbit and zoom anywhere.
 - when they are exploring and press the right or left arrow key,
   - [x] rejoins the tour, at the first building or at the overview.

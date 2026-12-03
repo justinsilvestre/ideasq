@@ -42,7 +42,7 @@ A viewer exploring the settlement,
 - [x] Structure labels are larger and bolder than the other labels, so that they read from the back of a room.
 - [x] Neighbourhood numbers are small round markers that do not hide the houses around them.
 - [x] No two structure labels or neighbourhood markers overlap in the opening view.
-- [ ] The opening view also fits other screen shapes, such as phones held upright.
+- [x] The opening view also fits other screen shapes, such as phones held upright (see [exploring on a phone](exploring-on-a-phone.md)).
 
 ### Labels
 
