@@ -104,30 +104,45 @@ test.describe("the governance tour", () => {
 });
 
 test.describe("the labels at a tour stop", () => {
+  // Reduced motion takes the camera straight to the stop and darkens the scene at once, so that slow, software-drawn frames do not delay the check.
+  test.use({ reducedMotion: "reduce" });
+
   test.beforeEach(async ({ page }) => {
     await page.goto("/#tour/court");
+    await expect(tourNav(page)).toBeVisible();
+    await expect
+      .poll(() => sceneShade(page), { timeout: 60_000 })
+      .toBeGreaterThan(0.5);
   });
 
   test("darken for buildings other than the featured one", async ({ page }) => {
-    await expect
-      .poll(() => brightnessOfLabel(page, "Parliament"))
-      .toBeLessThan(0.5);
+    expect(await brightnessOfLabel(page, "Parliament")).toBeLessThan(0.5);
   });
 
   test("stay bright for the featured building", async ({ page }) => {
-    await expect
-      .poll(() => brightnessOfLabel(page, "Police"))
-      .toBeLessThan(0.5);
     expect(await brightnessOfLabel(page, "Court")).toBe(1);
   });
 });
 
-/** Returns the brightness that a label in the scene is drawn at, from 0 to 1. */
+/** Returns how much the scene is darkened, from 0 for not at all to 1 for black. */
+async function sceneShade(page: Page) {
+  const shade = await page
+    .locator("canvas")
+    .evaluate((canvas) =>
+      canvas.parentElement?.style.getPropertyValue("--scene-shade"),
+    );
+  return Number(shade || 0);
+}
+
+/** Returns the brightness that a label in the scene is drawn at, from 0 to 1, once the label is shown. */
 async function brightnessOfLabel(page: Page, name: string) {
-  const filter = await page
+  const label = page
     .locator("span", { hasText: new RegExp(`^${name}$`) })
-    .first()
-    .evaluate((label) => getComputedStyle(label).filter);
+    .first();
+  await expect(label).toBeAttached();
+  const filter = await label.evaluate(
+    (element) => getComputedStyle(element).filter,
+  );
   const match = /brightness\(([\d.]+)\)/.exec(filter);
   return match ? Number(match[1]) : 1;
 }
