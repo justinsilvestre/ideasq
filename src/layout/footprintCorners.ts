@@ -35,6 +35,8 @@ export function isInsideFootprint(
 ) {
   const dx = point.x - site.x;
   const dz = point.z - site.z;
+  const reach = (shape.width + shape.depth) / 2 + margin;
+  if (Math.abs(dx) > reach || Math.abs(dz) > reach) return false;
   const cos = Math.cos(site.rotation);
   const sin = Math.sin(site.rotation);
   const alongWidth = dx * cos - dz * sin;
