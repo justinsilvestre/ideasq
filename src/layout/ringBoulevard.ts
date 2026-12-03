@@ -15,6 +15,9 @@ export const RING_BOULEVARD = { innerRadius: 307, outerRadius: 339 };
 /** Distances from the town centre of the circle line's two tracks. */
 export const TRAM_RING_RADII = [311.2, 314.8];
 
+/** Width of the bed under each tram track. */
+export const TRACK_BED_WIDTH_M = 2.6;
+
 /** Width, along the boulevard, of the paved square around each neighbourhood's tram stop. */
 export const STOP_SQUARE_WIDTH_M = 32;
 

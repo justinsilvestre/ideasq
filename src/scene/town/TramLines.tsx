@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { BoxGeometry } from "three";
 import { ribbonOutline } from "../../layout/ribbonOutline";
-import { TRAM_RING_RADII } from "../../layout/ringBoulevard";
+import { TRACK_BED_WIDTH_M, TRAM_RING_RADII } from "../../layout/ringBoulevard";
 import { riverXAt } from "../../layout/siteGeography";
 import { CROSS_LINE_PATH, WORKSHOP_SIDING } from "../../layout/tramLines";
 import { flatRibbonGeometry } from "../flatRibbonGeometry";
@@ -14,7 +14,6 @@ import { InstancedBuildings, Instances } from "./InstancedBuildings";
 import { RingSector } from "./RingSector";
 import { PLATFORM_SITES, TRAM_SITES } from "./tramStopSites";
 
-const TRACK_BED_WIDTH_M = 2.6;
 const TRACK_GAUGE_M = 1.435;
 const RAIL_WIDTH_M = 0.3;
 const BED_Y = 0.78;

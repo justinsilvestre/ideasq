@@ -1,25 +1,9 @@
 import { useMemo } from "react";
-import { PLOT_ROWS, rowPlotSize } from "../../layout/plotRows";
-import { siteAt } from "../../layout/polarPlacement";
-import { ALL_PLOTS } from "../../layout/sectorPlots";
+import { ROW_LANES } from "../../layout/townRoutes";
 import { LANE_WIDTH_M } from "../../layout/townDimensions";
 import { flatPlane } from "./flatPlane";
 import { LANE_COLOUR } from "./groundColours";
 import { Instances } from "./InstancedBuildings";
-
-/** For each row, the lanes between neighbouring plots: each runs outward from the centre, as long as the plots are deep. */
-const ROW_LANES = PLOT_ROWS.map((row, rowIndex) => {
-  const { radial } = rowPlotSize(row);
-  const plots = ALL_PLOTS.filter((plot) => plot.row === rowIndex);
-  const sites = plots.flatMap((plot) =>
-    plots
-      .filter((o) => o.sector === plot.sector && o.index === plot.index + 1)
-      .map((next) =>
-        siteAt((plot.angle + next.angle) / 2, row.innerRadius + radial / 2),
-      ),
-  );
-  return { radial, sites };
-});
 
 /** Draws the lanes between the plots of each row, by which delivery vans reach every house group. */
 export function Lanes() {
