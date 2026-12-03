@@ -14,6 +14,8 @@ This is the plan for the physical layout of the settlement, including housing, c
 
 The settlement will be located at a spot where forested mountains meet a river and a lake. We will have terraced community-wide farms, and smaller plots for smaller-scale agriculture throughout the settlement. Livestock such as buffaloes will be raised around the river.
 
+Farming follows the traditional systems of humid Southeast Asia: irrigated rice terraces under shared water management, homegardens beside the houses, and buffalo, poultry and fish kept alongside the crops. Where irrigation allows, rice is grown twice a year and followed by a dry-season crop such as maize, soybean or peanut.
+
 ## Input from the healthcare group
 
 We will have community kitchens as meeting places, where people can be served en masse something in the style of a soup kitchen.

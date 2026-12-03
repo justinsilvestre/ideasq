@@ -252,6 +252,38 @@ Building and site areas from English school guidance [21], applied to our number
 - The International Transport Forum compares cities by **accessibility** (destinations reachable within a set time), **proximity** (destinations nearby), and the ratio between them [53]. These measures can be applied to each home in a draft layout.
 - Peer-reviewed methods compare the distance from each home to services [54], or weigh a service's capacity against the number of people within reach of it (the "two-step floating catchment area" method) [55].
 
+## 7. Farming systems
+
+The agriculture group's farming follows traditional systems of humid Southeast Asia. These findings check its notes against published sources.
+
+### Irrigated rice terraces
+
+- **Bali has about 1,200 subaks**, each a group of **50–400 farmers** sharing one water source. Water temples coordinate water sharing and pest control across whole river systems, and the system dates back to at least the 9th century [56].
+- Farmers' local decisions about planting and water add up to control of water shortages and pests across a whole watershed, with harvests close to the maximum possible [57].
+- Volcanic ash and irrigation water supply enough potassium and phosphate to keep growing rice on the same land [56].
+- A rice field needs about **2,500 litres of rain and irrigation per kg of rough rice**: about 1,400 L for evaporation and transpiration and 1,100 L for seepage [65].
+- **The town's household water, about 475,000 m³ a year, would grow only about 190 tonnes of rice (calc.).** Irrigation, not households, sets the settlement's water demand.
+
+### Cropping through the year
+
+- About **70% of Indonesia's lowland rice land grows two rice crops a year**. A third, dry-season crop of *palawija* (secondary crops such as maize, groundnut, soybean, cassava, sweet potato and mung bean) is planted in June or July [64]. Two rice crops a year depend on dependable irrigation [64].
+
+### Shifting cultivation
+
+- Long-fallow shifting cultivation traditionally left land to rest for **more than 10 years**. Fallows of 5–10 years are now more common, and shortage of land pushes them shorter [58].
+- Shifting cultivation supports **no more than about 56 people per km²**. Beyond that, shorter fallows degrade the soil and lower yields [59].
+- **For 10,000 people, that is at least 17,900 ha (calc.)**, more than the highest diet-based estimate in section 5.
+
+### Homegardens
+
+- Javanese homegardens (*pekarangan*) are plots beside the house with **2–5 layers** of plants and about **19–56 species** each. Counts above 100 apply to a whole village [60].
+- In one Central Java village, homegardens supplied **44% of calories and 14% of protein** [60].
+- **The average West Javanese homegarden is 229 m²** (351 gardens surveyed) [60]. Most Javanese homegardens are under 200 m², and they shrink as heirs divide them [61].
+
+### Rice–fish farming
+
+- In China's rice–fish systems, kept up for over 1,200 years, rice yields match rice grown alone, while the farms use **68% less pesticide and 24% less chemical fertiliser** [62]. The fish eat larvae and weeds and supply nutrients [63].
+
 ## Gaps
 
 - **Walking:** no confirmed source equates 400 m with a 5-minute walk.
@@ -260,6 +292,7 @@ Building and site areas from English school guidance [21], applied to our number
 - **Food land:** no per-diet land figures confirmed for a mostly plant-based diet.
 - **Infrastructure:** no confirmed household-only wastewater figure, and no EU-wide breakdown of water use by purpose.
 - **Housing:** no peer-reviewed study of the best size for a dining group.
+- **Farming:** no reputable grazing area per water buffalo, and no confirmed area for a subak.
 
 ## Sources
 
@@ -318,3 +351,13 @@ Building and site areas from English school guidance [21], applied to our number
 53. International Transport Forum, *Benchmarking Accessibility in Cities*, ITF Policy Paper No. 68, OECD Publishing, 2019. doi:10.1787/4b1f722b-en
 54. Talen, E. & Anselin, L., "Assessing Spatial Equity: An Evaluation of Measures of Accessibility to Public Playgrounds", *Environment and Planning A* 30(4) (1998): 595–613. doi:10.1068/a300595
 55. Luo, W. & Wang, F., "Measures of Spatial Accessibility to Health Care in a GIS Environment", *Environment and Planning B* 30(6) (2003): 865–884. doi:10.1068/b29120
+56. ICOMOS, *Evaluation: Cultural Landscape of Bali Province (Indonesia)*, No 1194rev, 2012. https://webarchive.unesco.org/web/20160811074155/http://whc.unesco.org/archive/advisory_body_evaluation/1194rev.pdf
+57. Lansing, J. S., Thurner, S. et al., "Adaptive self-organization of Bali's ancient rice terraces", *PNAS* 114(25) (2017): 6504–6509. doi:10.1073/pnas.1605369114
+58. Dressler, W. et al., "The impact of swidden decline on livelihoods and ecosystem services in Southeast Asia: a review of the evidence from 1990 to 2015", *Ambio* 46(3) (2017): 291–310. doi:10.1007/s13280-016-0836-z
+59. FAO Forestry Department, "Changes in shifting cultivation in Africa", *Unasylva* 150. https://www.fao.org/4/r5265e/r5265e06.htm
+60. Soemarwoto, O., "Homegardens: a traditional agroforestry system with a promising future", in Steppler, H. A. & Nair, P. K. R. (eds.), *Agroforestry: A Decade of Development*, ICRAF, 1987. https://apps.worldagroforestry.org/Units/Library/Books/Book%2007/agroforestry%20a%20decade%20of%20development/html/3_homegardens.htm
+61. FAO, *Small homegarden plots and sustainable livelihoods for the poor*, 2004. https://www.fao.org/4/j2545e/j2545e03.htm
+62. Xie, J. et al., "Ecological mechanisms underlying the sustainability of the agricultural heritage rice–fish coculture system", *PNAS* 108(50) (2011): E1381–E1387. doi:10.1073/pnas.1111043108
+63. FAO, Globally Important Agricultural Heritage Systems, *Rice Fish Culture, China*. https://www.fao.org/giahs/giahs-around-the-world/china-rice-fish-culture/en
+64. FAO, *Fertilizer use by crop in Indonesia*, 2005. https://www.fao.org/4/y7063e/y7063e06.htm
+65. IRRI, "Every drop counts", *Rice Today*, 27 July 2009. https://ricetoday.irri.org/every-drop-counts/

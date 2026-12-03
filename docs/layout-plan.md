@@ -1,6 +1,15 @@
 # Layout plan
 
-The settlement is **one compact town** surrounded by farmland. This plan sets out its parts and their sizes. Bracketed numbers refer to the source list in the [research findings](research-findings.md). Figures marked **(calc.)** are our own arithmetic from those sources.
+The settlement is **one compact town** on the flat ground where forested mountains meet a river and a lake, with terraced farms on the slopes above it. This plan sets out its parts and their sizes. Bracketed numbers refer to the source list in the [research findings](research-findings.md). Figures marked **(calc.)** are our own arithmetic from those sources. Decisions taken from another group's input are marked with that group's name, for example **(agriculture group)**.
+
+## The site
+
+- **The town sits on level ground between the foot of the mountains and the lakeshore**, beside the river (agriculture group). Keeping it off the slopes lets every route meet the 1:20 ramp limit [52].
+- **The centre stands about 470 m back from the shore**, so the town stays roughly round. If the shore cut the town in half, 70 ha would need a radius of about 670 m, which is about 14 minutes' walk at 0.8 m/s [28] **(calc.)**.
+- **The lakeshore is public open space**, counting toward the 15–20% the town keeps open [26].
+- **Irrigated rice terraces climb the mountainsides** behind the town (agriculture group), fed by channels from the river above it. As in Bali's subak system, the farmers who share a water source schedule its use and their planting together [56][57], so the channels are laid out as one network rather than field by field.
+- **Irrigation is the largest use of the river's water.** Paddy rice needs about 2,500 litres of rain and irrigation per kg of rough rice [65]. The town's whole household use, about 475,000 m³ a year [38], would grow only about 190 tonnes of rice **(calc.)**.
+- **Buffalo graze along the river downstream of the town** and plough the terraces (agriculture group). The town draws its water upstream of the pasture. The upstream intake is our own precaution and has no source yet.
 
 ## The town as a whole
 
@@ -8,19 +17,27 @@ The settlement is **one compact town** surrounded by farmland. This plan sets ou
 - **Every home is within about 10 minutes' walk of the central square**, even at older adults' walking pace of 0.8 m/s [28] **(calc.)**.
 - **At least 30% of the land is streets and paths, and 15–20% is open public space** [26]. That is at least 21 ha of streets and 10–14 ha of public space **(calc.)**.
 - **Paths are at least 1,800 mm wide, and ramps are no steeper than 1:20** [52], so every route works for older and disabled residents.
+- **Every house group's courtyard is a homegarden** (agriculture group): a dense plot of fruit trees, bananas, vegetables and herbs in two to five layers, which in Java can supply a large share of a household's food [60]. Chickens and ducks may range in it (agriculture group).
 - **Rieselfeld in Freiburg** is the closest real-world comparison: 10,000–11,000 residents on 70 ha [31].
 
 ## The four levels
 
+The neighbourhood slice fixes the size of a house group at **about 96 people**, which settles the plan's earlier range of 40–150.
+
 | Level | Size | Number in the town | Shared spaces |
 |---|---|---|---|
-| Cluster | 10–15 people | about 700–1,000 | kitchen, living room; a private room for each adult |
-| House group | 40–150 people | about 70–250 | common house, dining hall, laundry, guest rooms |
-| Neighbourhood | about 1,400 people | 7 | childcare, primary school, workshops, meeting hall |
+| Cluster | about 12–14 people | about 730 | kitchen, living room; a private room for each adult |
+| House group | about 96 people | about 104 | common house with community kitchen, laundry, guest rooms |
+| Neighbourhood | about 1,400 people | 7 | meeting hall, workshops, clinic |
 | Town | 10,000 people | 1 | central square and the settlement-wide buildings |
 
 - **Living space is about 30–35 m² per person, including shared rooms** [13][14][16], or **300,000–350,000 m²** in total **(calc.)**.
-- **Each house group's dining hall needs about 0.9 m² per seat** [21], or about 135 m² for a group of 150 **(calc.)**.
+- **Each house group has seven cluster houses and a common house on a 60 × 50 m plot**, about 31 m² of land per resident **(calc.)**. The buildings cover about 1,520 m², leaving about 210 m² of garden per cluster, close to the average West Javanese homegarden of 229 m² [60] **(calc.)**. 104 house groups take about 31 ha **(calc.)**. The slice left about 32 ha for homes, assuming 5 ha for schools and civic buildings; the larger school site below may take more of that.
+
+## House groups
+
+- **The common house is the community kitchen.** The healthcare group wants community kitchens that serve people in large numbers and act as meeting places. A house group's hall seats all 96 at about 0.9 m² per place, or about 86 m², with a kitchen of about 38 m² [21] **(calc.)**. Serving from a counter suits this size.
+- **Older residents are cared for mostly at home.** At EU rates, about 21 of a house group's 96 people are 65 or over, and about 6–7 of them need long-term care [1][6] **(calc.)**. Every cluster house has step-free access to its ground floor.
 
 ## The centre
 
@@ -28,27 +45,32 @@ The central square holds the buildings everyone shares:
 
 - **The parliament**, for 22 members, with room for the public to attend.
 - **An open gathering ground of about 0.5–1 ha**, enough for all 10,000 residents at 1–2 people per m² [37] **(calc.)**.
-- **The hospital**, with about 51 beds at the EU rate [8] **(calc.)**, and **primary care** for the whole town. A typical general practice serves about 6,800 people [34], so the town needs one or two.
-- **The secondary school**, for about 640 pupils aged 12–17 [3], with a site of about 3 ha [21] **(calc.)**.
+- **The House of Spirits** (art/culture group): twelve rooms of 30° each around a central room of silence. Five large halls serve the largest faiths and a secular celebration hall, five small rooms serve smaller faiths, and two rooms are left open for any use. Standing at the centre, it is the same distance from every neighbourhood.
+
+Around the square, within a few minutes' walk of it:
+
+- **The school**, for about 1,030 pupils aged 6–15 [3] **(calc.)**, with 100 teachers (education group). That is about 10 pupils per teacher, fewer than the EU's 13.3 in primary and 11.7 in lower secondary [12] **(calc.)**. Its site could take up to about 5 ha at English guidance rates [21] **(calc.)**, less if its playing fields double as public open space.
+- **The kindergarten**, for about 520 children aged 0–5 [3] **(calc.)**, with 45 caretakers (education group). It needs about 1,500 m² of indoor play space and about 3,100 m² outdoors [21][32][33] **(calc.)**.
+- **The hospital**, with about 51 beds at the EU rate [8] **(calc.)** on a main lane wide enough for emergency vehicles.
 
 ## Neighbourhoods
 
-Seven neighbourhoods of about 1,400 people each surround the centre. Each one is a sector reaching from the central square to the edge of the town. Each neighbourhood has:
+Seven neighbourhoods of about 1,400 people each surround the centre. Each one is a sector reaching from the central square to the edge of the town, and holds about 15 house groups **(calc.)** arranged around shared courtyards and gardens. Each neighbourhood centre has:
 
-- **A neighbourhood centre** with workshops and a meeting hall.
-- **Childcare** for about 35 children aged 0–2 and about 40 aged 3–5 **(calc.)** [3], with about 215–220 m² of indoor play space and 450 m² of outdoor space [21][32] **(calc.)**.
-- **A primary school site** for about 85 pupils aged 6–11 **(calc.)** [3]. The education group decides whether primary schools are run per neighbourhood or combined.
-- **House groups** arranged around shared courtyards and gardens.
+- **A meeting hall** seating about 330 people at the building-code limit of 1.0 m² each [35].
+- **Workshops**, whose size the research has not yet set.
+- **A small clinic** (healthcare group). This takes the place of the childcare building in the neighbourhood slice, since children go to the central kindergarten.
+
+## At the edge of the town
+
+- **The five spaceships stand at the edge of the town** as cultural houses and archives (art/culture group), each at the end of a main path from the centre. There they need no clearing inside the town and are easy to find.
+- **A hospice** stands in a quiet spot by the lakeshore, apart from the hospital (healthcare group).
 
 ## Outside the town
 
 - **Solar fields of about 13–51 ha**, depending on how much electricity we use [44][45] **(calc.)**, before storage.
-- **Farmland of about 1,300–10,800 ha**, depending on diet [47] **(calc.)**. It reaches about **2–6 km** from the centre **(calc.)**. With our mostly plant-based diet, it should come toward the lower end.
-- **A few house groups based among the farmland**, if the agriculture group wants people living near the fields.
-- **Room to grow**: new neighbourhoods are added at the edge of the town, keeping the same structure.
-
-## Open questions
-
-- **House-group size**, anywhere from 40 to 150 people. This sets the number of dining halls and common houses.
-- **How much farmland the agriculture group needs**, and whether any house groups should live out among it.
-- **How the education and healthcare groups organise primary schools and primary care**: per neighbourhood, or at the centre.
+- **Farmland of about 1,300–10,800 ha**, depending on diet [47] **(calc.)**, mostly as terraces on the mountainsides (agriculture group). With our mostly plant-based diet, it should come toward the lower end.
+- **Fields are farmed permanently, not by shifting cultivation.** Shifting cultivation supports no more than about 56 people per km² [59], so 10,000 people would need at least 17,900 ha **(calc.)**, more than any diet above.
+- **Where irrigation is dependable, rice is grown twice a year**, as on about 70% of Indonesia's lowland rice land, followed by a dry-season crop such as maize, soybean or groundnut [64]. More than one harvest a year from the same field should also bring the land needed toward the lower end.
+- **Fish are raised in the paddies**, which in Chinese rice–fish systems keeps rice yields level while using 68% less pesticide [62][63].
+- **Room to grow**: new neighbourhoods are added along the shore, keeping the same structure.
