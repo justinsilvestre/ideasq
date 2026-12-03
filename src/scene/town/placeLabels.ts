@@ -28,7 +28,7 @@ export type Label = {
   isTramStop?: boolean;
 };
 
-const CIVIC_NAMES: Partial<Record<CivicUse, string>> = {
+export const CIVIC_NAMES: Partial<Record<CivicUse, string>> = {
   hospital: "Hospital and pharmacy",
   hospice: "Hospice",
   distributionOffices: "Distribution offices",

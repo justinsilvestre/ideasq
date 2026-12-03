@@ -9,11 +9,11 @@ function aboutButton(page: Page) {
   return page.getByRole("button", { name: "About this site" });
 }
 
-/** Taps the middle of the scene, away from the title and the controls. */
-async function tapScene(page: Page) {
+/** Taps the scene at a share of the screen's width and height. The middle, where the opening view looks, is the default. */
+async function tapScene(page: Page, across = 0.5, down = 0.5) {
   const viewport = page.viewportSize();
   if (!viewport) throw new Error("The page has no viewport");
-  await page.touchscreen.tap(viewport.width / 2, viewport.height / 2);
+  await page.touchscreen.tap(viewport.width * across, viewport.height * down);
 }
 
 /** Drags one finger across the middle of the scene. */
@@ -81,5 +81,29 @@ test.describe("the site on a phone", () => {
     expect((box?.x ?? -1) + (box?.width ?? Infinity)).toBeLessThanOrEqual(
       viewport?.width ?? 0,
     );
+  });
+
+  test.describe("in the opening view", () => {
+    test.beforeEach(async ({ page }) => {
+      await page.getByText("Ten neighbourhoods", { exact: true }).waitFor();
+    });
+
+    test("names a building when the viewer taps its body", async ({ page }) => {
+      await tapScene(page);
+      await expect(
+        page.getByText("House of Spirits", { exact: true }),
+      ).toBeVisible();
+    });
+
+    test("hides the name again after a tap on the mountains", async ({
+      page,
+    }) => {
+      await tapScene(page);
+      await page.getByText("House of Spirits", { exact: true }).waitFor();
+      await tapScene(page, 0.5, 0.25);
+      await expect(
+        page.getByText("House of Spirits", { exact: true }),
+      ).toHaveCount(0);
+    });
   });
 });

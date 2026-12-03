@@ -2,9 +2,12 @@ import clsx from "clsx";
 import { ModelHtml } from "../ModelHtml";
 import type { Label } from "./placeLabels";
 
-export type LabelLook = "structure" | "place" | "neighbourhood";
+export type LabelLook = "structure" | "place" | "neighbourhood" | "revealed";
 
-/** Names a place in the model, styled by the kind of place it is. */
+/**
+ * Names a place in the model, styled by the kind of place it is.
+ * A revealed name, shown because the viewer pointed at or tapped its place, stands out above every other label.
+ */
 export function PlaceLabel({
   label,
   look = "place",
@@ -16,7 +19,7 @@ export function PlaceLabel({
     <ModelHtml
       position={[label.x, label.y ?? 12, label.z]}
       center
-      zIndexRange={[10, 0]}
+      zIndexRange={look === "revealed" ? [20, 11] : [10, 0]}
     >
       <span
         className={clsx(
@@ -30,6 +33,10 @@ export function PlaceLabel({
             (label.isTramStop
               ? "bg-teal-700/85 text-[10px] text-white"
               : "bg-white/80 text-[11px] text-stone-700"),
+          look === "revealed" &&
+            "rounded-full px-2.5 py-1 text-xs font-medium text-white",
+          look === "revealed" &&
+            (label.isTramStop ? "bg-teal-800/95" : "bg-stone-800/90"),
         )}
       >
         {label.name}
