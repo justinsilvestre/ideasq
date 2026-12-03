@@ -20,8 +20,10 @@ import {
 import { CROSS_LINE_STOPS } from "../../layout/tramLines";
 import { shoreWalkZAt } from "./shoreParkPlan";
 
+/** A name shown at a point in the model. `model` is the name of the scene model it names, where it names one. */
 export type Label = {
   name: string;
+  model?: string;
   x: number;
   z: number;
   y?: number;
@@ -63,7 +65,7 @@ const LABELLED_NEIGHBOURHOOD = NEIGHBOURHOODS[2] ?? { bisector: 0 };
 const CIVIC_LABELS = [...CIVIC_PLACEMENTS, ...DISTRIBUTION_YARD_PLACEMENTS]
   .flatMap(({ use, site }): Label[] => {
     const name = CIVIC_NAMES[use];
-    return name ? [{ name, x: site.x, z: site.z, y: 16 }] : [];
+    return name ? [{ name, model: use, x: site.x, z: site.z, y: 16 }] : [];
   })
   // Name each kind of building once, such as the school's two wings.
   .filter(
@@ -74,7 +76,7 @@ const CIVIC_LABELS = [...CIVIC_PLACEMENTS, ...DISTRIBUTION_YARD_PLACEMENTS]
 /** Names that appear only when the camera is close enough for them not to crowd. */
 export const DETAIL_LABELS: Label[] = [
   ...CIVIC_LABELS,
-  { name: "Parliament", ...PARLIAMENT_SITE, y: 36 },
+  { name: "Parliament", model: "parliament", ...PARLIAMENT_SITE, y: 36 },
   { name: "House of Spirits", x: 0, z: 0, y: 22 },
   {
     name: "Gathering ground",
@@ -91,6 +93,7 @@ export const DETAIL_LABELS: Label[] = [
   },
   ...plotsOfUse("specialistStore").map(({ site }) => ({
     name: "Specialist store",
+    model: "specialistStore",
     x: site.x,
     z: site.z,
   })),

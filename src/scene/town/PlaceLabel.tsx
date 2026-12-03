@@ -1,4 +1,6 @@
 import clsx from "clsx";
+import { useContext } from "react";
+import { FeaturedModels } from "../FeaturedModels";
 import { ModelHtml } from "../ModelHtml";
 import type { Label } from "./placeLabels";
 
@@ -7,6 +9,7 @@ export type LabelLook = "structure" | "place" | "neighbourhood" | "revealed";
 /**
  * Names a place in the model, styled by the kind of place it is.
  * A revealed name, shown because the viewer pointed at or tapped its place, stands out above every other label.
+ * While the scene is darkened around featured models, the labels of everything else darken with it.
  */
 export function PlaceLabel({
   label,
@@ -15,6 +18,10 @@ export function PlaceLabel({
   label: Label;
   look?: LabelLook;
 }) {
+  const featured = useContext(FeaturedModels);
+  const isShaded =
+    look !== "revealed" &&
+    !(label.model !== undefined && featured.includes(label.model));
   return (
     <ModelHtml
       position={[label.x, label.y ?? 12, label.z]}
@@ -24,6 +31,7 @@ export function PlaceLabel({
       <span
         className={clsx(
           "pointer-events-none whitespace-nowrap shadow-sm select-none",
+          isShaded && "brightness-[calc(1_-_var(--scene-shade,0))]",
           look === "structure" &&
             "rounded-full bg-white/85 px-3 py-1 text-base font-semibold text-stone-800 max-sm:px-2 max-sm:py-0.5 max-sm:text-xs",
           look === "neighbourhood" &&

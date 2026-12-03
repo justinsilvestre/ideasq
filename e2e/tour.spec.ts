@@ -103,6 +103,35 @@ test.describe("the governance tour", () => {
   });
 });
 
+test.describe("the labels at a tour stop", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/#tour/court");
+  });
+
+  test("darken for buildings other than the featured one", async ({ page }) => {
+    await expect
+      .poll(() => brightnessOfLabel(page, "Parliament"))
+      .toBeLessThan(0.5);
+  });
+
+  test("stay bright for the featured building", async ({ page }) => {
+    await expect
+      .poll(() => brightnessOfLabel(page, "Police"))
+      .toBeLessThan(0.5);
+    expect(await brightnessOfLabel(page, "Court")).toBe(1);
+  });
+});
+
+/** Returns the brightness that a label in the scene is drawn at, from 0 to 1. */
+async function brightnessOfLabel(page: Page, name: string) {
+  const filter = await page
+    .locator("span", { hasText: new RegExp(`^${name}$`) })
+    .first()
+    .evaluate((label) => getComputedStyle(label).filter);
+  const match = /brightness\(([\d.]+)\)/.exec(filter);
+  return match ? Number(match[1]) : 1;
+}
+
 test.describe("a link to a tour stop", () => {
   test("opens that stop", async ({ page }) => {
     await page.goto("/#tour/court");

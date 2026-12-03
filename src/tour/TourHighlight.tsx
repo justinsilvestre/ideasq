@@ -11,6 +11,7 @@ import {
   ReplaceStencilOp,
   ShaderMaterial,
 } from "three";
+import { SCENE_SHADE_PROPERTY } from "../scene/FeaturedModels";
 import type { Darkening } from "./darkening";
 import { NO_DARKENING, stepDarkening } from "./darkening";
 
@@ -27,15 +28,23 @@ const SHADE_ORDER = 1001;
 /**
  * Darkens everything but the featured models, which are named by their names in the scene.
  * Each change of models fades the darkening out and back in. The renderer must have a stencil buffer.
+ * `onFeature` hears which models are shown bright, once the scene has lightened enough to switch them,
+ * and labels laid over the canvas can follow how dark the scene is through the property `SCENE_SHADE_PROPERTY`.
  */
-export function TourHighlight({ models }: { models: readonly string[] }) {
+export function TourHighlight({
+  models,
+  onFeature,
+}: {
+  models: readonly string[];
+  onFeature: (models: readonly string[]) => void;
+}) {
   const resources = useMemo(() => createResources(), []);
   useEffect(() => () => disposeResources(resources), [resources]);
 
   const masksRef = useRef<Group>(null);
   const shadeRef = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null);
   const darkening = useRef<Darkening>(NO_DARKENING);
-  useFrame(({ scene }, delta) => {
+  useFrame(({ scene, gl }, delta) => {
     const masks = masksRef.current;
     const shade = shadeRef.current;
     if (!masks || !shade) return;
@@ -43,8 +52,15 @@ export function TourHighlight({ models }: { models: readonly string[] }) {
     const previous = darkening.current;
     darkening.current = stepDarkening(previous, models, seconds);
     const { featured, level } = darkening.current;
-    if (featured !== previous.featured)
+    if (featured !== previous.featured) {
       replaceMasks(masks, featured, scene, resources.mask);
+      onFeature(featured);
+    }
+    if (level !== previous.level)
+      gl.domElement.parentElement?.style.setProperty(
+        SCENE_SHADE_PROPERTY,
+        String(level * SHADE_OPACITY),
+      );
     const opacity = shade.material.uniforms.opacity;
     if (opacity) opacity.value = level * SHADE_OPACITY;
     masks.visible = shade.visible = level > 0;

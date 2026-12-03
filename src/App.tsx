@@ -1,16 +1,19 @@
 import { Canvas } from "@react-three/fiber";
+import { useState } from "react";
 import { SiteHeader } from "./SiteHeader";
+import { FeaturedModels } from "./scene/FeaturedModels";
 import { LayoutScene } from "./scene/LayoutScene";
 import { TourOverlay } from "./tour/TourOverlay";
 import { TourScene } from "./tour/TourScene";
 import { useStopFlight } from "./tour/useStopFlight";
 import { useTour } from "./tour/useTour";
 
-const NOTHING = [] as const;
+const NOTHING: readonly string[] = [];
 
 export function App() {
   const tour = useTour();
   const { flight, resetView } = useStopFlight(tour.stop);
+  const [shownFeatured, setShownFeatured] = useState(NOTHING);
   return (
     <main className="relative h-full bg-sky-100">
       {/* Sits behind the canvas, which stays clear until the scene's first frame covers this notice. */}
@@ -30,10 +33,13 @@ export function App() {
         // Keeps the scene's labels beneath the controls laid over it.
         className="isolate"
       >
-        <LayoutScene />
+        <FeaturedModels value={shownFeatured}>
+          <LayoutScene />
+        </FeaturedModels>
         <TourScene
           featured={tour.isExploring ? NOTHING : tour.stop.models}
           flight={flight}
+          onFeature={setShownFeatured}
         />
       </Canvas>
       <SiteHeader />
