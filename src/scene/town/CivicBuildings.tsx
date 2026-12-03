@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { CIVIC_BUILDINGS } from "../../layout/civicBuildings";
 import type { CivicUse, Placement } from "../../layout/townPlacements";
 import {
@@ -10,7 +11,8 @@ import {
 import { placeInSite } from "../../layout/polarPlacement";
 import { FlatPatch } from "./FlatPatch";
 import { PAVING_COLOUR } from "./groundColours";
-import { InstancedBuildings } from "./InstancedBuildings";
+import { CIVIC_MODELS } from "../models/civicModels";
+import { InstancedModel } from "../models/InstancedModel";
 
 const PLACEMENTS = [
   ...CIVIC_PLACEMENTS,
@@ -30,12 +32,12 @@ const STYLES = {
   administration: { roof: "#7c8fb0" },
   court: { roof: "#9a7c9e" },
   police: { roof: "#4f6d8f" },
-  specialistStore: { roof: "#c0a45a" },
+  specialistStore: { roof: "#d4a446" },
   storeRepairShop: { roof: "#8a9a6a" },
-  warehouse: { roof: "#9aa3a8" },
-  warehouseOffice: { roof: "#9aa3a8" },
-  depot: { roof: "#8b949a" },
-  repairWorkshop: { roof: "#7d868c" },
+  warehouse: { roof: "#8f9ba3" },
+  warehouseOffice: { roof: "#6f86a8" },
+  depot: { roof: "#8f9a86" },
+  repairWorkshop: { roof: "#9b6a4f" },
   hospice: { roof: "#c8a6c8" },
   hospiceGarden: { ground: "#a9cf86" },
 } satisfies Record<CivicUse, { roof: string } | { ground: string }>;
@@ -68,17 +70,27 @@ export function CivicBuildings() {
             />
           ));
         return (
-          <InstancedBuildings
+          <CivicModel
             key={use}
-            shape={shape}
-            sites={sitesOf(use)}
-            wallColor="#f4ecdd"
-            roofColor={style.roof}
+            use={use as keyof typeof CIVIC_MODELS}
+            roof={style.roof}
           />
         );
       })}
     </group>
   );
+}
+
+function CivicModel({
+  use,
+  roof,
+}: {
+  use: keyof typeof CIVIC_MODELS;
+  roof: string;
+}) {
+  const geometry = useMemo(() => CIVIC_MODELS[use](roof), [use, roof]);
+  const sites = useMemo(() => sitesOf(use), [use]);
+  return <InstancedModel geometry={geometry} sites={sites} />;
 }
 
 function sitesOf(use: CivicUse) {
