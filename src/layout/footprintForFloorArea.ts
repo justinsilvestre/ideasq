@@ -1,12 +1,13 @@
 /**
- * Returns the width and depth, rounded to the metre, of a rectangular building
- * holding `floorAreaM2` over `storeys` and `aspect` times as wide as it is deep.
+ * Returns the width and depth, in whole metres, of a rectangular building
+ * holding at least `floorAreaM2` over `storeys` and about `aspect` times as wide as it is deep.
  */
 export function footprintForFloorArea(
   floorAreaM2: number,
   storeys: number,
   aspect: number,
 ) {
-  const depth = Math.sqrt(floorAreaM2 / storeys / aspect);
-  return { width: Math.round(depth * aspect), depth: Math.round(depth) };
+  const floorPlateM2 = floorAreaM2 / storeys;
+  const depth = Math.round(Math.sqrt(floorPlateM2 / aspect));
+  return { width: Math.ceil(floorPlateM2 / depth), depth };
 }

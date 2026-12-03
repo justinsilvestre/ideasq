@@ -19,19 +19,19 @@ describe("schoolFloorArea", () => {
 describe("CIVIC_BUILDINGS", () => {
   it("gives the school's two wings room for all 1,030 pupils", () => {
     const wings = 2 * floorAreaOf("schoolWing");
-    expect(wings).toBeGreaterThan(0.97 * schoolFloorArea(600, 430));
+    expect(wings).toBeGreaterThanOrEqual(schoolFloorArea(600, 430));
   });
 
   it("gives the kindergarten its indoor play space and support rooms", () => {
     expect(floorAreaOf("kindergarten")).toBeGreaterThan(1500);
   });
 
-  it("gives the kindergarten's yard its 3,100 m² of outdoor space", () => {
+  it("gives the kindergarten's yard 6 m² for each of its 521 children", () => {
     const { width, depth } = CIVIC_BUILDINGS.kindergartenYard;
-    expect(width * depth).toBeGreaterThanOrEqual(3100);
+    expect(width * depth).toBeGreaterThanOrEqual(521 * 6);
   });
 
-  it("gives the hospital about 100 m² for each of its 51 beds", () => {
-    expect(floorAreaOf("hospital") / 51).toBeCloseTo(100, -1);
+  it("gives the hospital 100 m² for each of its 51 beds", () => {
+    expect(floorAreaOf("hospital")).toBeGreaterThanOrEqual(51 * 100);
   });
 });

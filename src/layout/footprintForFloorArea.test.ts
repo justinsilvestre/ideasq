@@ -12,7 +12,12 @@ describe("footprintForFloorArea", () => {
     expect(width / depth).toBe(4);
   });
 
-  it("rounds each side to the nearest metre", () => {
-    expect(footprintForFloorArea(1000, 1, 3)).toEqual({ width: 55, depth: 18 });
+  it("rounds the depth to the nearest metre and the width up, so that whole metres hold the floor area", () => {
+    expect(footprintForFloorArea(1000, 1, 3)).toEqual({ width: 56, depth: 18 });
+  });
+
+  it("never holds less than the floor area asked for", () => {
+    const { width, depth } = footprintForFloorArea(3307, 3, 2);
+    expect(width * depth * 3).toBeGreaterThanOrEqual(3307);
   });
 });

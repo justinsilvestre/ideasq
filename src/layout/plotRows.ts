@@ -21,7 +21,7 @@ export const PLOT_ROWS = [
   { innerRadius: 188, isTurned: true, count: 2, avenueSetback: 6 },
   { innerRadius: 255.5, isTurned: false, count: 2, avenueSetback: 9 },
   { innerRadius: 339, isTurned: true, count: 3, avenueSetback: 9 },
-  { innerRadius: 406.5, isTurned: true, count: 4, avenueSetback: 9 },
+  { innerRadius: 406.3, isTurned: true, count: 4, avenueSetback: 9 },
 ] satisfies PlotRow[];
 
 /** Returns a row's plot size: `across` along the arc and `radial` away from the centre. */

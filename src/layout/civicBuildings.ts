@@ -69,7 +69,7 @@ export const CIVIC_BUILDINGS = {
    */
   playingField: { width: 90, depth: 55, storeys: 0 },
   kindergarten: building(KINDERGARTEN_FLOOR_M2, 2, 2.5),
-  kindergartenYard: { width: 62, depth: 50, storeys: 0 },
+  kindergartenYard: { width: 63, depth: 50, storeys: 0 },
   /** The hospital's floor area includes a pharmacy for its wards, for patients going home, and for the town at night. */
   hospital: building(HOSPITAL_BEDS * HOSPITAL_M2_PER_BED, 3, 2.5),
   /** A paved court where ambulances draw up. Our estimate. */
