@@ -24,12 +24,14 @@ test.describe("the layout site", () => {
   test.describe("in the opening view", () => {
     test("names the town's large parts", async ({ page }) => {
       await page.goto("/");
-      await expect(page.getByText("Ten neighbourhoods")).toBeVisible();
+      await expect(
+        page.getByText("Ten neighbourhoods", { exact: true }),
+      ).toBeVisible();
     });
 
     test("leaves single buildings unnamed", async ({ page }) => {
       await page.goto("/");
-      await page.getByText("Ten neighbourhoods").waitFor();
+      await page.getByText("Ten neighbourhoods", { exact: true }).waitFor();
       await expect(page.getByText("Hospice")).toHaveCount(0);
     });
   });
