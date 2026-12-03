@@ -1,12 +1,15 @@
+import type { Building } from "../../layout/Building";
+import {
+  HOUSE_GROUP_PLAN,
+  HOUSE_GROUP_PLOT,
+} from "../../layout/houseGroupPlan";
+import type { Rect } from "../../layout/Rect";
 import { NEIGHBOURHOOD_COUNT } from "../../layout/townDimensions";
 import { residentsHoused } from "../layout/residentsHoused";
-import type { Building, Rect } from "../layout/sitePlan";
 import {
   CLINIC,
   DISTRIBUTION_CENTRE,
   HOUSE_GROUP_PLACEMENTS,
-  HOUSE_GROUP_PLAN,
-  HOUSE_GROUP_PLOT,
   MEETING_HALL,
   STREETS,
   WORKSHOPS,

@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 import { DepthCuedLine } from "./DepthCuedLine";
 import type { Dimension } from "./rationales";
-import { ModelHtml } from "../scene/ModelHtml";
+import { ModelHtml } from "../../scene/ModelHtml";
 
 const TICK_LENGTH_M = 1.4;
 const LABEL_GAP_M = 1.8;

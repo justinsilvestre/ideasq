@@ -1,5 +1,5 @@
 import type { Tree } from "../layout/sitePlan";
-import { createSeededRandom, randomBetween } from "../createSeededRandom";
+import { createSeededRandom, randomBetween } from "../../createSeededRandom";
 
 const TRUNK_SEGMENT_COUNT = 6;
 const FROND_COUNT = 8;

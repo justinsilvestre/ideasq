@@ -1,5 +1,5 @@
 import type { Tree } from "../layout/sitePlan";
-import { createSeededRandom, randomBetween } from "../createSeededRandom";
+import { createSeededRandom, randomBetween } from "../../createSeededRandom";
 
 const CANOPY_COLORS = ["#6f9e4f", "#83b25a", "#79a853"];
 

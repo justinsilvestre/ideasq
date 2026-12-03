@@ -8,7 +8,7 @@ import type { SelectionHandlers } from "./reasoning/selection";
 import { NO_SELECTION, selectionReducer } from "./reasoning/selection";
 import { residentsHoused } from "./layout/residentsHoused";
 import { SliceScene } from "./scene/SliceScene";
-import { HOUSE_GROUP_PLAN } from "./layout/sitePlan";
+import { HOUSE_GROUP_PLAN } from "../layout/houseGroupPlan";
 import { TownLocator } from "./TownLocator";
 import { useSelectionClearing } from "./useSelectionClearing";
 import { ViewControls } from "./ViewControls";

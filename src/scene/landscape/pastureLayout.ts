@@ -1,8 +1,5 @@
 import { riverXAt, SHORE_Z } from "../../layout/siteGeography";
-import {
-  createSeededRandom,
-  randomBetween,
-} from "../../neighbourhoodSlice/createSeededRandom";
+import { createSeededRandom, randomBetween } from "../../createSeededRandom";
 
 /** The pasture begins level with the town's southern half, downstream of the town's water intake. */
 const NORTH_Z = 250;

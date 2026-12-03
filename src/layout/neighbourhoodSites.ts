@@ -1,10 +1,10 @@
-import {
-  CLINIC,
-  DISTRIBUTION_CENTRE,
-  MEETING_HALL,
-  WORKSHOPS,
-} from "../neighbourhoodSlice/layout/sitePlan";
 import { houseGroupCounts } from "./houseGroupCounts";
+import {
+  CLINIC_PLAN,
+  DISTRIBUTION_CENTRE_PLAN,
+  MEETING_HALL_PLAN,
+  WORKSHOPS_PLAN,
+} from "./neighbourhoodCentrePlans";
 import { plotSlotsInSector, ringRadii } from "./plotSlots";
 import {
   HOUSE_GROUP_COUNT,
@@ -51,10 +51,10 @@ export const NEIGHBOURHOODS = Array.from(
  * Positions are relative to the plot's centre, with the front, facing the ring road, toward +z.
  */
 export const NEIGHBOURHOOD_CENTRE_PLAN = [
-  { ...WORKSHOPS, x: -12, z: -20 },
-  { ...MEETING_HALL, x: 19, z: -17.5 },
-  { ...DISTRIBUTION_CENTRE, x: 21, z: 16 },
-  { ...CLINIC, x: -22, z: 19 },
+  { ...WORKSHOPS_PLAN, x: -12, z: -20 },
+  { ...MEETING_HALL_PLAN, x: 19, z: -17.5 },
+  { ...DISTRIBUTION_CENTRE_PLAN, x: 21, z: 16 },
+  { ...CLINIC_PLAN, x: -22, z: 19 },
 ];
 
 export const NEIGHBOURHOOD_SQUARE_PLAN = { x: -1, z: 4, width: 26, depth: 28 };

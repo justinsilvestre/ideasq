@@ -1,6 +1,7 @@
 import { RoundedBox } from "@react-three/drei";
-import { createSeededRandom, randomBetween } from "../createSeededRandom";
-import type { Rect, Tree } from "../layout/sitePlan";
+import { createSeededRandom, randomBetween } from "../../createSeededRandom";
+import type { Rect } from "../../layout/Rect";
+import type { Tree } from "../layout/sitePlan";
 import {
   BUILDINGS,
   CLINIC,

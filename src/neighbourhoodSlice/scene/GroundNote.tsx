@@ -1,4 +1,4 @@
-import { ModelHtml } from "./ModelHtml";
+import { ModelHtml } from "../../scene/ModelHtml";
 
 /**
  * Shows small, quiet text at a point in the model, such as a place name.

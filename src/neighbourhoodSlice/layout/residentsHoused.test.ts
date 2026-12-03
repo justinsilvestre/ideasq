@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { residentsHoused } from "./residentsHoused";
-import type { Building } from "./sitePlan";
+import type { Building } from "../../layout/Building";
 
 const CLUSTER_HOUSE = {
   x: 0,

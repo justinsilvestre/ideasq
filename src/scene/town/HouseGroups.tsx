@@ -6,7 +6,7 @@ import {
   COURTYARD_PLAN,
   HOUSE_GROUP_PLAN,
   HOUSE_GROUP_PLOT,
-} from "../../neighbourhoodSlice/layout/sitePlan";
+} from "../../layout/houseGroupPlan";
 import { flatPlane } from "./flatPlane";
 import { InstancedBuildings, Instances } from "./InstancedBuildings";
 

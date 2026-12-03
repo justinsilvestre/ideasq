@@ -15,7 +15,7 @@ import {
 } from "../../layout/townPlacements";
 import { pointAtAngle } from "../../layout/polarPlacement";
 import { TOWN_RADIUS_M } from "../../layout/townDimensions";
-import { ModelHtml } from "../../neighbourhoodSlice/scene/ModelHtml";
+import { ModelHtml } from "../ModelHtml";
 
 const CIVIC_NAMES: Partial<Record<CivicUse, string>> = {
   hospital: "Hospital",

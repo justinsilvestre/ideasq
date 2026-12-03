@@ -4,7 +4,7 @@ import { RATIONALE_KINDS } from "./rationaleKinds";
 import type { Rationale } from "./rationales";
 import type { Selection, SelectionHandlers } from "./selection";
 import { activeIdOf } from "./selection";
-import { ModelHtml } from "../scene/ModelHtml";
+import { ModelHtml } from "../../scene/ModelHtml";
 
 const SCALES = { active: 1.25, normal: 1, faded: 0.7 };
 

@@ -1,4 +1,4 @@
-import { HOUSE_GROUP_PLOT } from "../neighbourhoodSlice/layout/sitePlan";
+import { HOUSE_GROUP_PLOT } from "./houseGroupPlan";
 import type { Site } from "./polarPlacement";
 import { MAIN_PATH_WIDTH_M } from "./townDimensions";
 import { rotationFacingCentre } from "./polarPlacement";

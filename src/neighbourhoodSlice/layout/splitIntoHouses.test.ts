@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Building } from "./sitePlan";
-import { createSeededRandom } from "../createSeededRandom";
+import { createSeededRandom } from "../../createSeededRandom";
+import type { Building } from "../../layout/Building";
 import { splitIntoHouses } from "./splitIntoHouses";
 
 const WING = {

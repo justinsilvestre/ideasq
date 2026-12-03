@@ -1,9 +1,10 @@
 import { useMemo } from "react";
-import type { Building, BuildingUse } from "../layout/sitePlan";
+import type { Building, BuildingUse } from "../../layout/Building";
 import { COURTYARDS, SQUARE } from "../layout/sitePlan";
-import { eaveHeightOf, splitIntoHouses } from "../layout/splitIntoHouses";
-import type { Random } from "../createSeededRandom";
-import { createSeededRandom, randomBetween } from "../createSeededRandom";
+import { eaveHeightOf } from "../../layout/eaveHeightOf";
+import { splitIntoHouses } from "../layout/splitIntoHouses";
+import type { Random } from "../../createSeededRandom";
+import { createSeededRandom, randomBetween } from "../../createSeededRandom";
 import { HippedRoof } from "./HippedRoof";
 import { HouseModel } from "./HouseModel";
 import { Veranda } from "./Veranda";

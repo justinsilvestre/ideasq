@@ -1,4 +1,4 @@
-import type { Building, BuildingUse } from "./sitePlan";
+import type { Building, BuildingUse } from "../../layout/Building";
 
 const LIVING_USES = new Set<BuildingUse>(["home", "commonHouse"]);
 

@@ -1,5 +1,5 @@
 import { Vector3 } from "three";
-import type { Rect } from "../layout/sitePlan";
+import type { Rect } from "../../layout/Rect";
 import { DepthCuedLine } from "./DepthCuedLine";
 
 const FILL_HEIGHT_M = 0.2;

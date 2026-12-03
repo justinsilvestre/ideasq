@@ -1,6 +1,7 @@
-import type { Building, BuildingUse } from "./sitePlan";
-import type { Random } from "../createSeededRandom";
-import { randomBetween } from "../createSeededRandom";
+import type { Random } from "../../createSeededRandom";
+import { randomBetween } from "../../createSeededRandom";
+import type { Building, BuildingUse } from "../../layout/Building";
+import { eaveHeightOf } from "../../layout/eaveHeightOf";
 
 /**
  * One section of a building, standing in a row under the building's shared roof.
@@ -18,15 +19,8 @@ export type House = {
 
 const MIN_FRONTAGE_M = 6;
 const MAX_FRONTAGE_M = 11;
-const STOREY_M = 3.2;
-const PLINTH_M = 0.4;
 
 const SPLIT_USES = new Set<BuildingUse>(["home", "workshop"]);
-
-/** Returns the height of a building's walls, where its roof begins. */
-export function eaveHeightOf(building: Pick<Building, "storeys">) {
-  return building.storeys * STOREY_M + PLINTH_M;
-}
 
 /**
  * Splits a row of homes or workshops into sections of uneven width and alignment, all as tall as the building.

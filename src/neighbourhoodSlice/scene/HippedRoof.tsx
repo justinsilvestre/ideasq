@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { hippedRoofGeometry } from "./hippedRoofGeometry";
+import { hippedRoofGeometry } from "../../scene/hippedRoofGeometry";
 
 const EAVE_OVERHANG_M = 2;
 const FASCIA_M = 0.3;

@@ -1,9 +1,9 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import type { InstancedMesh } from "three";
 import { BoxGeometry, Object3D } from "three";
+import { eaveHeightOf } from "../../layout/eaveHeightOf";
 import type { Site } from "../../layout/polarPlacement";
-import { hippedRoofGeometry } from "../../neighbourhoodSlice/scene/hippedRoofGeometry";
-import { eaveHeightOf } from "../../neighbourhoodSlice/layout/splitIntoHouses";
+import { hippedRoofGeometry } from "../hippedRoofGeometry";
 
 type Shape = {
   width: number;

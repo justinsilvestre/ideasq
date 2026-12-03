@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Shape } from "three";
-import type { Rect } from "../layout/sitePlan";
+import type { Rect } from "../../layout/Rect";
 
 /** Lays a flat rectangle with rounded corners on the ground. */
 export function RoundedPatch({

@@ -1,4 +1,4 @@
-import type { Building } from "../layout/sitePlan";
+import type { Building } from "../../layout/Building";
 import {
   BUILDINGS,
   CLINIC,
