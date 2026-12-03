@@ -37,9 +37,9 @@ We will have a House of Spirits to serve as a space for all religions and spirit
 
 ![house of spirits](docs/house-of-spirits.png)
 
-## Input from the distribution group
+## Governance infrastructure
 
-Goods reach residents through a central warehouse and transport depot, and a distribution centre in each of 10 neighbourhoods of about 1,000 people. A pharmacy, a repair workshop and home delivery for older and disabled residents complete the system. Their staffing model is in [`docs/planet_y_distribution_staffing.xlsx`](docs/planet_y_distribution_staffing.xlsx).
+Goods reach residents through a central warehouse and transport depot, and a distribution centre in each of 10 neighbourhoods of about 1,000 people. Each distribution centre sells groceries and everyday necessities and includes a pharmacy. Two to four specialist stores sell furniture and hardware and rent out tools, each with a repair workshop attached. The community also has an administration building, and a repair workshop for trucks, buses and train carriages. Home delivery serves older and disabled residents. Their staffing model is in [`docs/planet_y_distribution_staffing.xlsx`](docs/planet_y_distribution_staffing.xlsx).
 
 ## Repository structure
 
