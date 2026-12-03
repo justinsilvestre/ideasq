@@ -27,6 +27,14 @@ There will be two buildings for youth education:
 - kindergartens, for ages 0-5. 45 caretakers will be employed there.
 - schools, for ages 6-15. 100 teachers will be employed there.
 
+## Input from the art/culture group
+
+Wir brauchen ein House of Spirit, in dem Raum für alle Religion etc. ist und dachten uns, dass wir die 5 Spaceships als 5 Kulturhäuser / Archive verwenden, die einfach irgendwo rumstehen
+
+We will have a House of Spirits to serve as a space for all religions and spiritual practices. Additionally, we plan to repurpose the five spaceships as cultural houses or archives, which will be strategically placed throughout the settlement.
+
+![house of spirits](docs/house-of-spirits.png)
+
 ## Repository structure
 
 - **`docs/`**: the research program, findings, and layout plan. These documents describe the current state of the plan; the site follows them.
