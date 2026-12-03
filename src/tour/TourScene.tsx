@@ -1,12 +1,14 @@
-import { TourCamera } from "./TourCamera";
+import { useMemo } from "react";
+import { CameraFlight } from "./CameraFlight";
 import { TourHighlight } from "./TourHighlight";
 import type { TourStop } from "./tourStops";
 
-/** Moves the camera to the current stop and makes its buildings stand out. Rendered inside the canvas. */
+/** Flies the camera to the current stop and makes its buildings stand out. Rendered inside the canvas. */
 export function TourScene({ stop }: { stop: TourStop }) {
+  const flight = useMemo(() => ({ view: stop.view }), [stop]);
   return (
     <>
-      <TourCamera view={stop.view} />
+      <CameraFlight flight={flight} />
       <TourHighlight footprints={stop.footprints} />
     </>
   );

@@ -12,27 +12,34 @@ type OrbitControls = { target: Vector3; enabled: boolean; update(): void };
 type Glide = { from: CameraView; to: CameraView; elapsed: number };
 
 /**
- * Glides the camera and the orbit controls' target to `view`, or back to the opening view when there is none.
- * Orbiting is paused during a glide and resumes once it ends.
+ * A request to fly the camera to `view`, or back to the site's opening view when there is none.
+ * Each new request object starts a new flight, even to the view the camera is already at.
  */
-export function TourCamera({ view }: { view?: CameraView }) {
-  const requestedView = useRef<{ view?: CameraView }>(undefined);
+export type Flight = { view?: CameraView };
+
+/**
+ * Glides the camera and the orbit controls' target as each `flight` asks.
+ * Orbiting is paused during a glide and resumes once it ends.
+ * Mount only one, so that flights requested from different places do not compete.
+ */
+export function CameraFlight({ flight }: { flight: Flight }) {
+  const requestedFlight = useRef<Flight>(undefined);
   const openingView = useRef<CameraView>(undefined);
   const glide = useRef<Glide>(undefined);
 
   useEffect(() => {
-    requestedView.current = { view };
-  }, [view]);
+    requestedFlight.current = flight;
+  }, [flight]);
 
   useFrame((state, delta) => {
     const controls = state.controls as unknown as OrbitControls | null;
     if (!controls) return;
     const { camera } = state;
-    if (requestedView.current) {
+    if (requestedFlight.current) {
       openingView.current ??= currentView(camera, controls);
-      const to = requestedView.current.view ?? openingView.current;
+      const to = requestedFlight.current.view ?? openingView.current;
       glide.current = { from: currentView(camera, controls), to, elapsed: 0 };
-      requestedView.current = undefined;
+      requestedFlight.current = undefined;
       controls.enabled = false;
     }
     if (!glide.current) return;
