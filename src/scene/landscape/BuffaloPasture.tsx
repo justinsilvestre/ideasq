@@ -28,7 +28,7 @@ export function BuffaloPasture() {
     <>
       <mesh rotation-x={-Math.PI / 2} position-y={PASTURE_Y} receiveShadow>
         <shapeGeometry args={[shape]} />
-        <meshStandardMaterial color="#c3cf7e" />
+        <meshStandardMaterial color="#aec472" />
       </mesh>
       <Line points={fence} color="#7a5a3a" lineWidth={1.5} />
       <Instances limit={BUFFALO_COUNT} castShadow>

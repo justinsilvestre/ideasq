@@ -1,18 +1,23 @@
+import { useEffect, useMemo } from "react";
 import { BuffaloPasture } from "./BuffaloPasture";
 import { IrrigationChannels } from "./IrrigationChannels";
 import { Lake } from "./Lake";
-import { Mountains } from "./Mountains";
+import { ForestTrees } from "./ForestTrees";
+import { Land } from "./Land";
 import { River } from "./River";
-import { PLAIN_COLOUR } from "./terrainColour";
+import { createPlainGroundGeometry } from "./plainGroundGeometry";
 
 const GROUND_SIZE_M = 12_000;
+const GROUND_VERTEX_SPACING_M = 60;
+const GROUND_DEPTH_M = -40;
 
-/** Draws the land around the town: the plain, the mountains to the north, the lake to the south, and the river between them. */
+/** Draws the land around the town: the plain and its wooded hills, the terraced and forested mountains to the north, the lake to the south, and the river between them. */
 export function Landscape() {
   return (
     <>
       <Ground />
-      <Mountains />
+      <Land />
+      <ForestTrees />
       <Lake />
       <River />
       <IrrigationChannels />
@@ -22,16 +27,15 @@ export function Landscape() {
 }
 
 function Ground() {
+  const geometry = useMemo(
+    () => createPlainGroundGeometry(GROUND_SIZE_M, GROUND_VERTEX_SPACING_M),
+    [],
+  );
+  useEffect(() => () => geometry.dispose(), [geometry]);
   return (
-    <mesh rotation-x={-Math.PI / 2} receiveShadow>
-      <planeGeometry args={[GROUND_SIZE_M, GROUND_SIZE_M]} />
-      {/* The offset draws the plain behind anything else lying flat at ground level. */}
-      <meshStandardMaterial
-        color={PLAIN_COLOUR}
-        polygonOffset
-        polygonOffsetFactor={2}
-        polygonOffsetUnits={2}
-      />
+    // The plain lies below the land and the lakebed, so it shows only beyond them, in the haze.
+    <mesh geometry={geometry} position-y={GROUND_DEPTH_M} receiveShadow>
+      <meshStandardMaterial vertexColors />
     </mesh>
   );
 }

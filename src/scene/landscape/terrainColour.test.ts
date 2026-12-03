@@ -1,32 +1,11 @@
 import { describe, expect, it } from "vitest";
-import {
-  FOREST_COLOUR,
-  PADDY_COLOURS,
-  PLAIN_COLOUR,
-  ROCK_COLOUR,
-  terrainColour,
-} from "./terrainColour";
+import { forestLightnessAt } from "./terrainColour";
 
-describe("terrainColour", () => {
-  it("colours level ground like the plain", () => {
-    expect(terrainColour(0)).toBe(PLAIN_COLOUR);
-  });
-
-  describe("on the terraces", () => {
-    it("uses the first paddy green on even terrace steps", () => {
-      expect(terrainColour(10)).toBe(PADDY_COLOURS[0]);
-    });
-
-    it("uses the second paddy green on odd terrace steps", () => {
-      expect(terrainColour(15)).toBe(PADDY_COLOURS[1]);
-    });
-  });
-
-  it("colours the slopes above the terraces as forest", () => {
-    expect(terrainColour(400)).toBe(FOREST_COLOUR);
-  });
-
-  it("colours the heights above the tree line as rock", () => {
-    expect(terrainColour(700)).toBe(ROCK_COLOUR);
+describe("forestLightnessAt", () => {
+  it("stays between 0 and 1", () => {
+    const values = Array.from({ length: 500 }, (_, index) =>
+      forestLightnessAt(index * 31, index * -47),
+    );
+    expect(values.every((value) => value >= 0 && value <= 1)).toBe(true);
   });
 });

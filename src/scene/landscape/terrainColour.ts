@@ -1,21 +1,27 @@
-import { TERRACE_STEP_M, TERRACE_TOP_M } from "../../layout/siteGeography";
+import { Color } from "three";
 
-export const PLAIN_COLOUR = "#9bb37a";
-export const PADDY_COLOURS = ["#7fb04a", "#93c25a"] as const;
-export const FOREST_COLOUR = "#2f5a2c";
-export const ROCK_COLOUR = "#8a8a84";
+/** The darkest and lightest greens of the forest canopy. */
+export const FOREST_SHADES = { dark: "#2a552d", light: "#37692f" } as const;
 
-/** Height in metres above which bare rock replaces the forest. */
-export const TREE_LINE_M = 650;
+const DARK_FOREST = new Color(FOREST_SHADES.dark);
+const LIGHT_FOREST = new Color(FOREST_SHADES.light);
 
 /**
- * Returns the colour of the mountainside at a given height in metres.
- * Neighbouring rice terraces alternate between two greens so that each terrace reads as a band.
+ * Returns the colour of the forest canopy at a point.
+ * The forest shades gradually between its darkest and lightest greens over several hundred metres.
  */
-export function terrainColour(height: number) {
-  if (height <= 0) return PLAIN_COLOUR;
-  if (height < TERRACE_TOP_M)
-    return PADDY_COLOURS[Math.floor(height / TERRACE_STEP_M) % 2]!;
-  if (height < TREE_LINE_M) return FOREST_COLOUR;
-  return ROCK_COLOUR;
+export function forestColourAt(x: number, z: number) {
+  return new Color().lerpColors(
+    DARK_FOREST,
+    LIGHT_FOREST,
+    forestLightnessAt(x, z),
+  );
+}
+
+/** Returns how light the forest is at a point, from 0 for its darkest green to 1 for its lightest. */
+export function forestLightnessAt(x: number, z: number) {
+  return (
+    0.5 +
+    0.5 * Math.sin(x / 260 + Math.sin(z / 190)) * Math.sin(z / 330 + x / 450)
+  );
 }
