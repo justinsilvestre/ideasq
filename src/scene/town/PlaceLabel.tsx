@@ -22,9 +22,9 @@ export function PlaceLabel({
         className={clsx(
           "pointer-events-none whitespace-nowrap shadow-sm select-none",
           look === "structure" &&
-            "rounded-full bg-white/85 px-3 py-1 text-base font-semibold text-stone-800",
+            "rounded-full bg-white/85 px-3 py-1 text-base font-semibold text-stone-800 max-sm:px-2 max-sm:py-0.5 max-sm:text-xs",
           look === "neighbourhood" &&
-            "flex size-7 items-center justify-center rounded-full bg-amber-700/85 text-sm font-semibold text-white",
+            "flex size-7 items-center justify-center rounded-full bg-amber-700/85 text-sm font-semibold text-white max-sm:size-5 max-sm:text-[11px]",
           look === "place" && "rounded-full px-2 py-0.5",
           look === "place" &&
             (label.isTramStop

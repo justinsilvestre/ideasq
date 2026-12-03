@@ -1,0 +1,25 @@
+import { useThree } from "@react-three/fiber";
+import { useLayoutEffect } from "react";
+import type { PerspectiveCamera } from "three";
+import { verticalFieldOfView } from "./verticalFieldOfView";
+
+/** The field of view the site's views were framed for, on a wide screen such as a projector. */
+const MIN_VERTICAL_DEG = 45;
+
+/** On a phone held upright, the view is widened to span this much across, so that framed buildings are not cut off at the sides. */
+const MIN_HORIZONTAL_DEG = 40;
+
+/** Widens the camera's field of view on tall, narrow screens, and narrows it back when the screen turns wide. */
+export function FieldOfViewFit() {
+  const getState = useThree((state) => state.get);
+  const aspect = useThree((state) => state.size.width / state.size.height);
+  useLayoutEffect(() => {
+    const camera = getState().camera as PerspectiveCamera;
+    camera.fov = verticalFieldOfView(aspect, {
+      minVerticalDeg: MIN_VERTICAL_DEG,
+      minHorizontalDeg: MIN_HORIZONTAL_DEG,
+    });
+    camera.updateProjectionMatrix();
+  }, [getState, aspect]);
+  return null;
+}

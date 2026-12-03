@@ -1,5 +1,6 @@
 import { OrbitControls } from "@react-three/drei";
 import { TOWN_RADIUS_M } from "../layout/townDimensions";
+import { FieldOfViewFit } from "./FieldOfViewFit";
 import { Landscape } from "./landscape/Landscape";
 import { Lighting } from "./Lighting";
 import { SkyDome } from "./SkyDome";
@@ -13,6 +14,7 @@ export function LayoutScene() {
     <>
       <SkyDome horizonColour={HAZE_COLOUR} />
       <fog attach="fog" args={[HAZE_COLOUR, 2500, 10_000]} />
+      <FieldOfViewFit />
       <Lighting />
       <Landscape />
       <Town />
