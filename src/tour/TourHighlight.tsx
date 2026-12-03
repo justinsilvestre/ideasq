@@ -1,37 +1,37 @@
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Group, LineSegments, Mesh } from "three";
+import type { Group, Mesh } from "three";
 import {
-  BoxGeometry,
   Color,
-  EdgesGeometry,
-  LineBasicMaterial,
   MeshBasicMaterial,
   NotEqualStencilFunc,
   PlaneGeometry,
   ReplaceStencilOp,
   ShaderMaterial,
+  SphereGeometry,
 } from "three";
 import type { Footprint } from "./Footprint";
 
 const VEIL_COLOUR = "#dbe4ec";
 const VEIL_OPACITY = 0.45;
-const OUTLINE_COLOUR = "#f59e0b";
 const FADE_SECONDS = 0.4;
 
 /** The stencil value marking pixels where a featured building shows through the veil. */
 const FEATURED = 1;
 
-/** Draw order after the opaque and ordinary transparent scene: mask, then veil, then outline. */
+/** Draw order after the opaque and ordinary transparent scene: the mask, then the veil. */
 const MASK_ORDER = 1000;
 const VEIL_ORDER = 1001;
-const OUTLINE_ORDER = 1002;
 
-/** How far the mask boxes sink below the ground, so that their bases do not flicker against it. */
+/** How far the domes sink below the ground, so that their rims do not flicker against it. */
 const SINK_M = 1;
 
+/** How much taller a dome is than the building beneath it, so that it clears the roof's corners. */
+const DOME_HEIGHT_PER_BUILDING_HEIGHT = 1.5;
+
 /**
- * Highlights the buildings standing on the given footprints, outlining them and veiling the rest of the scene.
+ * Highlights the buildings standing on the given footprints by veiling the rest of the scene,
+ * leaving a clear dome over each building.
  * The renderer must have a stencil buffer.
  */
 export function TourHighlight({
@@ -47,9 +47,6 @@ export function TourHighlight({
 
   const groupRef = useRef<Group>(null);
   const veilRef = useRef<Mesh<PlaneGeometry, ShaderMaterial>>(null);
-  // The outlines share one material, so setting the first one's opacity fades them all.
-  const outlineRef =
-    useRef<LineSegments<EdgesGeometry, LineBasicMaterial>>(null);
   const fade = useRef(0);
   useFrame((_, delta) => {
     const target = footprints.length > 0 ? 1 : 0;
@@ -57,7 +54,6 @@ export function TourHighlight({
     fade.current = Math.min(Math.max(fade.current + step, 0), 1);
     const veilOpacity = veilRef.current?.material.uniforms.opacity;
     if (veilOpacity) veilOpacity.value = fade.current * VEIL_OPACITY;
-    if (outlineRef.current) outlineRef.current.material.opacity = fade.current;
     if (groupRef.current) groupRef.current.visible = fade.current > 0;
   });
 
@@ -66,30 +62,15 @@ export function TourHighlight({
   return (
     <group ref={groupRef} visible={false}>
       {shown.map((footprint, index) => (
-        <group
+        <mesh
           key={index}
           position={[footprint.x, -SINK_M, footprint.z]}
-          rotation={[0, footprint.rotation, 0]}
-          scale={[
-            footprint.width + 2 * pad,
-            footprint.height + pad + SINK_M,
-            footprint.depth + 2 * pad,
-          ]}
-        >
-          <mesh
-            geometry={resources.box}
-            material={resources.mask}
-            renderOrder={MASK_ORDER}
-            dispose={null}
-          />
-          <lineSegments
-            ref={index === 0 ? outlineRef : undefined}
-            geometry={resources.edges}
-            material={resources.outline}
-            renderOrder={OUTLINE_ORDER}
-            dispose={null}
-          />
-        </group>
+          scale={domeScale(footprint, pad)}
+          geometry={resources.dome}
+          material={resources.mask}
+          renderOrder={MASK_ORDER}
+          dispose={null}
+        />
       ))}
       <mesh
         ref={veilRef}
@@ -121,11 +102,17 @@ function paddingFor(footprints: readonly Footprint[]) {
   return Math.min(Math.max(spread * 0.03, 3), 14);
 }
 
+/** Returns the radii of a dome that covers the footprint's building with `pad` metres to spare around it. */
+function domeScale(footprint: Footprint, pad: number) {
+  const radius = Math.hypot(footprint.width, footprint.depth) / 2 + pad;
+  const height =
+    (footprint.height + pad) * DOME_HEIGHT_PER_BUILDING_HEIGHT + SINK_M;
+  return [radius, height, radius] as const;
+}
+
 function createResources() {
-  const box = new BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
   return {
-    box,
-    edges: new EdgesGeometry(box),
+    dome: new SphereGeometry(1, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2),
     screen: new PlaneGeometry(2, 2),
     mask: new MeshBasicMaterial({
       colorWrite: false,
@@ -136,12 +123,6 @@ function createResources() {
       stencilZPass: ReplaceStencilOp,
     }),
     veil: veilMaterial(),
-    outline: new LineBasicMaterial({
-      color: OUTLINE_COLOUR,
-      transparent: true,
-      depthTest: false,
-      depthWrite: false,
-    }),
   };
 }
 
