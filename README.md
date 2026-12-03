@@ -46,6 +46,7 @@ Goods reach residents through a central warehouse and transport depot, and a dis
 - **`docs/`**: the research program, findings, and layout plan. These documents describe the current state of the plan; the site follows them.
 - **`src/`**: the website, built with React and [React Three Fiber](https://r3f.docs.pmnd.rs/).
   - **`src/layout/`**: the town's dimensions and the pure functions that derive geometry from them.
+  - **`src/measurement/`**: pure functions that measure the layout, such as its land shares and the capacities of its buildings. Their tests compare each figure with the plan's.
   - **`src/scene/`**: the 3D scene components.
 - **`e2e/`**: end-to-end tests run with Playwright.
 - **`.github/workflows/ci.yml`**: checks every pull request and deploys `main` to GitHub Pages.

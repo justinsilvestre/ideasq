@@ -16,6 +16,7 @@ The settlement is **one compact town** on the flat ground where forested mountai
 - **About 70 ha of built area** for 10,000 people, at about 135–150 people per hectare [26][30] **(calc.)**. That is roughly a circle **470 m in radius**.
 - **Every home is within about 10 minutes' walk of the central square**, even at older adults' walking pace of 0.8 m/s [28] **(calc.)**.
 - **At least 30% of the land is streets and paths, and 15–20% is open public space** [26]. That is at least 21 ha of streets and 10–14 ha of public space **(calc.)**.
+  - **The car-free greenways and the ring boulevard count as streets**, since they carry the town's walking routes and its tram. Counted this way, streets and paths take about 31% of the land and open public space about 19% **(calc.)**. Counting only paved land, streets would take about 15% and open space about 35%.
 - **Paths are at least 1,800 mm wide, and ramps are no steeper than 1:20** [52], so every route works for older and disabled residents.
 - **Every house group's courtyard is a homegarden** (agriculture group): a dense plot of fruit trees, bananas, vegetables and herbs in two to five layers, which in Java can supply a large share of a household's food [60]. Chickens and ducks may range in it (agriculture group).
 - **Rieselfeld in Freiburg** is the closest real-world comparison: 10,000–11,000 residents on 70 ha [31].
@@ -49,7 +50,7 @@ The central square holds the buildings everyone shares:
 
 Around the square, within a few minutes' walk of it:
 
-- **The school**, for about 1,030 pupils aged 6–15 [3] **(calc.)**, with 100 teachers (education group). That is about 10 pupils per teacher, fewer than the EU's 13.3 in primary and 11.7 in lower secondary [12] **(calc.)**. Its site could take up to about 5 ha at English guidance rates [21] **(calc.)**. We give it about 1.8 ha, including a full-size playing field that doubles as public open space **(calc.)**.
+- **The school**, for about 1,030 pupils aged 6–15 [3] **(calc.)**, with 100 teachers (education group). That is about 10 pupils per teacher, fewer than the EU's 13.3 in primary and 11.7 in lower secondary [12] **(calc.)**. Its site could take up to about 5 ha at English guidance rates [21] **(calc.)**. We give it about 1.5 ha between the two avenues on either side of it **(calc.)**. This includes a full-size playing field that doubles as public open space.
 - **The kindergarten**, for about 520 children aged 0–5 [3] **(calc.)**, with 45 caretakers (education group). It needs about 1,500 m² of indoor play space and about 3,100 m² outdoors [21][32][33] **(calc.)**.
 - **The hospital**, with about 51 beds at the EU rate [8] **(calc.)** on a main lane wide enough for emergency vehicles. It has its own pharmacy for its wards and for prescriptions at night.
 - **The hospice**, beside the hospital, with its own garden, so that it shares staff and stays easy for families to visit (healthcare group).
