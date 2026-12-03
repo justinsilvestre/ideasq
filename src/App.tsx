@@ -12,7 +12,7 @@ export function App() {
       <Canvas
         aria-label="3D view of the settlement layout"
         // A view from above the lake, looking north over the town toward the terraced mountains.
-        camera={{ position: [250, 650, 1250], fov: 45, near: 1, far: 50_000 }}
+        camera={{ position: [250, 720, 1400], fov: 45, near: 1, far: 50_000 }}
         shadows
         // The tour's highlight masks its featured buildings in the stencil buffer.
         gl={{ stencil: true }}
