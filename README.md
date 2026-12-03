@@ -20,6 +20,13 @@ We will have community kitchens as meeting places, where people can be served en
 
 There will be hospitals and hospices for those who need specialized care. Every building of a certain size will also have a small clinic.
 
+## Input from the education group
+
+There will be two buildings for youth education:
+
+- kindergartens, for ages 0-5. 45 caretakers will be employed there.
+- schools, for ages 6-15. 100 teachers will be employed there.
+
 ## Repository structure
 
 - **`docs/`**: the research program, findings, and layout plan. These documents describe the current state of the plan; the site follows them.
