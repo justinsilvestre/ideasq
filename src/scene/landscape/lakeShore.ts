@@ -1,3 +1,4 @@
+import { memoizeByNumber } from "../../memoizeByNumber";
 import { SHORE_Z } from "../../layout/siteGeography";
 import {
   DELTA_REED_X_RANGES,
@@ -44,14 +45,14 @@ const REEDY_OFFSET_M = [20, 105] as const;
  * In front of the town it keeps 50 m from the town's edge, rounding out under the southern spaceships and around the river's delta;
  * elsewhere it wanders north into bays and south around headlands.
  */
-export function lakeShoreZAt(x: number) {
+export const lakeShoreZAt = memoizeByNumber((x: number) => {
   const wildness = wildnessAt(x);
   const ripple = sumOfSines(RIPPLE_TERMS, x);
   return (
     (1 - wildness) * plannedShoreZAt(x, ripple) +
     wildness * (SHORE_Z + broadWanderAt(x) + ripple)
   );
-}
+});
 
 /** Returns how wide the sand beach is landward of the shore: full width in front of the town and in bays, none on headlands or across the river's mouth. */
 export function lakeBeachWidthAt(x: number) {

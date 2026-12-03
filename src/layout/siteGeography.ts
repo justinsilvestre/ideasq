@@ -1,3 +1,4 @@
+import { memoizeByNumber } from "../memoizeByNumber";
 /**
  * The land around the town, in metres, with the town centre at the origin.
  * The lake lies to the south, the mountains to the north, and the river flows south past the town's east side.
@@ -112,7 +113,7 @@ export function unterracedHeightAt(x: number, z: number) {
  * Returns where the mountains begin at a given distance east: on the planned line behind the town, and further north elsewhere.
  * The foot curves round the toe of each spur and back into each gully, within broader bays.
  */
-export function mountainFootZAt(x: number) {
+export const mountainFootZAt = memoizeByNumber((x: number) => {
   const bay =
     0.5 + 0.3 * Math.sin(x / 380 + 0.7) + 0.2 * Math.sin(x / 170 + 2.1);
   const gullyBay = (1 - spurAt(x, MOUNTAIN_FOOT_Z)) / 2;
@@ -120,7 +121,7 @@ export function mountainFootZAt(x: number) {
   return (
     MOUNTAIN_FOOT_Z - (FOOT_BAY_M * bay + FOOT_GULLY_BAY_M * gullyBay) * hold
   );
-}
+});
 
 /**
  * Returns how far a spur (positive) or gully (negative) runs down the mountainside at a point, between -1 and 1.
