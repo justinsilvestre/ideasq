@@ -1,10 +1,19 @@
 import type { TourStop } from "./tourStops";
 
-/** Shows the current stop's title, amount in town, the governance group's comment and the measured figures. */
-export function TourCaption({ stop }: { stop: TourStop }) {
+/**
+ * Shows the current stop's title, amount in town, comment and measured figures.
+ * `label` names the card for screen readers.
+ */
+export function TourCaption({
+  stop,
+  label,
+}: {
+  stop: TourStop;
+  label: string;
+}) {
   return (
     <section
-      aria-label="Tour stop"
+      aria-label={label}
       aria-live="polite"
       className="pointer-events-auto absolute top-4 right-4 w-[30rem] max-w-[calc(100%-2rem)] rounded-xl bg-white/90 px-6 py-5 text-stone-900 shadow-lg backdrop-blur-sm max-sm:top-auto max-sm:right-3 max-sm:bottom-20 max-sm:left-3 max-sm:w-auto max-sm:px-4 max-sm:py-3"
     >

@@ -1,4 +1,10 @@
-import { EXPLORE_HASH, hashOfStop, OVERVIEW_ID } from "../tour/tourHash";
+import type { RouteId } from "../tour/tourHash";
+import {
+  EXPLORE_HASH,
+  hashOfStop,
+  OVERVIEW_ID,
+  viewIdOf,
+} from "../tour/tourHash";
 
 /** The view id of free exploration, which sits beside the tour stops' ids. */
 export const EXPLORE_VIEW_ID = "explore";
@@ -9,11 +15,12 @@ export const NEIGHBOURHOOD_VIEW_ID = "neighbourhood";
 const NEIGHBOURHOOD_PAGE = "neighbourhood-slice.html";
 
 /**
- * Lists every view of the site in the order the menu shows them, marking the one at `currentViewId`.
+ * Lists every view of the site in the order the menu shows them: the governance tour's stops, the places to explore, and the other ways of exploring.
+ * Marks the one at `currentViewId`.
  * `base` is the path from the current page to the settlement's page: empty on that page itself, `./` elsewhere.
  */
 export function viewMenuSections(
-  stops: readonly { id: string; title: string }[],
+  routes: Record<RouteId, { stops: readonly { id: string; title: string }[] }>,
   currentViewId: string,
   base: string,
 ) {
@@ -26,10 +33,20 @@ export function viewMenuSections(
   return [
     {
       title: "Tour of the governance buildings",
-      entries: stops.map((stop) =>
+      entries: routes.tour.stops.map((stop) =>
         stop.id === OVERVIEW_ID
           ? entry(stop.id, "Overview of the settlement", base || "#")
-          : entry(stop.id, stop.title, base + hashOfStop(stop.id)),
+          : entry(stop.id, stop.title, base + hashOfStop("tour", stop.id)),
+      ),
+    },
+    {
+      title: "Places in the settlement",
+      entries: routes.places.stops.map((stop) =>
+        entry(
+          viewIdOf("places", stop.id),
+          stop.title,
+          base + hashOfStop("places", stop.id),
+        ),
       ),
     },
     {

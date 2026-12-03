@@ -106,4 +106,12 @@ test.describe("the site on a phone", () => {
       ).toHaveCount(0);
     });
   });
+
+  test("steps to the next place with a tap", async ({ page }) => {
+    await page.goto("/#places/central-square");
+    await page.getByRole("button", { name: "Next place" }).tap();
+    await expect(
+      page.getByRole("region", { name: "Place" }).getByRole("heading"),
+    ).toHaveText("The House of Spirits");
+  });
 });

@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
+import type { RouteId } from "./tourHash";
 import { tourReducer } from "./tourReducer";
 
 const IDS = ["overview", "court", "police"];
 
-function atStop(index: number) {
-  return { index, isExploring: false };
+const PLACE_IDS = ["square", "school", "lake"];
+
+function atStop(index: number, route: RouteId = "tour") {
+  return { route, index, isExploring: false };
 }
 
-const EXPLORING = { index: 0, isExploring: true };
+const EXPLORING = { route: "tour" as RouteId, index: 0, isExploring: true };
 
 describe("tourReducer", () => {
   describe("when moving on", () => {
@@ -41,22 +44,56 @@ describe("tourReducer", () => {
   describe("when jumping to a stop by id", () => {
     it("shows that stop", () => {
       expect(
-        tourReducer(atStop(0), { type: "show", id: "police", ids: IDS }),
+        tourReducer(atStop(0), {
+          type: "show",
+          route: "tour",
+          id: "police",
+          ids: IDS,
+        }),
       ).toEqual(atStop(2));
     });
 
     it("keeps the current stop when the id is unknown", () => {
       const state = atStop(1);
-      expect(tourReducer(state, { type: "show", id: "zoo", ids: IDS })).toBe(
-        state,
-      );
+      expect(
+        tourReducer(state, {
+          type: "show",
+          route: "tour",
+          id: "zoo",
+          ids: IDS,
+        }),
+      ).toBe(state);
     });
 
     it("keeps the same state object when the stop is already shown", () => {
       const state = atStop(1);
-      expect(tourReducer(state, { type: "show", id: "court", ids: IDS })).toBe(
-        state,
-      );
+      expect(
+        tourReducer(state, {
+          type: "show",
+          route: "tour",
+          id: "court",
+          ids: IDS,
+        }),
+      ).toBe(state);
+    });
+  });
+
+  describe("when jumping to a place on another route", () => {
+    it("shows that place", () => {
+      expect(
+        tourReducer(atStop(2), {
+          type: "show",
+          route: "places",
+          id: "school",
+          ids: PLACE_IDS,
+        }),
+      ).toEqual(atStop(1, "places"));
+    });
+
+    it("then moves on along that route", () => {
+      expect(
+        tourReducer(atStop(1, "places"), { type: "next", ids: PLACE_IDS }),
+      ).toEqual(atStop(2, "places"));
     });
   });
 
@@ -79,7 +116,12 @@ describe("tourReducer", () => {
 
     it("rejoins the tour at the overview when it is chosen", () => {
       expect(
-        tourReducer(EXPLORING, { type: "show", id: "overview", ids: IDS }),
+        tourReducer(EXPLORING, {
+          type: "show",
+          route: "tour",
+          id: "overview",
+          ids: IDS,
+        }),
       ).toEqual(atStop(0));
     });
   });

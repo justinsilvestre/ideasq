@@ -1,10 +1,10 @@
 import clsx from "clsx";
 import { useEffect, useId, useRef, useState } from "react";
-import { TOUR_STOPS } from "../tour/tourStops";
+import { ROUTES } from "../tour/tourRoutes";
 import { viewMenuSections } from "./viewMenuSections";
 
 /**
- * A button that opens a list of every view of the site: the tour's stops, free exploration and the neighbourhood page.
+ * A button that opens a list of every view of the site: the tour's stops, the places to explore, free exploration and the neighbourhood page.
  * The list closes when a view is chosen, when the view changes by other means,
  * when the button is pressed again, on Escape, or on a tap or click anywhere else.
  * `base` is the path from this page to the settlement's page.
@@ -51,7 +51,7 @@ export function ViewMenu({
               : "top-16 left-3 max-h-[calc(100dvh-5rem)]",
           )}
         >
-          {viewMenuSections(TOUR_STOPS, currentViewId, base).map((section) => (
+          {viewMenuSections(ROUTES, currentViewId, base).map((section) => (
             <section key={section.title} className="py-1">
               <h2 className="px-4 pt-1 pb-1 text-xs font-semibold tracking-wide text-stone-500 uppercase">
                 {section.title}

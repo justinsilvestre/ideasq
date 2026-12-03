@@ -111,7 +111,7 @@ export const EXPLORE_PLACES = [
     title: "The shore park and lake walk",
     comment:
       "Public open space along the lake, reached from the square by the lake walk, which ends in a pier.",
-    footprints: [area(-50, SHORE_Z - 40, 500, 160)],
+    footprints: [area(0, SHORE_Z - 30, 280, 120)],
   },
   {
     id: "warehouse-yard",

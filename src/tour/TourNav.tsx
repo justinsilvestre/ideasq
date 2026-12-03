@@ -6,6 +6,7 @@ import { ViewMenu } from "../viewMenu/ViewMenu";
  * While the viewer explores freely, only the reset button and the menu are shown.
  */
 export function TourNav({
+  stopNoun,
   index,
   count,
   viewId,
@@ -14,6 +15,7 @@ export function TourNav({
   onNext,
   onResetView,
 }: {
+  stopNoun: string;
   index: number;
   count: number;
   viewId: string;
@@ -30,7 +32,7 @@ export function TourNav({
       {!isExploring && (
         <>
           <NavButton
-            label="Previous stop"
+            label={`Previous ${stopNoun}`}
             disabled={index === 0}
             onClick={onPrevious}
           >
@@ -40,7 +42,7 @@ export function TourNav({
             {index + 1} / {count}
           </span>
           <NavButton
-            label="Next stop"
+            label={`Next ${stopNoun}`}
             disabled={index === count - 1}
             onClick={onNext}
           >

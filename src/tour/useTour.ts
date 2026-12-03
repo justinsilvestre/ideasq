@@ -1,33 +1,34 @@
 import { useCallback, useEffect, useReducer } from "react";
 import { EXPLORE_VIEW_ID } from "../viewMenu/viewMenuSections";
+import type { RouteId } from "./tourHash";
 import {
   EXPLORE_HASH,
   hashOfStop,
   isExploreHash,
-  stopIdInHash,
+  stopInHash,
+  viewIdOf,
 } from "./tourHash";
 import type { TourAction, TourState } from "./tourReducer";
 import { tourReducer } from "./tourReducer";
-import type { TourStop } from "./tourStops";
-import { TOUR_STOPS } from "./tourStops";
-
-const IDS = TOUR_STOPS.map((stop) => stop.id);
+import { ROUTES, stopIdsOf } from "./tourRoutes";
 
 /** Keys that move the tour on or back. Presentation clickers send PageDown and PageUp. */
 const NEXT_KEYS = ["ArrowRight", "PageDown"];
 const PREVIOUS_KEYS = ["ArrowLeft", "PageUp"];
 
 /**
- * Keeps track of the tour's current stop, or whether the viewer is exploring freely instead,
+ * Keeps track of the current route and stop, either on the governance tour or among the places to explore,
+ * or whether the viewer is exploring freely instead,
  * moves between stops on the arrow and page keys, and keeps the view in the URL hash so that links open it and the browser's back button returns to the previous one.
  */
 export function useTour() {
   const [state, dispatch] = useReducer(tourReducer, undefined, stateFromHash);
-  const stop = stopAt(state.index);
-  const next = useCallback(() => dispatch({ type: "next", ids: IDS }), []);
+  const stop = stopAt(state.route, state.index);
+  const ids = stopIdsOf(state.route);
+  const next = useCallback(() => dispatch({ type: "next", ids }), [ids]);
   const previous = useCallback(
-    () => dispatch({ type: "previous", ids: IDS }),
-    [],
+    () => dispatch({ type: "previous", ids }),
+    [ids],
   );
 
   useEffect(() => {
@@ -43,13 +44,17 @@ export function useTour() {
     };
   }, []);
 
-  const viewId = state.isExploring ? EXPLORE_VIEW_ID : stop.id;
+  const viewId = state.isExploring
+    ? EXPLORE_VIEW_ID
+    : viewIdOf(state.route, stop.id);
+  const hash = state.isExploring
+    ? EXPLORE_HASH
+    : hashOfStop(state.route, stop.id);
   useEffect(() => {
     if (viewIdInHash(window.location.hash) === viewId) return;
-    const hash = viewId === EXPLORE_VIEW_ID ? EXPLORE_HASH : hashOfStop(viewId);
     const { pathname, search } = window.location;
     window.history.pushState(null, "", hash || pathname + search);
-  }, [viewId]);
+  }, [viewId, hash]);
 
   useEffect(() => {
     const moveOnKey = (event: KeyboardEvent) => {
@@ -69,8 +74,9 @@ export function useTour() {
 
   return {
     stop,
+    route: state.route,
     index: state.index,
-    count: IDS.length,
+    count: ids.length,
     isExploring: state.isExploring,
     viewId,
     next,
@@ -78,27 +84,29 @@ export function useTour() {
   };
 }
 
-function stopAt(index: number): TourStop {
-  const stop = TOUR_STOPS[index];
-  if (!stop) throw new Error(`The tour has no stop ${index}`);
+function stopAt(route: RouteId, index: number) {
+  const stop = ROUTES[route].stops[index];
+  if (!stop) throw new Error(`The ${route} route has no stop ${index}`);
   return stop;
 }
 
 function stateFromHash(): TourState {
-  const start = { index: 0, isExploring: false };
+  const start = { route: "tour" as RouteId, index: 0, isExploring: false };
   const action = actionForHash(window.location.hash);
   return action ? tourReducer(start, action) : start;
 }
 
 function viewIdInHash(hash: string) {
-  return isExploreHash(hash) ? EXPLORE_VIEW_ID : stopIdInHash(hash);
+  if (isExploreHash(hash)) return EXPLORE_VIEW_ID;
+  const stop = stopInHash(hash);
+  return stop && viewIdOf(stop.route, stop.id);
 }
 
 /** Returns the action that shows the view named in a URL hash, if the hash names one. */
 function actionForHash(hash: string): TourAction | undefined {
   if (isExploreHash(hash)) return { type: "explore" };
-  const id = stopIdInHash(hash);
-  return id === undefined ? undefined : { type: "show", id, ids: IDS };
+  const stop = stopInHash(hash);
+  return stop && { type: "show", ...stop, ids: stopIdsOf(stop.route) };
 }
 
 /** Tells whether a key press belongs to a text field or a shortcut, rather than to the tour. */
