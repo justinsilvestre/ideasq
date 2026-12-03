@@ -2,6 +2,8 @@
 
 The governance tour presents the buildings that the governance group needs in town, one at a time, during a talk. It opens on the overview of the whole settlement. After that it has one stop for each building in the group's tables, in this order: the distribution centres, the administration, the central storage, the vehicle workshop, the specialist stores, the court, the parliament and the police department.
 
+The distribution centres and the specialist stores stand at several places around the town. Each of them has two stops: a **wide view** that shows where all of them stand, followed by a **close-up** of the nearest one.
+
 ## Moving through the tour
 
 A presenter giving the talk,
@@ -29,10 +31,16 @@ A viewer,
 
 - when the tour moves to a building's stop,
   - [x] sees the camera glide smoothly from where it was to a view of that building.
-  - [x] sees the featured building, or every one of them where the town has several, under a clear dome, with the rest of the scene gently veiled.
-- when the tour moves back to the overview,
+  - [x] sees everything but the featured building, or every one of them where the town has several, darken, while the featured buildings keep their normal brightness.
+  - [x] sees the darkening fade out as the camera leaves one stop and fade back in as it arrives at the next.
+- when the stop is a wide view of buildings spread across the town,
+  - [x] sees the whole town, with every one of the buildings standing out from the darkened rest.
+- when the stop is a close-up,
+  - [x] sees the nearest of the buildings close enough to make out its details.
+  - [x] finds the others still standing out when they turn or zoom out the view.
+- when the tour moves back to the overview, or they choose to explore freely,
   - [x] sees the camera glide back to the opening view.
-  - [x] sees the whole settlement without any veil.
+  - [x] sees the whole settlement without any darkening.
 - when the camera has finished gliding,
   - [x] can orbit and zoom freely again.
 
@@ -73,9 +81,9 @@ A viewer at a building's stop,
   - [x] sees a long hall with roller doors, a platform where it loads onto the tram, and its office joined to it by a covered link.
 - when the stop is the vehicle workshop,
   - [x] sees a hall under a sawtooth roof, with tall bay doors and the tram siding entering its west end.
-- when the stop is the specialist stores,
+- when the stop is the close-up of a specialist store,
   - [x] sees shopfronts under striped awnings, each beside a small repair workshop with a roller door.
-- when the stop is the distribution centres,
+- when the stop is the close-up of a distribution centre,
   - [x] sees each one marked by a glazed lantern on its roof, with a veranda over market stalls toward the tram stop.
 
 ## Linking to a stop
@@ -99,6 +107,8 @@ Links to the site's other views are described with the [view menu](view-menu.md)
 
 - [x] The caption's title and comment are large enough to read on a projector.
 - [x] Pressing the tour's keys never scrolls the page or triggers the browser's own shortcuts.
+- [x] The darkening follows the exact outline of the featured buildings, whatever their shape and however many there are, and leaves their neighbours dark.
+- [x] The labels, caption and controls stay at full brightness above the darkening.
 - [x] Keys pressed while typing in a text field, or together with Ctrl, Alt or Cmd, do not move the tour.
 - [ ] Each stop's camera view shows the whole of the featured buildings, unobstructed by taller neighbours.
 
@@ -107,7 +117,9 @@ Links to the site's other views are described with the [view menu](view-menu.md)
 - [x] Each kind of building, with all its details, is drawn in one draw call, so the detail costs phones little.
 - [x] The buttons are large enough to tap.
 - [x] On a narrow screen, the caption sits above the controls at the bottom of the screen.
-- [x] Viewers who ask their device for reduced motion jump to each stop instead of gliding.
+- [x] Viewers who ask their device for reduced motion jump to each stop instead of gliding, and see the darkening switch at once instead of fading.
+- [x] The darkening costs phones one extra draw call for each kind of featured building and one screen-wide layer, with no extra pass over the scene.
+- [x] On a phone held upright, the wide views show every one of the featured buildings.
 
 ### Data
 
