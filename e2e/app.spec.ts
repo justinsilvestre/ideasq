@@ -20,4 +20,17 @@ test.describe("the layout site", () => {
     await page.locator("canvas").waitFor();
     expect(errors).toEqual([]);
   });
+
+  test.describe("in the opening view", () => {
+    test("names the town's large parts", async ({ page }) => {
+      await page.goto("/");
+      await expect(page.getByText("Ten neighbourhoods")).toBeVisible();
+    });
+
+    test("leaves single buildings unnamed", async ({ page }) => {
+      await page.goto("/");
+      await page.getByText("Ten neighbourhoods").waitFor();
+      await expect(page.getByText("Hospice")).toHaveCount(0);
+    });
+  });
 });

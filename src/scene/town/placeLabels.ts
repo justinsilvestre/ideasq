@@ -1,4 +1,5 @@
 import { NEIGHBOURHOODS, plotsOfUse } from "../../layout/neighbourhoodSites";
+import { SECTOR_ANGLE } from "../../layout/sectorPlots";
 import { PARLIAMENT_SITE } from "../../layout/parliamentPlan";
 import { pointAtAngle } from "../../layout/polarPlacement";
 import { RING_BOULEVARD } from "../../layout/ringBoulevard";
@@ -45,8 +46,16 @@ const CIVIC_NAMES: Partial<Record<CivicUse, string>> = {
 const BOULEVARD_RADIUS_M =
   (RING_BOULEVARD.innerRadius + RING_BOULEVARD.outerRadius) / 2;
 
-const WEST = Math.PI;
+const NEIGHBOURHOOD_MARKER_RADIUS_M = 400;
+
 const SOUTH = Math.PI / 2;
+
+/** Returns the direction of the boundary between a neighbourhood and the one numbered before it, so that a label there clears both numbers. */
+const boundaryAngle = (sector: number) =>
+  (NEIGHBOURHOODS[sector]?.bisector ?? 0) - SECTOR_ANGLE / 2;
+
+/** A point on the forested slopes above the terraces, west of the river valley. */
+const FOREST_LABEL_SITE = { x: -1000, z: -1500 };
 
 /** The neighbourhood whose centre is named: the one south-west of the square, facing the default camera. */
 const LABELLED_NEIGHBOURHOOD = NEIGHBOURHOODS[2] ?? { bisector: 0 };
@@ -95,28 +104,52 @@ export const DETAIL_LABELS: Label[] = [
 ];
 
 /** Names that give way to the detailed ones when the camera comes close. */
-export const DISTANT_LABELS: Label[] = [
+export const STAND_IN_LABELS: Label[] = [
   { name: "Central square", x: 0, z: 0, y: 44 },
 ];
 
-/** Names that are always shown. */
-export const OVERVIEW_LABELS: Label[] = [
-  {
-    name: "Ring boulevard and tram",
-    ...pointAtAngle(WEST, BOULEVARD_RADIUS_M),
-    y: 16,
-  },
+/** Single landmarks, named once the camera is over the town. */
+export const PLACE_LABELS: Label[] = [
   { name: "Lake walk", ...pointAtAngle(SOUTH, 405), y: 10 },
   { name: "Spaceship", ...(SPACESHIP_SITES[2] ?? { x: 0, z: 0 }), y: 80 },
   { name: "Warehouse, depot and workshop", ...DISTRIBUTION_YARD_SITE, y: 30 },
+];
+
+/** Where each of the ten neighbourhoods is numbered, between the ring boulevard and the town's edge. */
+export const NEIGHBOURHOOD_MARKERS: Label[] = NEIGHBOURHOODS.map(
+  ({ sector, bisector }) => ({
+    name: String(sector + 1),
+    ...pointAtAngle(bisector, NEIGHBOURHOOD_MARKER_RADIUS_M),
+    y: 14,
+  }),
+);
+
+/** The large parts of the town and its land, named from any distance. */
+export const STRUCTURE_LABELS: Label[] = [
+  {
+    name: "Ring boulevard and tram",
+    ...pointAtAngle(boundaryAngle(4), BOULEVARD_RADIUS_M),
+    y: 16,
+  },
+  {
+    name: "Ten neighbourhoods",
+    ...pointAtAngle(boundaryAngle(1), NEIGHBOURHOOD_MARKER_RADIUS_M),
+    y: 30,
+  },
   { name: "Shore park", x: -190, z: shoreWalkZAt(-190) - 20, y: 6 },
-  { name: "Lake", x: -200, z: SHORE_Z + 250 },
+  { name: "Lake", x: -450, z: SHORE_Z + 150 },
   { name: "River", x: riverXAt(-300), z: -300 },
-  { name: "Buffalo pasture", x: 900, z: 330 },
+  { name: "Buffalo pasture", x: 800, z: 380 },
   {
     name: "Rice terraces",
     x: -500,
     z: MOUNTAIN_FOOT_Z - 220,
     y: unterracedHeightAt(-500, MOUNTAIN_FOOT_Z - 220) + 25,
+  },
+  {
+    name: "Forest",
+    x: FOREST_LABEL_SITE.x,
+    z: FOREST_LABEL_SITE.z,
+    y: unterracedHeightAt(FOREST_LABEL_SITE.x, FOREST_LABEL_SITE.z) + 40,
   },
 ];
