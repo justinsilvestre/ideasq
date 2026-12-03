@@ -2,7 +2,7 @@ import { ModelHtml } from "../../scene/ModelHtml";
 
 /**
  * Shows small, quiet text at a point in the model, such as a place name.
- * It sits beneath the reasoning layer's markers and labels and never catches the pointer.
+ * It never catches the pointer.
  */
 export function GroundNote({
   position,

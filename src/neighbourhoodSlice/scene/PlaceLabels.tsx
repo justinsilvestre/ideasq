@@ -32,7 +32,6 @@ const PLACES = [
 
 /**
  * Names the neighbourhood centre's places and the common houses, near the ground beside each.
- * Each label keeps clear of the reasoning layer's dimension lines, which run along buildings' south and east edges.
  */
 export function PlaceLabels() {
   return PLACES.map((place, index) => (

@@ -1,16 +1,11 @@
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import type { ComponentRef } from "react";
-import { useCallback, useReducer, useRef, useState } from "react";
-import { ReasoningOverlay } from "./reasoning/ReasoningOverlay";
-import { ReasoningPanel } from "./reasoning/ReasoningPanel";
-import type { SelectionHandlers } from "./reasoning/selection";
-import { NO_SELECTION, selectionReducer } from "./reasoning/selection";
+import { useCallback, useRef } from "react";
 import { residentsHoused } from "./layout/residentsHoused";
 import { SliceScene } from "./scene/SliceScene";
 import { HOUSE_GROUP_PLAN } from "../layout/houseGroupPlan";
 import { TownLocator } from "./TownLocator";
-import { useSelectionClearing } from "./useSelectionClearing";
 import { ViewControls } from "./ViewControls";
 import { ViewMenu } from "../viewMenu/ViewMenu";
 import { NEIGHBOURHOOD_VIEW_ID } from "../viewMenu/viewMenuSections";
@@ -39,17 +34,8 @@ const CLUSTER_HOUSE_COUNT = HOUSE_GROUP_PLAN.filter(
   (building) => building.use === "home",
 ).length;
 
-/** Shows a slice of one neighbourhood, with an optional layer explaining the basis for its dimensions. */
+/** Shows a slice of one neighbourhood up close. */
 export function NeighbourhoodSlicePage() {
-  const [isReasoningShown, setIsReasoningShown] = useState(true);
-  const [selection, dispatch] = useReducer(selectionReducer, NO_SELECTION);
-  const handlers = {
-    onPreview: (id) => dispatch({ type: "preview", id }),
-    onTogglePin: (id) => dispatch({ type: "togglePin", id }),
-  } satisfies SelectionHandlers;
-  const clearSelection = useCallback(() => dispatch({ type: "clear" }), []);
-  const { onPointerDown, onPointerMissed } =
-    useSelectionClearing(clearSelection);
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
   // The controls only learn their target after construction, so the default view is saved once they mount.
   const attachControls = useCallback(
@@ -59,16 +45,11 @@ export function NeighbourhoodSlicePage() {
     },
     [],
   );
-  const toggleReasoning = () => {
-    setIsReasoningShown((isShown) => !isShown);
-    clearSelection();
-  };
   return (
     <main className="flex h-full flex-col md:flex-row">
-      <div className="relative min-h-0 flex-1" onPointerDown={onPointerDown}>
+      <div className="relative min-h-0 flex-1">
         <Canvas
           shadows
-          onPointerMissed={onPointerMissed}
           camera={{
             position: initialCameraPosition(),
             fov: DEFAULT_CAMERA.fov,
@@ -77,9 +58,6 @@ export function NeighbourhoodSlicePage() {
           }}
         >
           <SliceScene />
-          {isReasoningShown && (
-            <ReasoningOverlay selection={selection} {...handlers} />
-          )}
           <OrbitControls
             ref={attachControls}
             target={DEFAULT_CAMERA.target}
@@ -114,14 +92,6 @@ export function NeighbourhoodSlicePage() {
               and distribution centre.
             </li>
           </ul>
-          <button
-            type="button"
-            onClick={toggleReasoning}
-            aria-pressed={isReasoningShown}
-            className="mt-2 rounded-full bg-stone-800 px-3 py-1 text-xs font-medium text-white hover:bg-stone-700"
-          >
-            {isReasoningShown ? "Hide the reasoning" : "Show the reasoning"}
-          </button>
         </div>
         <div className="absolute top-3 right-3 hidden md:block">
           <TownLocator />
@@ -130,11 +100,6 @@ export function NeighbourhoodSlicePage() {
           <ViewControls onResetView={() => controlsRef.current?.reset()} />
         </div>
       </div>
-      {isReasoningShown && (
-        <div className="flex h-[45%] shrink-0 md:h-full">
-          <ReasoningPanel selection={selection} {...handlers} />
-        </div>
-      )}
     </main>
   );
 }
