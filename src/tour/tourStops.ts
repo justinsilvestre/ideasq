@@ -18,6 +18,7 @@ import {
 } from "../layout/specialistStorePlots";
 import { TOWN_RADIUS_M } from "../layout/townDimensions";
 import type { CivicUse } from "../layout/townPlacements";
+import type { Citation } from "../sources/Citation";
 import {
   CIVIC_PLACEMENTS,
   DISTRIBUTION_YARD_PLACEMENTS,
@@ -34,6 +35,7 @@ type Figure = { label: string; value: string };
 /**
  * One stop on the tour of the governance buildings.
  * `amount` and `comment` come from the governance group's tables, and `figures` are measured from the layout.
+ * `sources` lists the research the caption's figures rest on, where they rest on any.
  * `models` names the scene's models of the featured buildings, and `footprints` gives where each building stands.
  * The overview has no `view`, and returns the camera to the site's opening view.
  */
@@ -43,6 +45,7 @@ export type TourStop = {
   amount?: string;
   comment?: string;
   figures: Figure[];
+  sources?: Citation[];
   models: string[];
   footprints: Footprint[];
   view?: CameraView;
@@ -80,6 +83,13 @@ const SPECIALIST_STORES_STOP = civicStop({
   comment:
     "Stores for hardware, furniture, tool renting and the like, each with an attached workshop for repairs.",
   uses: ["specialistStore", "storeRepairShop"],
+  sources: [
+    {
+      sourceId: 28,
+      supports:
+        "Older adults' walking pace, which sets how many stores are needed",
+    },
+  ],
   figures: [
     { label: "Stores in the plan", value: String(STORE_COUNT) },
     {
@@ -103,6 +113,10 @@ export const TOUR_STOPS = [
     comment:
       "Ten neighbourhoods of about 1,000 people around a central square, between the lake and the terraced mountains.",
     figures: [],
+    sources: [
+      { sourceId: 15, supports: "Neighbourhood size in practice" },
+      { sourceId: 19, supports: "Social group sizes" },
+    ],
     models: [],
     footprints: [],
   },

@@ -1,7 +1,8 @@
+import { SourceList } from "./SourceList";
 import type { TourStop } from "./tourStops";
 
 /**
- * Shows the current stop's title, amount in town, comment and measured figures.
+ * Shows the current stop's title, amount in town, comment, measured figures and sources.
  * `label` names the card for screen readers.
  * Given `zoom`, it offers to zoom in on one of the stop's buildings and back out.
  */
@@ -53,6 +54,7 @@ export function TourCaption({
           {zoom.isZoomedIn ? "or tap another" : "or tap one in the view"}
         </p>
       )}
+      {stop.sources && <SourceList key={stop.id} citations={stop.sources} />}
     </section>
   );
 }

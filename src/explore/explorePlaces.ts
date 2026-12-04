@@ -16,6 +16,7 @@ import {
   SPACESHIP_SITES,
 } from "../layout/townPlacements";
 import { PLACE_BOXES } from "../scene/town/placeBoxes";
+import type { Citation } from "../sources/Citation";
 import type { Footprint } from "../tour/Footprint";
 
 /** One of the places a viewer can step through while exploring the settlement on their own. */
@@ -23,6 +24,7 @@ export type ExplorePlace = {
   id: string;
   title: string;
   comment: string;
+  sources?: Citation[];
   footprints: Footprint[];
 };
 
@@ -50,6 +52,7 @@ export const EXPLORE_PLACES = [
     title: "The gathering ground",
     comment:
       "An open ground off the square's south side, large enough for all 10,000 residents to meet.",
+    sources: [{ sourceId: 37, supports: "How closely a crowd can stand" }],
     footprints: [gatheringGround()],
   },
   {
@@ -57,6 +60,7 @@ export const EXPLORE_PLACES = [
     title: "The school",
     comment:
       "For about 1,030 pupils aged 6 to 15 and their 100 teachers, with a full-size playing field that doubles as a public green.",
+    sources: [{ sourceId: 3, supports: "Number of children of each age" }],
     footprints: civicFootprints("schoolWing", "playingField"),
   },
   {
@@ -64,6 +68,10 @@ export const EXPLORE_PLACES = [
     title: "The kindergarten",
     comment:
       "For about 520 children up to the age of 5 and their 45 caretakers, with a yard to play in.",
+    sources: [
+      { sourceId: 3, supports: "Number of children of each age" },
+      { sourceId: 21, supports: "Outdoor space per child" },
+    ],
     footprints: civicFootprints("kindergarten", "kindergartenYard"),
   },
   {
@@ -71,6 +79,7 @@ export const EXPLORE_PLACES = [
     title: "The hospital and hospice",
     comment:
       "About 51 beds and a pharmacy, on a lane wide enough for ambulances. The hospice beside it has a garden of its own.",
+    sources: [{ sourceId: 8, supports: "Hospital beds per person in the EU" }],
     footprints: civicFootprints(
       "hospital",
       "hospitalForecourt",
@@ -130,6 +139,10 @@ export const EXPLORE_PLACES = [
     title: "The rice terraces",
     comment:
       "Irrigated terraces climb the mountainsides, fed by channels from the river. The farmers who share the water plan its use together. Water buffalo plough and puddle the flooded paddies before planting, and help keep up the earth banks between them.",
+    sources: [
+      { sourceId: 56, supports: "Bali's subak system of shared irrigation" },
+      { sourceId: 57, supports: "How farmers sharing water plan together" },
+    ],
     footprints: [area(-500, MOUNTAIN_FOOT_Z - 250, 700, 500)],
   },
 ] satisfies ExplorePlace[];
