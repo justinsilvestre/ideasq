@@ -2,7 +2,7 @@
 
 The governance tour presents the buildings that the governance group needs in town, one at a time, during a talk. It opens on the overview of the whole settlement. After that it has one stop for each building in the group's tables, in this order: the distribution centres, the administration, the central storage, the vehicle workshop, the specialist stores, the court, the parliament and the police department.
 
-The distribution centres and the specialist stores stand at several places around the town. Each of them has two stops: a **wide view** that shows where all of them stand, followed by a **close-up** of the nearest one.
+The distribution centres and the specialist stores stand at several places around the town. Each of them has one stop, which opens on a **wide view** of where all of them stand. During that stop, the viewer can **zoom in** on one of them to see it up close, and then go back to all of them.
 
 ## Moving through the tour
 
@@ -33,17 +33,32 @@ A viewer,
   - [x] sees the camera glide smoothly from where it was to a view of that building.
   - [x] sees everything but the featured building, or every one of them where the town has several, darken, while the featured buildings keep their normal brightness.
   - [x] sees the names of other buildings and places darken along with them, while the featured buildings' own names stay bright.
+  - [x] sees the featured buildings' own names in front of any other names they overlap.
   - [x] sees the darkening fade out as the camera leaves one stop and fade back in as it arrives at the next.
-- when the stop is a wide view of buildings spread across the town,
+- when the stop shows buildings spread across the town,
   - [x] sees the whole town, with every one of the buildings standing out from the darkened rest.
-- when the stop is a close-up,
-  - [x] sees the nearest of the buildings close enough to make out its details.
-  - [x] finds the others still standing out when they turn or zoom out the view.
 - when the tour moves back to the overview, or they choose to explore freely,
   - [x] sees the camera glide back to the opening view.
   - [x] sees the whole settlement without any darkening.
 - when the camera has finished gliding,
   - [x] can orbit and zoom freely again.
+
+## Zooming in on one building
+
+A viewer at a stop with buildings spread across the town,
+
+- when they press the caption's button to zoom in on one,
+  - [x] sees the camera glide close enough to the nearest of the buildings to make out its details.
+  - [x] reads a description of that one building in place of the comment on them all.
+- when they tap or click one of the highlighted buildings in the view,
+  - [x] sees the camera glide close to that building instead.
+- when they have zoomed in,
+  - [x] finds the others still standing out when they turn or zoom out the view.
+  - [x] can tap or click another of the highlighted buildings to glide to it.
+  - [x] can press the caption's button to go back to the view of all of them.
+  - [x] returns to the same building when they reset the view.
+- when they press for the next or previous stop, on the clicker, the arrow keys or the tour's buttons,
+  - [x] moves on to that stop, rather than to another of the buildings.
 
 ## Reading the caption
 
@@ -82,9 +97,9 @@ A viewer at a building's stop,
   - [x] sees a long hall with roller doors, a platform where it loads onto the tram, and its office joined to it by a covered link.
 - when the stop is the vehicle workshop,
   - [x] sees a hall under a sawtooth roof, with tall bay doors and the tram siding entering its west end.
-- when the stop is the close-up of a specialist store,
+- when they zoom in on a specialist store,
   - [x] sees shopfronts under striped awnings, each beside a small repair workshop with a roller door.
-- when the stop is the close-up of a distribution centre,
+- when they zoom in on a distribution centre,
   - [x] sees each one marked by a glazed lantern on its roof, with a veranda over market stalls toward the tram stop.
 
 ## Linking to a stop
@@ -111,6 +126,7 @@ Links to the site's other views are described with the [view menu](view-menu.md)
 - [x] The darkening follows the exact outline of the featured buildings, whatever their shape and however many there are, and leaves their neighbours dark.
 - [x] The caption and controls stay at full brightness above the darkening.
 - [x] The scene's labels darken exactly as much as the scene around them, and fade with it, so that they still help viewers find their way without drawing the eye from the featured buildings.
+- [x] Once the darkening ends, the featured buildings' names return to their usual place among the other names, the nearer in front.
 - [x] Keys pressed while typing in a text field, or together with Ctrl, Alt or Cmd, do not move the tour.
 - [ ] Each stop's camera view shows the whole of the featured buildings, unobstructed by taller neighbours.
 
