@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
 import { useEffect, useId, useReducer, useRef } from "react";
+import { SiteQrCode } from "./SiteQrCode";
 
 /**
  * A page's title, its short `description` and how to move the view.
@@ -21,6 +22,7 @@ export function SiteHeader({
     <header className="pointer-events-none absolute top-4 left-4 rounded-lg bg-white/70 px-5 py-4 text-stone-800 shadow-sm backdrop-blur-sm max-sm:top-3 max-sm:left-3 max-sm:max-w-[calc(100%-1.5rem)] max-sm:px-3 max-sm:py-2">
       <div className="flex items-center gap-2">
         <h1 className="text-2xl font-semibold max-sm:text-lg">{title}</h1>
+        <SiteQrCode />
         <button
           ref={buttonRef}
           type="button"

@@ -90,7 +90,7 @@ A pre-commit hook lints and formats staged files.
 
 Every push to `main` that passes CI is built and deployed to GitHub Pages. In the repository's settings, under **Pages**, set the source to **GitHub Actions**.
 
-The site is published at <https://justinsilvestre.github.io/ideasq/>. A QR code linking there, for the presentation's slides, is in `docs/site-qr-code.png` and `docs/site-qr-code.svg`. If the address changes, make new ones with [`qrencode`](https://fukuchi.org/works/qrencode/):
+The site is published at <https://justinsilvestre.github.io/ideasq/>. A QR code linking there, for the presentation's slides, is in `docs/site-qr-code.png` and `docs/site-qr-code.svg`, and the site shows a copy of it, `src/assets/siteQrCode.svg`, from a button beside its title. If the address changes, make new ones, and copy the new SVG over the site's copy with [`qrencode`](https://fukuchi.org/works/qrencode/):
 
 ```bash
 qrencode -t PNG -l M -m 4 -s 24 -o docs/site-qr-code.png "https://justinsilvestre.github.io/ideasq/"

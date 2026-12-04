@@ -14,7 +14,7 @@ A viewer who would rather not use gestures can reach every view from the menu (s
 
 A member of the audience,
 
-- when they scan the QR code on the slide,
+- when they scan the QR code on the slide, or the one the presenter shows from the title panel,
   - [x] opens the site at its published address.
 - while the scene is still being prepared,
   - [x] sees a notice that the settlement is loading, rather than an empty screen.
@@ -79,3 +79,4 @@ These targets are measured in headless Chromium at a phone's screen size (390 ×
 ### Sharing
 
 - [x] The QR code is kept in the repository as an image, at `docs/site-qr-code.png` and `docs/site-qr-code.svg`, and was made without a third-party web service.
+- [x] A small button beside the site's title shows the same QR code large in the middle of the screen, so that the presenter can put it on the projected site itself. It closes with a click or tap anywhere else, or the Escape key.
