@@ -99,3 +99,5 @@ qrencode -t PNG -l M -m 4 -s 24 -o docs/site-qr-code.png "https://justinsilvestr
 ```bash
 qrencode -t SVG -l M -m 2 -o docs/site-qr-code.svg "https://justinsilvestre.github.io/ideasq/"
 ```
+
+Captions in the tour and among the places offer a folded list of the research behind their figures. To present without it, add `?sources=off` to the address, before any `#`, as in <https://justinsilvestre.github.io/ideasq/?sources=off#tour/court>.

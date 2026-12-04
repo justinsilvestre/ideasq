@@ -69,6 +69,9 @@ A viewer at a building's stop,
   - [x] reads how many of the building there are in town, as the governance group's table gives it.
   - [x] reads the governance group's comment on the building.
   - [x] reads figures measured from the layout, such as the building's floor area.
+- when the stop's figures rest on published research, and they press "Sources" at the foot of the caption,
+  - [x] sees a list of that research, each item saying what it supports.
+  - [x] can open each item's source in a new tab.
 - when the site is shown on a projector,
   - [x] can read the caption from the back of the room.
   - [x] sees the featured building beside the card rather than behind it.
@@ -122,6 +125,8 @@ Links to the site's other views are described with the [view menu](view-menu.md)
 ### Presentation
 
 - [x] The caption's title and comment are large enough to read on a projector.
+- [x] The list of sources stays folded until someone opens it, and folds again at the next stop, so that it never crowds the caption during the presentation.
+- [x] Opening the site with `?sources=off` in its address, as in `/?sources=off#tour/court`, leaves the list of sources out of every caption.
 - [x] Pressing the tour's keys never scrolls the page or triggers the browser's own shortcuts.
 - [x] The darkening follows the exact outline of the featured buildings, whatever their shape and however many there are, and leaves their neighbours dark.
 - [x] The caption and controls stay at full brightness above the darkening.
@@ -145,3 +150,5 @@ Links to the site's other views are described with the [view menu](view-menu.md)
 
 - [x] Every stop's position comes from the layout itself, so the tour follows any change to where the buildings stand.
 - [x] The amounts and comments match the governance group's tables in `docs/governance-buildings.md`.
+- [x] Every source a caption cites is one of the numbered sources in `docs/research-findings.md`, with a web address.
+- [x] A caption cites a source only for a figure the source supports. Figures that come from another group, from our own design or from measuring the layout cite none.

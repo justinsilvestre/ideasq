@@ -17,6 +17,7 @@ A visitor to the site,
 - when they choose a place from the menu, under "Places in the settlement",
   - [x] sees the camera glide to that place.
   - [x] sees the place's name and a sentence or two about it.
+  - [x] can press "Sources" beneath the description, where its figures rest on published research, to see that research and open it in a new tab.
   - [x] sees previous and next buttons and a count, such as "1 / 12", in place of the governance tour's.
   - [x] sees the place's surroundings as they are, without the darkening that picks out the governance tour's buildings.
 - when they press the next or previous button,
