@@ -1,3 +1,4 @@
+import { ARE_SOURCES_SHOWN } from "../sources/areSourcesShown";
 import { SourceList } from "./SourceList";
 import type { TourStop } from "./tourStops";
 
@@ -54,7 +55,9 @@ export function TourCaption({
           {zoom.isZoomedIn ? "or tap another" : "or tap one in the view"}
         </p>
       )}
-      {stop.sources && <SourceList key={stop.id} citations={stop.sources} />}
+      {ARE_SOURCES_SHOWN && stop.sources && (
+        <SourceList key={stop.id} citations={stop.sources} />
+      )}
     </section>
   );
 }
