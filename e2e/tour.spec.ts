@@ -8,12 +8,10 @@ test.describe.configure({ timeout: 120_000 });
 const STOPS = [
   { id: "overview", title: "The settlement" },
   { id: "distribution-centres", title: "Distribution centres" },
-  { id: "distribution-centre", title: "A distribution centre" },
   { id: "administration", title: "Administration" },
   { id: "central-storage", title: "Central storage" },
   { id: "vehicle-workshop", title: "Vehicle workshop" },
   { id: "specialist-stores", title: "Specialist stores" },
-  { id: "specialist-store", title: "A specialist store" },
   { id: "court", title: "Court" },
   { id: "parliament", title: "Parliament" },
   { id: "police", title: "Police department" },
@@ -130,7 +128,7 @@ test.describe("the featured building's label", () => {
   for (const id of [
     "police",
     "administration",
-    "specialist-store",
+    "vehicle-workshop",
     "court",
     "parliament",
   ])
@@ -177,6 +175,27 @@ async function brightnessOfLabel(page: Page, name: string) {
   const match = /brightness\(([\d.]+)\)/.exec(filter);
   return match ? Number(match[1]) : 1;
 }
+
+test.describe("a stop with buildings across the town", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/#tour/distribution-centres");
+    await expect(tourNav(page)).toBeVisible();
+    await page.getByRole("button", { name: "Zoom in on one" }).click();
+  });
+
+  test("offers to go back to all of them once zoomed in", async ({ page }) => {
+    await expect(
+      page.getByRole("button", { name: "Back to all" }),
+    ).toBeVisible();
+  });
+
+  test("still moves on to the next stop with the right arrow key", async ({
+    page,
+  }) => {
+    await page.keyboard.press("ArrowRight");
+    await expect(captionHeading(page)).toHaveText("Administration");
+  });
+});
 
 test.describe("a link to a tour stop", () => {
   test("opens that stop", async ({ page }) => {

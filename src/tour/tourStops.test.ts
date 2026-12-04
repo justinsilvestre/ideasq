@@ -19,12 +19,10 @@ describe("TOUR_STOPS", () => {
     expect(TOUR_STOPS.map((stop) => stop.id)).toEqual([
       "overview",
       "distribution-centres",
-      "distribution-centre",
       "administration",
       "central-storage",
       "vehicle-workshop",
       "specialist-stores",
-      "specialist-store",
       "court",
       "parliament",
       "police",
@@ -69,19 +67,8 @@ describe("TOUR_STOPS", () => {
     expect(court.view?.target[0]).toBeCloseTo(court.footprints[0]?.x ?? NaN);
   });
 
-  it("shows one distribution centre up close", () => {
-    const { view } = stopWithId("distribution-centre");
-    const [x, , z] = view?.position ?? [];
-    const [targetX, , targetZ] = view?.target ?? [];
-    expect(
-      Math.hypot((x ?? 0) - (targetX ?? 0), (z ?? 0) - (targetZ ?? 0)),
-    ).toBeLessThan(200);
-  });
-
-  it("keeps every distribution centre featured in the close-up", () => {
-    expect(stopWithId("distribution-centre").models).toEqual(
-      stopWithId("distribution-centres").models,
-    );
+  it("describes one distribution centre for when the viewer zooms in", () => {
+    expect(stopWithId("distribution-centres").closeUpComment).toBeDefined();
   });
 
   it("names the scene's models of the featured buildings", () => {

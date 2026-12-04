@@ -25,7 +25,6 @@ import {
 } from "../layout/townPlacements";
 import type { CameraView } from "./CameraView";
 import type { Footprint } from "./Footprint";
-import { framedFootprints } from "./framedFootprints";
 import { framingView } from "./framingView";
 import { buildingHeight, floorArea, formatArea } from "./tourFigures";
 import { OVERVIEW_ID } from "./tourHash";
@@ -36,6 +35,7 @@ type Figure = { label: string; value: string };
  * One stop on the tour of the governance buildings.
  * `amount` and `comment` come from the governance group's tables, and `figures` are measured from the layout.
  * `models` names the scene's models of the featured buildings, and `footprints` gives where each building stands.
+ * `closeUpComment` describes one building, for when the viewer zooms in on one of several spread across the town.
  * The overview has no `view`, and returns the camera to the site's opening view.
  */
 export type TourStop = {
@@ -43,6 +43,7 @@ export type TourStop = {
   title: string;
   amount?: string;
   comment?: string;
+  closeUpComment?: string;
   figures: Figure[];
   models: string[];
   footprints: Footprint[];
@@ -58,6 +59,8 @@ const DISTRIBUTION_CENTRES_STOP = buildingStop({
   title: "Distribution centres",
   amount: "10",
   comment: "Includes groceries, necessities and pharmacies.",
+  closeUpComment:
+    "A glazed lantern lights the hall, and a veranda shelters market stalls toward the tram stop.",
   models: ["distribution"],
   footprints: NEIGHBOURHOODS.map(({ bisector, greenwayDirection }) =>
     footprintAt(
@@ -80,9 +83,18 @@ const SPECIALIST_STORES_STOP = civicStop({
   amount: "2 to 4",
   comment:
     "Stores for hardware, furniture, tool renting and the like, each with an attached workshop for repairs.",
+  closeUpComment:
+    "Shopfronts under striped awnings, beside a small repair workshop with a roller door.",
   uses: ["specialistStore", "storeRepairShop"],
   figures: [
     { label: "Stores in the plan", value: String(STORE_COUNT) },
+    {
+      label: "Floor area, each",
+      value: formatArea(
+        floorArea(CIVIC_BUILDINGS.specialistStore) +
+          floorArea(CIVIC_BUILDINGS.storeRepairShop),
+      ),
+    },
     {
       label: "Longest walk to one",
       value: `${Math.round(farthestWalkToNearestStore(STORE_COUNT, STORE_RING_RADIUS_M, TOWN_RADIUS_M) / 10) * 10} m`,
@@ -101,18 +113,6 @@ export const TOUR_STOPS = [
     footprints: [],
   },
   DISTRIBUTION_CENTRES_STOP,
-  closeUpStop(DISTRIBUTION_CENTRES_STOP, {
-    id: "distribution-centre",
-    title: "A distribution centre",
-    comment:
-      "A glazed lantern lights the hall, and a veranda shelters market stalls toward the tram stop.",
-    figures: [
-      {
-        label: "Floor area",
-        value: formatArea(floorArea(DISTRIBUTION_CENTRE)),
-      },
-    ],
-  }),
   civicStop({
     id: "administration",
     title: "Administration",
@@ -137,21 +137,6 @@ export const TOUR_STOPS = [
     uses: ["repairWorkshop"],
   }),
   SPECIALIST_STORES_STOP,
-  closeUpStop(SPECIALIST_STORES_STOP, {
-    id: "specialist-store",
-    title: "A specialist store",
-    comment:
-      "Shopfronts under striped awnings, beside a small repair workshop with a roller door.",
-    figures: [
-      {
-        label: "Floor area",
-        value: formatArea(
-          floorArea(CIVIC_BUILDINGS.specialistStore) +
-            floorArea(CIVIC_BUILDINGS.storeRepairShop),
-        ),
-      },
-    ],
-  }),
   civicStop({
     id: "court",
     title: "Court",
@@ -183,22 +168,6 @@ export const TOUR_STOPS = [
 
 function buildingStop(stop: Omit<TourStop, "view">): TourStop {
   return { ...stop, view: framingView(stop.footprints) };
-}
-
-/**
- * Builds a stop that follows one of buildings spread across the town, and shows the nearest of them up close.
- * It features the same buildings, so that the others stay marked when the viewer looks around.
- */
-function closeUpStop(
-  { models, footprints }: TourStop,
-  stop: Pick<TourStop, "id" | "title" | "comment" | "figures">,
-): TourStop {
-  return {
-    ...stop,
-    models,
-    footprints,
-    view: framingView(framedFootprints(footprints)),
-  };
 }
 
 /** Builds a stop for town-wide buildings, adding the floor area they have as placed to its figures. */

@@ -4,18 +4,21 @@ import { SiteHeader } from "./SiteHeader";
 import { FeaturedModels } from "./scene/FeaturedModels";
 import { LayoutScene } from "./scene/LayoutScene";
 import { TourOverlay } from "./tour/TourOverlay";
+import type { Footprint } from "./tour/Footprint";
 import { TourScene } from "./tour/TourScene";
 import { useStopFlight } from "./tour/useStopFlight";
 import { useTour } from "./tour/useTour";
 
 const NOTHING: readonly string[] = [];
+const NO_GROUPS: readonly (readonly Footprint[])[] = [];
 
 /** The scene re-renders only when it must, not each time the tour moves on, so that the camera's glide never stalls. */
 const Scene = memo(LayoutScene);
 
 export function App() {
   const tour = useTour();
-  const { flight, resetView } = useStopFlight(tour.stop);
+  const stopFlight = useStopFlight(tour.stop);
+  const featured = tour.isExploring ? NOTHING : tour.stop.models;
   const [shownFeatured, setShownFeatured] = useState(NOTHING);
   return (
     <main className="relative h-full bg-sky-100">
@@ -40,16 +43,18 @@ export function App() {
           <Scene />
         </FeaturedModels>
         <TourScene
-          featured={tour.isExploring ? NOTHING : tour.stop.models}
-          flight={flight}
+          featured={featured}
+          flight={stopFlight.flight}
           onFeature={setShownFeatured}
+          groups={featured.length > 0 ? stopFlight.groups : NO_GROUPS}
+          onTapGroup={stopFlight.zoomIn}
         />
       </Canvas>
       <SiteHeader
         title="Settlement layout"
         description="One compact town of 10,000 people in ten neighbourhoods, between a lake and terraced mountains."
       />
-      <TourOverlay tour={tour} onResetView={resetView} />
+      <TourOverlay tour={tour} stopFlight={stopFlight} />
     </main>
   );
 }
