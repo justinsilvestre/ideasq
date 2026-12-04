@@ -35,7 +35,6 @@ type Figure = { label: string; value: string };
  * One stop on the tour of the governance buildings.
  * `amount` and `comment` come from the governance group's tables, and `figures` are measured from the layout.
  * `models` names the scene's models of the featured buildings, and `footprints` gives where each building stands.
- * `closeUpComment` describes one building, for when the viewer zooms in on one of several spread across the town.
  * The overview has no `view`, and returns the camera to the site's opening view.
  */
 export type TourStop = {
@@ -43,7 +42,6 @@ export type TourStop = {
   title: string;
   amount?: string;
   comment?: string;
-  closeUpComment?: string;
   figures: Figure[];
   models: string[];
   footprints: Footprint[];
@@ -59,8 +57,6 @@ const DISTRIBUTION_CENTRES_STOP = buildingStop({
   title: "Distribution centres",
   amount: "10",
   comment: "Where we distribute essential goods to the populace.",
-  closeUpComment:
-    "A glazed lantern lights the hall, and a veranda shelters market stalls toward the tram stop.",
   models: ["distribution"],
   footprints: NEIGHBOURHOODS.map(({ bisector, greenwayDirection }) =>
     footprintAt(
@@ -83,8 +79,6 @@ const SPECIALIST_STORES_STOP = civicStop({
   amount: "2 to 4",
   comment:
     "Stores for hardware, furniture, tool renting and the like, each with an attached workshop for repairs.",
-  closeUpComment:
-    "Shopfronts under striped awnings, beside a small repair workshop with a roller door.",
   uses: ["specialistStore", "storeRepairShop"],
   figures: [
     { label: "Stores in the plan", value: String(STORE_COUNT) },

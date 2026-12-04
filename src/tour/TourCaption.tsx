@@ -3,7 +3,7 @@ import type { TourStop } from "./tourStops";
 /**
  * Shows the current stop's title, amount in town, comment and measured figures.
  * `label` names the card for screen readers.
- * Given `zoom`, it offers to zoom in on one of the stop's buildings and back out, and describes that one building while zoomed in.
+ * Given `zoom`, it offers to zoom in on one of the stop's buildings and back out.
  */
 export function TourCaption({
   stop,
@@ -14,7 +14,6 @@ export function TourCaption({
   label: string;
   zoom?: { isZoomedIn: boolean; onZoomIn: () => void; onZoomOut: () => void };
 }) {
-  const comment = (zoom?.isZoomedIn && stop.closeUpComment) || stop.comment;
   return (
     <section
       aria-label={label}
@@ -27,9 +26,9 @@ export function TourCaption({
           In town: <span className="font-semibold">{stop.amount}</span>
         </p>
       )}
-      {comment && (
+      {stop.comment && (
         <p className="mt-3 text-2xl leading-snug text-stone-700 max-sm:mt-1 max-sm:text-base">
-          {comment}
+          {stop.comment}
         </p>
       )}
       {stop.figures.length > 0 && (

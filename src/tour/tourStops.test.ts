@@ -67,10 +67,6 @@ describe("TOUR_STOPS", () => {
     expect(court.view?.target[0]).toBeCloseTo(court.footprints[0]?.x ?? NaN);
   });
 
-  it("describes one distribution centre for when the viewer zooms in", () => {
-    expect(stopWithId("distribution-centres").closeUpComment).toBeDefined();
-  });
-
   it("names the scene's models of the featured buildings", () => {
     expect(stopWithId("central-storage").models).toEqual([
       "warehouse",

@@ -49,7 +49,7 @@ A viewer at a stop with buildings spread across the town,
 
 - when they press the caption's button to zoom in on one,
   - [x] sees the camera glide close enough to the nearest of the buildings to make out its details.
-  - [x] reads a description of that one building in place of the comment on them all.
+  - [x] keeps reading the same caption as before, about all of them.
 - when they tap or click one of the highlighted buildings in the view,
   - [x] sees the camera glide close to that building instead.
 - when they have zoomed in,
