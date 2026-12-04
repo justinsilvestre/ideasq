@@ -124,6 +124,37 @@ test.describe("the labels at a tour stop", () => {
   });
 });
 
+test.describe("the featured building's label", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  for (const id of [
+    "police",
+    "administration",
+    "specialist-store",
+    "court",
+    "parliament",
+  ])
+    test(`sits in front of every other label at the stop "${id}"`, async ({
+      page,
+    }) => {
+      await page.goto(`/#tour/${id}`);
+      await expect.poll(() => sceneShade(page), { timeout: 60_000 }).toBe(0.6);
+      await expect.poll(() => countFeaturedLabels(page)).toBeGreaterThan(0);
+      const { featured, others } = await labelLayers(page);
+      expect(Math.min(...featured)).toBeGreaterThan(Math.max(...others));
+    });
+
+  test("returns to the usual order once the darkening ends", async ({
+    page,
+  }) => {
+    await page.goto("/#tour/court");
+    await expect.poll(() => sceneShade(page), { timeout: 60_000 }).toBe(0.6);
+    await page.evaluate(() => (window.location.hash = ""));
+    await expect.poll(() => sceneShade(page), { timeout: 60_000 }).toBe(0);
+    await expect.poll(() => countLiftedLabels(page)).toBe(0);
+  });
+});
+
 /** Returns how much the scene is darkened, from 0 for not at all to 1 for black. */
 async function sceneShade(page: Page) {
   const shade = await page
@@ -153,3 +184,43 @@ test.describe("a link to a tour stop", () => {
     await expect(captionHeading(page)).toHaveText("Court");
   });
 });
+
+/** Returns the stacking order of each featured label, which is drawn at full brightness, and of every other label. */
+function labelLayers(page: Page) {
+  return page.locator("canvas").evaluate((canvas) => {
+    const labels = [...(canvas.parentElement?.children ?? [])].flatMap(
+      (element) => {
+        const name = element.querySelector("span");
+        if (!name) return [];
+        const isFeatured = !/brightness/.test(getComputedStyle(name).filter);
+        return [
+          { isFeatured, layer: Number(getComputedStyle(element).zIndex) },
+        ];
+      },
+    );
+    const layersOf = (isFeatured: boolean) =>
+      labels
+        .filter((label) => label.isFeatured === isFeatured)
+        .map((label) => label.layer);
+    return { featured: layersOf(true), others: layersOf(false) };
+  });
+}
+
+async function countFeaturedLabels(page: Page) {
+  return (await labelLayers(page)).featured.length;
+}
+
+/** Counts the labels whose stacking order differs from the one their depth in the scene gives them. */
+function countLiftedLabels(page: Page) {
+  return page
+    .locator("canvas")
+    .evaluate(
+      (canvas) =>
+        [...(canvas.parentElement?.children ?? [])].filter(
+          (element) =>
+            element instanceof HTMLElement &&
+            element.style.zIndex !== "" &&
+            getComputedStyle(element).zIndex !== element.style.zIndex,
+        ).length,
+    );
+}

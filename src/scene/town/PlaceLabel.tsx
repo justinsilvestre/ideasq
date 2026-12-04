@@ -9,7 +9,7 @@ export type LabelLook = "structure" | "place" | "neighbourhood" | "revealed";
 /**
  * Names a place in the model, styled by the kind of place it is.
  * A revealed name, shown because the viewer pointed at or tapped its place, stands out above every other label.
- * While the scene is darkened around featured models, the labels of everything else darken with it.
+ * While the scene is darkened around featured models, their labels stand in front of the rest, and the labels of everything else darken with the scene.
  */
 export function PlaceLabel({
   label,
@@ -19,14 +19,17 @@ export function PlaceLabel({
   look?: LabelLook;
 }) {
   const featured = useContext(FeaturedModels);
-  const isShaded =
-    look !== "revealed" &&
-    !(label.model !== undefined && featured.includes(label.model));
+  const isFeatured =
+    label.model !== undefined && featured.includes(label.model);
+  const isShaded = look !== "revealed" && !isFeatured;
   return (
     <ModelHtml
       position={[label.x, label.y ?? 12, label.z]}
       center
-      zIndexRange={look === "revealed" ? [20, 11] : [10, 0]}
+      zIndexRange={look === "revealed" ? [21, 12] : [10, 0]}
+      // Overrides the depth order that drei sets inline, which it updates only when the label moves on screen.
+      // The wrapper's class is never left empty, since drei keeps the last class it was given otherwise.
+      wrapperClass={clsx("place-label", isFeatured && "z-11!")}
     >
       <span
         className={clsx(
