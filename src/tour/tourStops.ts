@@ -58,7 +58,7 @@ const DISTRIBUTION_CENTRES_STOP = buildingStop({
   id: "distribution-centres",
   title: "Distribution centres",
   amount: "10",
-  comment: "Includes groceries, necessities and pharmacies.",
+  comment: "Where we distribute essential goods to the populace.",
   closeUpComment:
     "A glazed lantern lights the hall, and a veranda shelters market stalls toward the tram stop.",
   models: ["distribution"],
@@ -118,14 +118,14 @@ export const TOUR_STOPS = [
     title: "Administration",
     amount: "1",
     comment:
-      "Big office building, with a ground floor for interaction with the people.",
+      "City planning, handing out permits and licences, and other administrative tasks.",
     uses: ["administration"],
   }),
   civicStop({
     id: "central-storage",
     title: "Central storage",
     amount: "1",
-    comment: "Hall with a small attached office.",
+    comment: "After acquisition, before distribution, goods are stored here.",
     uses: ["warehouse", "warehouseOffice"],
     figures: [{ label: "Goods handled a year", value: "about 20,000 t" }],
   }),
@@ -141,7 +141,7 @@ export const TOUR_STOPS = [
     id: "court",
     title: "Court",
     amount: "1",
-    comment: "A standard court palace.",
+    comment: "The seat of the judicial branch of government.",
     uses: ["court"],
   }),
   buildingStop({
